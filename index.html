@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مرافقي الصحي (عرض تجريبي) - متابعة شاملة لكبار السن</title>
+  <title>مرافقي الصحي - متابعة شاملة لكبار السن</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
   <style>
@@ -229,7 +229,7 @@
 <body>
 
 <header>
-  <h1>🩺 مرافقي الصحي <span style="font-size:0.85rem;font-weight:normal;">(تجريبي)</span></h1>
+  <h1>🩺 مرافقي الصحي</h1>
   <p>الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
 </header>
 
@@ -434,7 +434,7 @@
     </div>
   </div>
 
-  <!-- سطر الحقوق المختصر وزر النافذة المنبثقة (يظهر في كل الصفحات) -->
+  <!-- سطر الحقوق المختصر وزر النافذة المنبثقة -->
   <div style="text-align:center;margin:18px 0 8px;font-size:0.82rem;color:#64748b;">
     © مرافقي الصحي 2026 — أداة متابعة ذاتية وليست بديلاً طبياً
     <br>
@@ -444,17 +444,17 @@
   </div>
 </div>
 
-<!-- شريط الرعاية الإعلانية التجريبي (ثابت + نافذة تفاصيل) -->
+<!-- شريط الرعاية الإعلانية (يبدأ بعيادة الدكتورة ريم يونس مع إمكانية التبديل) -->
 <div class="sponsor-bar" id="sponsorBarDemo">
   <div class="sponsor-text" onclick="openSponsorModal()" style="cursor:pointer;flex:1;">
-    <strong id="spTitle">💊 صيدلية الشفاء الحديثة (نموذج)</strong>
-    <span id="spSub">تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل</span>
+    <strong id="spTitle">🦷 عيادة الدكتورة ريم يونس</strong>
+    <span id="spSub">أخصائية في طب الأسنان — اضغط للتفاصيل</span>
   </div>
   <div style="display:flex;gap:6px;align-items:center;">
     <button type="button" onclick="event.stopPropagation(); toggleSponsorDemo();" style="width:auto;padding:7px 9px;font-size:0.76rem;background:#334155;color:#e2e8f0;border-radius:8px;white-space:nowrap;">
       تبديل 🔄
     </button>
-    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963946444225?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9%20%D8%B1%D9%8A%D9%85%20%D9%8A%D9%88%D9%86%D8%B3" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
       واتساب 📲
     </a>
   </div>
@@ -467,14 +467,14 @@
     <p id="smDesc" style="margin:0 0 10px;font-size:0.92rem;color:#334155;"></p>
     <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:0.88rem;line-height:1.8;margin-bottom:14px;">
       <div><strong>📍 العنوان:</strong> <span id="smAddress"></span></div>
-      <div><strong>🕒 الدوام:</strong> <span id="smHours"></span></div>
+      <div id="smHoursRow"><strong>🕒 الدوام:</strong> <span id="smHours"></span></div>
       <div><strong>📞 الهاتف:</strong> <span id="smPhone"></span></div>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <a id="smCallBtn" href="#" style="flex:1;text-align:center;padding:12px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📞 اتصال</a>
       <a id="smWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
     </div>
-    <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض النموذج التالي (صيدلية / مخبر)</button>
+    <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض الإعلان التالي</button>
     <button type="button" class="btn-secondary" onclick="document.getElementById('sponsorModal').style.display='none'">إغلاق</button>
   </div>
 </div>
@@ -1004,6 +1004,16 @@
 
   const sponsorDemos = [
     {
+      title: '🦷 عيادة الدكتورة ريم يونس',
+      sub: 'أخصائية في طب الأسنان — اضغط للتفاصيل',
+      desc: 'أخصائية في طب الأسنان — العناية بالأسنان وعلاجاتها في اللاذقية.',
+      address: 'اللاذقية - مفرق سبيرو - مقابل السورية للتجارة',
+      hours: '',
+      phone: '0946444225',
+      wa: '963946444225',
+      waText: 'مرحباً، أرغب بالاستفسار عن موعد في عيادة الدكتورة ريم يونس (عبر تطبيق مرافقي الصحي)'
+    },
+    {
       title: '💊 صيدلية الشفاء الحديثة',
       sub: 'تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل',
       desc: 'خدمة استشارات دوائية، قياس ضغط وسكر مجاني، وتوصيل سريع لكبار السن ضمن المدينة.',
@@ -1029,16 +1039,22 @@
 
   function applySponsorDemo() {
     const s = sponsorDemos[currentSponsorIdx];
-    document.getElementById('spTitle').textContent = s.title + ' (نموذج)';
+    document.getElementById('spTitle').textContent = s.title;
     document.getElementById('spSub').textContent = s.sub;
     document.getElementById('spWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
 
     document.getElementById('smTitle').textContent = s.title;
     document.getElementById('smDesc').textContent = s.desc;
     document.getElementById('smAddress').textContent = s.address;
-    document.getElementById('smHours').textContent = s.hours;
+    const hoursRow = document.getElementById('smHoursRow');
+    if (s.hours) {
+      hoursRow.style.display = 'block';
+      document.getElementById('smHours').textContent = s.hours;
+    } else {
+      hoursRow.style.display = 'none';
+    }
     document.getElementById('smPhone').textContent = s.phone;
-    document.getElementById('smCallBtn').href = `tel:${s.phone}`;
+    document.getElementById('smCallBtn').href = `tel:+${s.wa}`;
     document.getElementById('smWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
   }
 
