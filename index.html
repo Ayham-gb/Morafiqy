@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مرافقي الصحي - التقرير الطبي المفصل</title>
   <meta name="theme-color" content="#0d9488">
+  <link rel="manifest" href="manifest.json">
   <style>
     :root {
       --primary: #0d9488;
@@ -269,7 +270,6 @@
   };
   let selectedSyms = [];
 
-  // تحميل الإعدادات
   document.getElementById('patientName').value = settings.name || '';
   document.getElementById('patientAge').value = settings.age || '';
   document.getElementById('bloodType').value = settings.blood || '';
@@ -305,7 +305,6 @@
     }
   }
 
-  // ---- الأدوية ----
   function addMed() {
     const name = document.getElementById('medName').value.trim();
     const time = document.getElementById('medTime').value;
@@ -356,7 +355,6 @@
     `).join('');
   }
 
-  // ---- القراءات ----
   function addReading() {
     const sys = parseFloat(document.getElementById('bpSys').value) || null;
     const dia = parseFloat(document.getElementById('bpDia').value) || null;
@@ -421,7 +419,6 @@
     }).join('');
   }
 
-  // ---- توليد التقرير الطبي المفصل ----
   function generateReportText() {
     const count = parseInt(document.getElementById('reportCount').value) || 10;
     const subset = readings.slice(0, count);
@@ -444,7 +441,6 @@
       });
     }
 
-    // حساب المتوسطات الحسابية تلقائياً للطبيب
     const sysVals = subset.filter(r => r.sys).map(r => r.sys);
     const diaVals = subset.filter(r => r.dia).map(r => r.dia);
     const sugarVals = subset.filter(r => r.sugar).map(r => r.sugar);
@@ -497,6 +493,10 @@
     navigator.clipboard.writeText(text).then(() => {
       alert('تم نسخ التقرير الطبي بنجاح! يمكنك لصقه في أي محادثة.');
     });
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
   }
 
   renderMeds();
