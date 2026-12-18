@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرافقي الصحي - التقرير الطبي المفصل</title>
+  <meta name="theme-color" content="#0d9488">
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --whatsapp: #25D366;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { margin: 0; padding: 0 0 90px; background: var(--bg); color: var(--text); }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    header p { margin: 0; font-size: 0.95rem; opacity: 0.95; }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+    .tab-btn {
+      flex: 1; background: white; color: var(--muted);
+      border: 2px solid #cbd5e1; padding: 12px 4px;
+      font-size: 0.95rem; font-weight: bold; border-radius: 12px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 18px;
+      margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--primary-dark); }
+
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%; padding: 12px; font-size: 1rem;
+      border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px;
+      background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+
+    button {
+      width: 100%; padding: 14px; font-size: 1.05rem; font-weight: bold;
+      border: none; border-radius: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-whatsapp {
+      background: var(--whatsapp); color: white; font-size: 1.1rem;
+      margin-top: 8px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .btn-secondary {
+      background: #e2e8f0; color: var(--text); margin-top: 8px;
+    }
+    .btn-reset { background: #f1f5f9; color: var(--muted); font-size: 0.95rem; padding: 10px; margin-top: 8px; }
+
+    .med-item, .reading-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-radius: 12px; background: #f8fafc;
+      border: 1px solid #e2e8f0; margin-bottom: 10px; gap: 10px;
+    }
+    .med-item.done { background: #dcfce7; border-color: #86efac; text-decoration: line-through; opacity: 0.85; }
+    .med-time {
+      display: inline-block; font-size: 0.85rem; background: #e0f2fe;
+      color: #0369a1; padding: 3px 8px; border-radius: 6px; margin-top: 4px; font-weight: bold;
+    }
+    .reading-item { border-right: 5px solid var(--primary); }
+    .reading-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+
+    .btn-small { width: auto; padding: 8px 12px; font-size: 0.9rem; border-radius: 8px; }
+    .btn-check { background: var(--success); color: white; }
+    .btn-del { background: #fee2e2; color: var(--danger); }
+
+    .symptoms-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .sym-btn {
+      width: auto; flex: 1 1 30%; padding: 10px 6px; font-size: 0.9rem;
+      background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; border-radius: 10px;
+    }
+    .sym-btn.selected { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+    .preview-box {
+      background: #f8fafc; border: 2px dashed var(--primary);
+      border-radius: 12px; padding: 12px; font-size: 0.95rem;
+      white-space: pre-wrap; line-height: 1.6; max-height: 300px;
+      overflow-y: auto; margin: 12px 0;
+    }
+
+    .note { font-size: 0.9rem; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+    .empty-msg { text-align: center; color: var(--muted); padding: 12px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🩺 مرافقي الصحي</h1>
+  <p>متابعة شاملة وتقرير طبي مفصل للطبيب</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('meds', this)">💊 الأدوية</button>
+    <button class="tab-btn" onclick="switchTab('readings', this)">❤️ القراءات</button>
+    <button class="tab-btn" onclick="switchTab('report', this)">📄 تقرير الطبيب</button>
+  </div>
+
+  <!-- القسم 1: الأدوية -->
+  <div id="tab-meds" class="section active">
+    <div class="card">
+      <h2>➕ إضافة دواء جديد</h2>
+      <label for="medName">اسم الدواء والجرعة:</label>
+      <input type="text" id="medName" placeholder="مثال: دواء الضغط (5 ملغ)">
+
+      <label for="medTime">وقت التناول:</label>
+      <select id="medTime">
+        <option value="صباحاً قبل الأكل">صباحاً قبل الأكل</option>
+        <option value="صباحاً بعد الأكل">صباحاً بعد الأكل</option>
+        <option value="ظهراً">ظهراً</option>
+        <option value="مساءً قبل الأكل">مساءً قبل الأكل</option>
+        <option value="مساءً بعد الأكل">مساءً بعد الأكل</option>
+        <option value="قبل النوم">قبل النوم</option>
+      </select>
+      <button class="btn-primary" onclick="addMed()">إضافة إلى الجدول</button>
+    </div>
+
+    <div class="card">
+      <h2>📋 جدول أدوية اليوم</h2>
+      <ul id="medList" style="list-style:none;padding:0;margin:0;"></ul>
+      <button class="btn-reset" onclick="resetMedsToday()">إعادة ضبط علامات (تم) ليوم جديد</button>
+    </div>
+  </div>
+
+  <!-- القسم 2: القراءات والأعراض -->
+  <div id="tab-readings" class="section">
+    <div class="card">
+      <h2>📝 تسجيل قراءة جديدة</h2>
+      <div class="row">
+        <div>
+          <label for="bpSys">الضغط العالي:</label>
+          <input type="number" id="bpSys" placeholder="120">
+        </div>
+        <div>
+          <label for="bpDia">الضغط المنخفض:</label>
+          <input type="number" id="bpDia" placeholder="80">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="sugarVal">السكر (ملغ):</label>
+          <input type="number" id="sugarVal" placeholder="110">
+        </div>
+        <div>
+          <label for="tempVal">الحرارة (°C):</label>
+          <input type="number" step="0.1" id="tempVal" placeholder="36.8">
+        </div>
+      </div>
+
+      <label for="spo2Val">نسبة الأكسجين (%):</label>
+      <input type="number" id="spo2Val" placeholder="98">
+
+      <label>أعراض سريعة (اضغط للاختيار):</label>
+      <div class="symptoms-grid" id="symGrid">
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'صداع')">🤕 صداع</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'دوخة')">😵 دوخة</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'خفقان')">💓 خفقان</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'تعب')">😴 تعب</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'ضيق نفس')">🫁 ضيق نفس</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'غثيان')">🤢 غثيان</button>
+      </div>
+
+      <label for="readingNote">ملاحظة إضافية (اختياري):</label>
+      <input type="text" id="readingNote" placeholder="مثال: صائم، بعد الغداء...">
+
+      <button class="btn-primary" onclick="addReading()">حفظ القراءة</button>
+    </div>
+
+    <div class="card">
+      <h2>📊 آخر القراءات المسجلة</h2>
+      <ul id="readingList" style="list-style:none;padding:0;margin:0;"></ul>
+    </div>
+  </div>
+
+  <!-- القسم 3: التقرير المفصل للطبيب -->
+  <div id="tab-report" class="section">
+    <div class="card">
+      <h2>👤 البيانات الصحية الأساسية للمريض</h2>
+      <label for="patientName">اسم المريض:</label>
+      <input type="text" id="patientName" placeholder="الاسم الكامل" oninput="saveSettings()">
+
+      <div class="row">
+        <div>
+          <label for="patientAge">العمر:</label>
+          <input type="number" id="patientAge" placeholder="65" oninput="saveSettings()">
+        </div>
+        <div>
+          <label for="bloodType">فصيلة الدم:</label>
+          <select id="bloodType" onchange="saveSettings()">
+            <option value="">غير محدد</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="medicalHistory">الأمراض المزمنة أو الحساسية من أدوية:</label>
+      <input type="text" id="medicalHistory" placeholder="مثال: ضغط، سكري، حساسية بنسلين" oninput="saveSettings()">
+
+      <label for="doctorPhone">رقم واتساب الطبيب (مع رمز الدولة بدون +):</label>
+      <input type="tel" id="doctorPhone" placeholder="مثال لسوريا: 9639XXXXXXXX" oninput="saveSettings()">
+
+      <label for="reportCount">عدد القراءات المطلوبة في التقرير:</label>
+      <select id="reportCount" onchange="updateReportPreview()">
+        <option value="5">آخر 5 قراءات</option>
+        <option value="10" selected>آخر 10 قراءات</option>
+        <option value="20">آخر 20 قراءة</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>📄 معاينة التقرير المفصل</h2>
+      <div id="reportPreview" class="preview-box"></div>
+
+      <button class="btn-whatsapp" onclick="sendWhatsAppReport()">
+        📲 إرسال التقرير للطبيب عبر واتساب
+      </button>
+      <button class="btn-secondary" onclick="copyReport()">
+        📋 نسخ نص التقرير
+      </button>
+      <p class="note">جميع البيانات محفوظة على هاتفك فقط لخصوصيتك الكاملة.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let meds = JSON.parse(localStorage.getItem('hc_meds')) || [];
+  let readings = JSON.parse(localStorage.getItem('hc_readings')) || [];
+  let settings = JSON.parse(localStorage.getItem('hc_settings')) || {
+    name: '', age: '', blood: '', history: '', phone: ''
+  };
+  let selectedSyms = [];
+
+  // تحميل الإعدادات
+  document.getElementById('patientName').value = settings.name || '';
+  document.getElementById('patientAge').value = settings.age || '';
+  document.getElementById('bloodType').value = settings.blood || '';
+  document.getElementById('medicalHistory').value = settings.history || '';
+  document.getElementById('doctorPhone').value = settings.phone || '';
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+    if (tab === 'report') updateReportPreview();
+  }
+
+  function saveSettings() {
+    settings = {
+      name: document.getElementById('patientName').value.trim(),
+      age: document.getElementById('patientAge').value.trim(),
+      blood: document.getElementById('bloodType').value,
+      history: document.getElementById('medicalHistory').value.trim(),
+      phone: document.getElementById('doctorPhone').value.trim()
+    };
+    localStorage.setItem('hc_settings', JSON.stringify(settings));
+    updateReportPreview();
+  }
+
+  function toggleSym(btn, sym) {
+    btn.classList.toggle('selected');
+    if (selectedSyms.includes(sym)) {
+      selectedSyms = selectedSyms.filter(s => s !== sym);
+    } else {
+      selectedSyms.push(sym);
+    }
+  }
+
+  // ---- الأدوية ----
+  function addMed() {
+    const name = document.getElementById('medName').value.trim();
+    const time = document.getElementById('medTime').value;
+    if (!name) return alert('يرجى كتابة اسم الدواء أولاً');
+    meds.push({ id: Date.now(), name, time, done: false });
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    document.getElementById('medName').value = '';
+    renderMeds();
+  }
+
+  function toggleMed(id) {
+    meds = meds.map(m => m.id === id ? { ...m, done: !m.done } : m);
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    renderMeds();
+  }
+
+  function deleteMed(id) {
+    if (confirm('هل تريد حذف هذا الدواء؟')) {
+      meds = meds.filter(m => m.id !== id);
+      localStorage.setItem('hc_meds', JSON.stringify(meds));
+      renderMeds();
+    }
+  }
+
+  function resetMedsToday() {
+    meds = meds.map(m => ({ ...m, done: false }));
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    renderMeds();
+  }
+
+  function renderMeds() {
+    const list = document.getElementById('medList');
+    if (meds.length === 0) {
+      list.innerHTML = '<div class="empty-msg">لا توجد أدوية مضافة بعد.</div>';
+      return;
+    }
+    list.innerHTML = meds.map(m => `
+      <li class="med-item ${m.done ? 'done' : ''}">
+        <div style="flex:1">
+          <strong>${m.name}</strong><br>
+          <span class="med-time">🕒 ${m.time}</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
+          <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
+        </div>
+      </li>
+    `).join('');
+  }
+
+  // ---- القراءات ----
+  function addReading() {
+    const sys = parseFloat(document.getElementById('bpSys').value) || null;
+    const dia = parseFloat(document.getElementById('bpDia').value) || null;
+    const sugar = parseFloat(document.getElementById('sugarVal').value) || null;
+    const temp = parseFloat(document.getElementById('tempVal').value) || null;
+    const spo2 = parseFloat(document.getElementById('spo2Val').value) || null;
+    const note = document.getElementById('readingNote').value.trim();
+
+    if (!sys && !dia && !sugar && !temp && !spo2 && selectedSyms.length === 0 && !note) {
+      return alert('يرجى إدخال قراءة واحدة على الأقل أو اختيار عرض');
+    }
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ar-SY') + ' - ' + now.toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+
+    readings.unshift({
+      id: Date.now(), date: dateStr, sys, dia, sugar, temp, spo2,
+      syms: [...selectedSyms], note
+    });
+
+    if (readings.length > 50) readings.pop();
+    localStorage.setItem('hc_readings', JSON.stringify(readings));
+
+    ['bpSys', 'bpDia', 'sugarVal', 'tempVal', 'spo2Val', 'readingNote'].forEach(id => document.getElementById(id).value = '');
+    selectedSyms = [];
+    document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('selected'));
+    renderReadings();
+  }
+
+  function deleteReading(id) {
+    readings = readings.filter(r => r.id !== id);
+    localStorage.setItem('hc_readings', JSON.stringify(readings));
+    renderReadings();
+  }
+
+  function renderReadings() {
+    const list = document.getElementById('readingList');
+    if (readings.length === 0) {
+      list.innerHTML = '<div class="empty-msg">لا توجد قراءات مسجلة بعد.</div>';
+      return;
+    }
+    list.innerHTML = readings.map(r => {
+      let parts = [];
+      if (r.sys && r.dia) parts.push(`<strong>الضغط:</strong> ${r.sys}/${r.dia}`);
+      if (r.sugar) parts.push(`<strong>السكر:</strong> ${r.sugar}`);
+      if (r.temp) parts.push(`<strong>الحرارة:</strong> ${r.temp}°`);
+      if (r.spo2) parts.push(`<strong>الأكسجين:</strong> ${r.spo2}%`);
+      const extra = [];
+      if (r.syms && r.syms.length) extra.push(`الأعراض: ${r.syms.join('، ')}`);
+      if (r.note) extra.push(`ملاحظة: ${r.note}`);
+
+      return `
+        <li class="reading-item">
+          <div>
+            <div class="reading-date">📅 ${r.date}</div>
+            <div>${parts.join(' | ') || 'تسجيل أعراض'}</div>
+            ${extra.length ? `<small style="color:#475569">${extra.join(' - ')}</small>` : ''}
+          </div>
+          <button class="btn-small btn-del" onclick="deleteReading(${r.id})">🗑</button>
+        </li>
+      `;
+    }).join('');
+  }
+
+  // ---- توليد التقرير الطبي المفصل ----
+  function generateReportText() {
+    const count = parseInt(document.getElementById('reportCount').value) || 10;
+    const subset = readings.slice(0, count);
+    const today = new Date().toLocaleDateString('ar-SY');
+
+    let msg = `*📋 تقرير صحي مفصل — مرافقي الصحي*\n`;
+    msg += `📅 تاريخ التقرير: ${today}\n`;
+    msg += `👤 المريض: *${settings.name || 'غير محدد'}*`;
+    if (settings.age) msg += ` | العمر: ${settings.age}`;
+    if (settings.blood) msg += ` | فصيلة الدم: ${settings.blood}`;
+    msg += `\n`;
+    if (settings.history) msg += `⚠️ الأمراض المزمنة/الحساسية: ${settings.history}\n`;
+
+    msg += `\n*💊 الأدوية الحالية وحالة اليوم:*\n`;
+    if (meds.length === 0) {
+      msg += `- لا توجد أدوية مسجلة\n`;
+    } else {
+      meds.forEach(m => {
+        msg += `• ${m.name} (${m.time}) — ${m.done ? '[تم التناول ✓]' : '[لم يُؤخذ بعد]'}\n`;
+      });
+    }
+
+    // حساب المتوسطات الحسابية تلقائياً للطبيب
+    const sysVals = subset.filter(r => r.sys).map(r => r.sys);
+    const diaVals = subset.filter(r => r.dia).map(r => r.dia);
+    const sugarVals = subset.filter(r => r.sugar).map(r => r.sugar);
+
+    if (sysVals.length || sugarVals.length) {
+      msg += `\n*📈 المتوسط التقريبي لآخر ${subset.length} قراءات:*\n`;
+      if (sysVals.length && diaVals.length) {
+        const avgSys = Math.round(sysVals.reduce((a,b) => a+b, 0) / sysVals.length);
+        const avgDia = Math.round(diaVals.reduce((a,b) => a+b, 0) / diaVals.length);
+        msg += `• متوسط الضغط: ${avgSys}/${avgDia}\n`;
+      }
+      if (sugarVals.length) {
+        const avgSugar = Math.round(sugarVals.reduce((a,b) => a+b, 0) / sugarVals.length);
+        msg += `• متوسط السكر: ${avgSugar} ملغ/ديسيلتر\n`;
+      }
+    }
+
+    msg += `\n*📊 تفاصيل آخر القراءات المسجلة:*\n`;
+    if (subset.length === 0) {
+      msg += `- لا توجد قراءات مسجلة\n`;
+    } else {
+      subset.forEach(r => {
+        let items = [];
+        if (r.sys && r.dia) items.push(`الضغط ${r.sys}/${r.dia}`);
+        if (r.sugar) items.push(`السكر ${r.sugar}`);
+        if (r.temp) items.push(`الحرارة ${r.temp}°`);
+        if (r.spo2) items.push(`الأكسجين ${r.spo2}%`);
+        if (r.syms && r.syms.length) items.push(`أعراض: ${r.syms.join('، ')}`);
+        if (r.note) items.push(`(${r.note})`);
+        msg += `• ${r.date}: ${items.join(' | ')}\n`;
+      });
+    }
+
+    return msg;
+  }
+
+  function updateReportPreview() {
+    document.getElementById('reportPreview').textContent = generateReportText();
+  }
+
+  function sendWhatsAppReport() {
+    const phone = settings.phone.replace(/[^0-9]/g, '');
+    if (!phone) return alert('يرجى إدخال رقم واتساب الطبيب مع رمز الدولة (مثال لسوريا: 9639XXXXXXXX)');
+    const text = generateReportText();
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  function copyReport() {
+    const text = generateReportText();
+    navigator.clipboard.writeText(text).then(() => {
+      alert('تم نسخ التقرير الطبي بنجاح! يمكنك لصقه في أي محادثة.');
+    });
+  }
+
+  renderMeds();
+  renderReadings();
+  updateReportPreview();
+</script>
+</body>
+</html>
