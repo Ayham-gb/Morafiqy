@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مرافقي الصحي - متابعة شاملة لكبار السن</title>
+  <title>مرافقي الصحي (عرض تجريبي) - متابعة شاملة لكبار السن</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
   <style>
@@ -122,6 +122,7 @@
       background: #fff; color: var(--text);
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    input:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
 
     .row { display: flex; gap: 10px; }
     .row > div { flex: 1; }
@@ -142,7 +143,7 @@
       padding: 12px; border-radius: 12px; background: #f8fafc;
       border: 1px solid #e2e8f0; margin-bottom: 10px;
     }
-    .med-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .med-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .med-item.done { background: #dcfce7; border-color: #86efac; opacity: 0.9; }
     .med-item.done strong { text-decoration: line-through; }
 
@@ -167,6 +168,7 @@
     .btn-small { width: auto; padding: 8px 10px; font-size: 0.85rem; border-radius: 8px; }
     .btn-check { background: var(--success); color: white; }
     .btn-alarm { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .btn-cal { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
     .btn-del { background: #fee2e2; color: var(--danger); }
     .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; }
 
@@ -227,7 +229,7 @@
 <body>
 
 <header>
-  <h1>🩺 مرافقي الصحي</h1>
+  <h1>🩺 مرافقي الصحي <span style="font-size:0.85rem;font-weight:normal;">(تجريبي)</span></h1>
   <p>الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
 </header>
 
@@ -285,8 +287,11 @@
           </select>
         </div>
         <div>
-          <label for="medAlarmTime">ساعة المنبّه اليومي:</label>
-          <input type="time" id="medAlarmTime" value="08:00">
+          <label style="display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+            <input type="checkbox" id="medAlarmEnabled" onchange="toggleAlarmInput()" style="width:auto;margin:0;">
+            تفعيل منبّه يومي
+          </label>
+          <input type="time" id="medAlarmTime" disabled>
         </div>
       </div>
 
@@ -439,15 +444,39 @@
   </div>
 </div>
 
-<!-- شريط الرعاية الإعلانية -->
-<div class="sponsor-bar">
-  <div class="sponsor-text">
-    <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
-    اعرض اسم مخبرك، صيدليتك، أو عيادتك هنا
+<!-- شريط الرعاية الإعلانية التجريبي (ثابت + نافذة تفاصيل) -->
+<div class="sponsor-bar" id="sponsorBarDemo">
+  <div class="sponsor-text" onclick="openSponsorModal()" style="cursor:pointer;flex:1;">
+    <strong id="spTitle">💊 صيدلية الشفاء الحديثة (نموذج)</strong>
+    <span id="spSub">تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل</span>
   </div>
-  <a class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank">
-    أعلن معنا 📲
-  </a>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" onclick="event.stopPropagation(); toggleSponsorDemo();" style="width:auto;padding:7px 9px;font-size:0.76rem;background:#334155;color:#e2e8f0;border-radius:8px;white-space:nowrap;">
+      تبديل 🔄
+    </button>
+    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+      واتساب 📲
+    </a>
+  </div>
+</div>
+
+<!-- نافذة تفاصيل الراعي -->
+<div id="sponsorModal" class="ios-modal" onclick="closeSponsorModal(event)">
+  <div class="ios-box" style="text-align:right;">
+    <h3 id="smTitle" style="margin:0 0 10px;color:#0f766e;"></h3>
+    <p id="smDesc" style="margin:0 0 10px;font-size:0.92rem;color:#334155;"></p>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:0.88rem;line-height:1.8;margin-bottom:14px;">
+      <div><strong>📍 العنوان:</strong> <span id="smAddress"></span></div>
+      <div><strong>🕒 الدوام:</strong> <span id="smHours"></span></div>
+      <div><strong>📞 الهاتف:</strong> <span id="smPhone"></span></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <a id="smCallBtn" href="#" style="flex:1;text-align:center;padding:12px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📞 اتصال</a>
+      <a id="smWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
+    </div>
+    <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض النموذج التالي (صيدلية / مخبر)</button>
+    <button type="button" class="btn-secondary" onclick="document.getElementById('sponsorModal').style.display='none'">إغلاق</button>
+  </div>
 </div>
 
 <!-- نافذة إرشادات التثبيت لآيفون -->
@@ -556,11 +585,23 @@
     }
   }
 
-  // ---- الأدوية والمخزون والمنبّه ----
+  function toggleAlarmInput() {
+    const enabled = document.getElementById('medAlarmEnabled').checked;
+    const input = document.getElementById('medAlarmTime');
+    input.disabled = !enabled;
+    if (!enabled) {
+      input.value = '';
+    } else if (!input.value) {
+      input.value = '08:00';
+    }
+  }
+
   function addMed() {
     const name = document.getElementById('medName').value.trim();
     const time = document.getElementById('medTime').value;
-    const alarmTime = document.getElementById('medAlarmTime').value || '08:00';
+    const alarmEnabled = document.getElementById('medAlarmEnabled').checked;
+    const rawAlarm = document.getElementById('medAlarmTime').value;
+    const alarmTime = (alarmEnabled && rawAlarm) ? rawAlarm : null;
     const stockVal = document.getElementById('medStock').value.trim();
     const stock = stockVal !== '' ? Math.max(0, parseInt(stockVal)) : null;
 
@@ -569,6 +610,8 @@
     localStorage.setItem('hc_meds', JSON.stringify(meds));
     document.getElementById('medName').value = '';
     document.getElementById('medStock').value = '';
+    document.getElementById('medAlarmEnabled').checked = false;
+    toggleAlarmInput();
     renderMeds();
   }
 
@@ -581,6 +624,25 @@
         newStock = newDone ? Math.max(0, m.stock - 1) : m.stock + 1;
       }
       return { ...m, done: newDone, stock: newStock };
+    });
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    renderMeds();
+  }
+
+  function toggleMedAlarm(id) {
+    meds = meds.map(m => {
+      if (m.id !== id) return m;
+      if (m.alarmTime) return { ...m, alarmTime: null };
+      const picked = prompt('أدخل ساعة المنبّه (بصيغة 24 ساعة مثل 08:00):', '08:00');
+      if (!picked) return m;
+      const trimmed = picked.trim();
+      if (!/^\d{1,2}:\d{2}$/.test(trimmed)) {
+        alert('صيغة الوقت غير صحيحة، استخدم مثل 08:00 أو 20:30');
+        return m;
+      }
+      const [h, min] = trimmed.split(':').map(Number);
+      const formatted = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+      return { ...m, alarmTime: formatted };
     });
     localStorage.setItem('hc_meds', JSON.stringify(meds));
     renderMeds();
@@ -618,8 +680,8 @@
 
   function downloadDailyAlarmIcs(id) {
     const med = meds.find(m => m.id === id);
-    if (!med) return;
-    const [hh, mm] = (med.alarmTime || '08:00').split(':').map(v => String(parseInt(v, 10) || 0).padStart(2, '0'));
+    if (!med || !med.alarmTime) return;
+    const [hh, mm] = med.alarmTime.split(':').map(v => String(parseInt(v, 10) || 0).padStart(2, '0'));
     const now = new Date();
     const y = now.getFullYear();
     const mo = String(now.getMonth() + 1).padStart(2, '0');
@@ -723,7 +785,7 @@
       return `
         <li class="med-item ${m.done ? 'done' : ''}">
           <div class="med-top">
-            <div style="flex:1">
+            <div style="flex:1;min-width:140px;">
               <strong>${m.name}</strong>
               <div class="med-badges">
                 <span class="badge badge-time">🕒 ${m.time}</span>
@@ -732,7 +794,10 @@
               </div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
-              <button class="btn-small btn-alarm" onclick="downloadDailyAlarmIcs(${m.id})" title="إضافة إلى تقويم/منبّه الهاتف">🔔 منبّه يومي</button>
+              <button class="btn-small btn-alarm" onclick="toggleMedAlarm(${m.id})">
+                ${m.alarmTime ? '🔕 إلغاء المنبّه' : '⏰ ضبط منبّه'}
+              </button>
+              ${m.alarmTime ? `<button class="btn-small btn-cal" onclick="downloadDailyAlarmIcs(${m.id})" title="تصدير إلى تقويم الهاتف">📅 تقويم</button>` : ''}
               <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
               <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
             </div>
@@ -748,7 +813,6 @@
     }).join('');
   }
 
-  // ---- القراءات ----
   function addReading() {
     const sys = parseFloat(document.getElementById('bpSys').value) || null;
     const dia = parseFloat(document.getElementById('bpDia').value) || null;
@@ -813,7 +877,6 @@
     }).join('');
   }
 
-  // ---- التقرير الطبي المفصل ----
   function generateReportText() {
     const count = parseInt(document.getElementById('reportCount').value) || 10;
     const subset = readings.slice(0, count);
@@ -892,7 +955,6 @@
     });
   }
 
-  // ---- زر التثبيت الذكي ----
   let deferredPrompt = null;
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -930,7 +992,6 @@
     }
   }
 
-  // ---- نافذة حول التطبيق والحقوق ----
   function openAboutModal() {
     document.getElementById('aboutModal').style.display = 'flex';
   }
@@ -940,6 +1001,63 @@
       e.currentTarget.style.display = 'none';
     }
   }
+
+  const sponsorDemos = [
+    {
+      title: '💊 صيدلية الشفاء الحديثة',
+      sub: 'تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل',
+      desc: 'خدمة استشارات دوائية، قياس ضغط وسكر مجاني، وتوصيل سريع لكبار السن ضمن المدينة.',
+      address: 'اللاذقية — الشارع الرئيسي (مثال تجريبي)',
+      hours: 'يومياً من 8:30 صباحاً حتى 11:00 مساءً',
+      phone: '0985246293',
+      wa: '963985246293',
+      waText: 'مرحباً، أرغب بالاستفسار عن توفر دواء (عبر تطبيق مرافقي الصحي)'
+    },
+    {
+      title: '🔬 مخبر الأمل للتحاليل الطبية',
+      sub: 'تحاليل شاملة وسحب عينات منزلي — اضغط للتفاصيل',
+      desc: 'فحوصات السكر التراكمي، الدهون، الغدة، والفيتامينات مع إرسال النتائج عبر واتساب.',
+      address: 'اللاذقية — بناء الأطباء الطابق الأول (مثال تجريبي)',
+      hours: 'السبت - الخميس: 8:00 صباحاً حتى 4:00 عصراً',
+      phone: '0985246293',
+      wa: '963985246293',
+      waText: 'مرحباً، أرغب بحجز موعد سحب عينة منزلي (عبر تطبيق مرافقي الصحي)'
+    }
+  ];
+
+  let currentSponsorIdx = 0;
+
+  function applySponsorDemo() {
+    const s = sponsorDemos[currentSponsorIdx];
+    document.getElementById('spTitle').textContent = s.title + ' (نموذج)';
+    document.getElementById('spSub').textContent = s.sub;
+    document.getElementById('spWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+
+    document.getElementById('smTitle').textContent = s.title;
+    document.getElementById('smDesc').textContent = s.desc;
+    document.getElementById('smAddress').textContent = s.address;
+    document.getElementById('smHours').textContent = s.hours;
+    document.getElementById('smPhone').textContent = s.phone;
+    document.getElementById('smCallBtn').href = `tel:${s.phone}`;
+    document.getElementById('smWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+  }
+
+  function toggleSponsorDemo() {
+    currentSponsorIdx = (currentSponsorIdx + 1) % sponsorDemos.length;
+    applySponsorDemo();
+  }
+
+  function openSponsorModal() {
+    document.getElementById('sponsorModal').style.display = 'flex';
+  }
+
+  function closeSponsorModal(e) {
+    if (e.target.id === 'sponsorModal') {
+      e.currentTarget.style.display = 'none';
+    }
+  }
+
+  applySponsorDemo();
 
   window.addEventListener('appinstalled', () => {
     document.getElementById('installBar').style.display = 'none';
