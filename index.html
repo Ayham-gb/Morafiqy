@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مرافقي الصحي - التقرير الطبي المفصل</title>
+  <title>مرافقي الصحي - متابعة شاملة لكبار السن</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
   <style>
@@ -15,32 +15,53 @@
       --text: #0f172a;
       --muted: #475569;
       --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
       --success: #16a34a;
       --whatsapp: #25D366;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-    body { margin: 0; padding: 0 0 90px; background: var(--bg); color: var(--text); }
+    body { margin: 0; padding: 0 0 110px; background: var(--bg); color: var(--text); }
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
       box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    header h1 { margin: 0 0 4px; font-size: 1.5rem; }
     header p { margin: 0; font-size: 0.95rem; opacity: 0.95; }
 
-    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+    /* زر الطوارئ الثابت أعلى الصفحة */
+    .sos-banner {
+      background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+      color: white;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      text-decoration: none;
+    }
+    .sos-text strong { display: block; font-size: 1.1rem; }
+    .sos-text span { font-size: 0.85rem; opacity: 0.95; }
+    .sos-icon { font-size: 1.8rem; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
     .tab-btn {
       flex: 1; background: white; color: var(--muted);
       border: 2px solid #cbd5e1; padding: 12px 4px;
-      font-size: 0.95rem; font-weight: bold; border-radius: 12px; cursor: pointer;
+      font-size: 0.92rem; font-weight: bold; border-radius: 12px; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
@@ -48,13 +69,13 @@
     .section.active { display: block; }
 
     .card {
-      background: var(--card); border-radius: 16px; padding: 18px;
-      margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: var(--card); border-radius: 16px; padding: 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border: 1px solid #e2e8f0;
     }
-    .card h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--primary-dark); }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--primary-dark); }
 
-    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 0.95rem; }
+    label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
     input, select, textarea {
       width: 100%; padding: 12px; font-size: 1rem;
       border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px;
@@ -71,86 +92,144 @@
     }
     .btn-primary { background: var(--primary); color: white; }
     .btn-whatsapp {
-      background: var(--whatsapp); color: white; font-size: 1.1rem;
+      background: var(--whatsapp); color: white; font-size: 1.05rem;
       margin-top: 8px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
     }
-    .btn-secondary {
-      background: #e2e8f0; color: var(--text); margin-top: 8px;
-    }
-    .btn-reset { background: #f1f5f9; color: var(--muted); font-size: 0.95rem; padding: 10px; margin-top: 8px; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    .btn-reset { background: #f1f5f9; color: var(--muted); font-size: 0.92rem; padding: 10px; margin-top: 8px; }
 
     .med-item, .reading-item {
-      display: flex; align-items: center; justify-content: space-between;
       padding: 12px; border-radius: 12px; background: #f8fafc;
-      border: 1px solid #e2e8f0; margin-bottom: 10px; gap: 10px;
+      border: 1px solid #e2e8f0; margin-bottom: 10px;
     }
-    .med-item.done { background: #dcfce7; border-color: #86efac; text-decoration: line-through; opacity: 0.85; }
-    .med-time {
-      display: inline-block; font-size: 0.85rem; background: #e0f2fe;
-      color: #0369a1; padding: 3px 8px; border-radius: 6px; margin-top: 4px; font-weight: bold;
+    .med-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .med-item.done { background: #dcfce7; border-color: #86efac; opacity: 0.9; }
+    .med-item.done strong { text-decoration: line-through; }
+
+    .med-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge {
+      font-size: 0.82rem; padding: 3px 8px; border-radius: 6px; font-weight: bold;
     }
-    .reading-item { border-right: 5px solid var(--primary); }
-    .reading-date { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    .badge-time { background: #e0f2fe; color: #0369a1; }
+    .badge-stock { background: #f1f5f9; color: #334155; }
+    .badge-low { background: var(--warning-bg); color: var(--warning); border: 1px solid #f59e0b; }
+
+    .low-alert {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--warning-bg); color: #92400e;
+      font-size: 0.88rem; font-weight: bold;
+    }
+
+    .reading-item { border-right: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .reading-date { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
 
     .btn-small { width: auto; padding: 8px 12px; font-size: 0.9rem; border-radius: 8px; }
     .btn-check { background: var(--success); color: white; }
     .btn-del { background: #fee2e2; color: var(--danger); }
+    .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; }
 
     .symptoms-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .sym-btn {
       width: auto; flex: 1 1 30%; padding: 10px 6px; font-size: 0.9rem;
       background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; border-radius: 10px;
     }
-    .sym-btn.selected { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .sym-btn.selected { background: var(--warning-bg); border-color: #f59e0b; color: #92400e; }
+
+    .emergency-card {
+      background: #fef2f2; border: 2px solid #fca5a5; border-radius: 12px;
+      padding: 12px; margin-bottom: 12px; font-size: 0.95rem; line-height: 1.7;
+    }
 
     .preview-box {
       background: #f8fafc; border: 2px dashed var(--primary);
-      border-radius: 12px; padding: 12px; font-size: 0.95rem;
-      white-space: pre-wrap; line-height: 1.6; max-height: 300px;
-      overflow-y: auto; margin: 12px 0;
+      border-radius: 12px; padding: 12px; font-size: 0.92rem;
+      white-space: pre-wrap; line-height: 1.6; max-height: 280px;
+      overflow-y: auto; margin: 10px 0;
     }
 
-    .note { font-size: 0.9rem; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+    .note { font-size: 0.88rem; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.5; }
     .empty-msg { text-align: center; color: var(--muted); padding: 12px; font-size: 0.95rem; }
+
+    /* شريط الرعاية الإعلانية الثابت في الأسفل */
+    .sponsor-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #0f172a;
+      color: white;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+      z-index: 999;
+    }
+    .sponsor-text { font-size: 0.82rem; line-height: 1.4; }
+    .sponsor-text strong { color: #5eead4; display: block; font-size: 0.88rem; }
+    .sponsor-btn {
+      width: auto; padding: 8px 12px; font-size: 0.82rem;
+      background: var(--whatsapp); color: white; border-radius: 8px;
+      text-decoration: none; white-space: nowrap; font-weight: bold;
+    }
   </style>
 </head>
 <body>
 
 <header>
   <h1>🩺 مرافقي الصحي</h1>
-  <p>متابعة شاملة وتقرير طبي مفصل للطبيب</p>
+  <p>الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
 </header>
 
 <div class="container">
+  <!-- زر الطوارئ السريع -->
+  <a id="sosLink" href="#" class="sos-banner" onclick="return checkSosNumber()">
+    <div class="sos-text">
+      <strong>🆘 اتصال طوارئ عاجل</strong>
+      <span id="sosSubtitle">اضغط هنا لإضافة رقم المرافق من قسم (البطاقة)</span>
+    </div>
+    <div class="sos-icon">📞</div>
+  </a>
+
+  <!-- أزرار التنقل -->
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('meds', this)">💊 الأدوية</button>
     <button class="tab-btn" onclick="switchTab('readings', this)">❤️ القراءات</button>
-    <button class="tab-btn" onclick="switchTab('report', this)">📄 تقرير الطبيب</button>
+    <button class="tab-btn" onclick="switchTab('card', this)">🪪 البطاقة</button>
+    <button class="tab-btn" onclick="switchTab('report', this)">📄 التقرير</button>
   </div>
 
-  <!-- القسم 1: الأدوية -->
+  <!-- القسم 1: الأدوية والمخزون -->
   <div id="tab-meds" class="section active">
     <div class="card">
       <h2>➕ إضافة دواء جديد</h2>
       <label for="medName">اسم الدواء والجرعة:</label>
       <input type="text" id="medName" placeholder="مثال: دواء الضغط (5 ملغ)">
 
-      <label for="medTime">وقت التناول:</label>
-      <select id="medTime">
-        <option value="صباحاً قبل الأكل">صباحاً قبل الأكل</option>
-        <option value="صباحاً بعد الأكل">صباحاً بعد الأكل</option>
-        <option value="ظهراً">ظهراً</option>
-        <option value="مساءً قبل الأكل">مساءً قبل الأكل</option>
-        <option value="مساءً بعد الأكل">مساءً بعد الأكل</option>
-        <option value="قبل النوم">قبل النوم</option>
-      </select>
+      <div class="row">
+        <div>
+          <label for="medTime">وقت التناول:</label>
+          <select id="medTime">
+            <option value="صباحاً قبل الأكل">صباحاً قبل الأكل</option>
+            <option value="صباحاً بعد الأكل">صباحاً بعد الأكل</option>
+            <option value="ظهراً">ظهراً</option>
+            <option value="مساءً قبل الأكل">مساءً قبل الأكل</option>
+            <option value="مساءً بعد الأكل">مساءً بعد الأكل</option>
+            <option value="قبل النوم">قبل النوم</option>
+          </select>
+        </div>
+        <div>
+          <label for="medStock">عدد الحبوب المتبقية:</label>
+          <input type="number" id="medStock" placeholder="مثال: 30" min="0">
+        </div>
+      </div>
+
       <button class="btn-primary" onclick="addMed()">إضافة إلى الجدول</button>
     </div>
 
     <div class="card">
       <h2>📋 جدول أدوية اليوم</h2>
       <ul id="medList" style="list-style:none;padding:0;margin:0;"></ul>
-      <button class="btn-reset" onclick="resetMedsToday()">إعادة ضبط علامات (تم) ليوم جديد</button>
+      <button class="btn-reset" onclick="resetMedsToday()">🔄 إعادة ضبط علامات (تم) ليوم جديد</button>
     </div>
   </div>
 
@@ -183,7 +262,7 @@
       <label for="spo2Val">نسبة الأكسجين (%):</label>
       <input type="number" id="spo2Val" placeholder="98">
 
-      <label>أعراض سريعة (اضغط للاختيار):</label>
+      <label>أعراض سريعة (اضغط للاختيار بدون كتابة):</label>
       <div class="symptoms-grid" id="symGrid">
         <button type="button" class="sym-btn" onclick="toggleSym(this, 'صداع')">🤕 صداع</button>
         <button type="button" class="sym-btn" onclick="toggleSym(this, 'دوخة')">😵 دوخة</button>
@@ -205,10 +284,12 @@
     </div>
   </div>
 
-  <!-- القسم 3: التقرير المفصل للطبيب -->
-  <div id="tab-report" class="section">
+  <!-- القسم 3: البطاقة الصحية الطارئة -->
+  <div id="tab-card" class="section">
     <div class="card">
-      <h2>👤 البيانات الصحية الأساسية للمريض</h2>
+      <h2>🪪 البطاقة الصحية الطارئة</h2>
+      <div class="emergency-card" id="emergencySummary"></div>
+
       <label for="patientName">اسم المريض:</label>
       <input type="text" id="patientName" placeholder="الاسم الكامل" oninput="saveSettings()">
 
@@ -233,22 +314,31 @@
         </div>
       </div>
 
-      <label for="medicalHistory">الأمراض المزمنة أو الحساسية من أدوية:</label>
+      <label for="medicalHistory">الأمراض المزمنة والحساسية من أدوية:</label>
       <input type="text" id="medicalHistory" placeholder="مثال: ضغط، سكري، حساسية بنسلين" oninput="saveSettings()">
+
+      <label for="emergencyName">اسم أقرب شخص للطوارئ (الابن/المرافق):</label>
+      <input type="text" id="emergencyName" placeholder="مثال: محمد (الابن)" oninput="saveSettings()">
+
+      <label for="emergencyPhone">رقم هاتف الطوارئ للاتصال المباشر:</label>
+      <input type="tel" id="emergencyPhone" placeholder="مثال: 09XXXXXXXX" oninput="saveSettings()">
 
       <label for="doctorPhone">رقم واتساب الطبيب (مع رمز الدولة بدون +):</label>
       <input type="tel" id="doctorPhone" placeholder="مثال لسوريا: 9639XXXXXXXX" oninput="saveSettings()">
+    </div>
+  </div>
 
+  <!-- القسم 4: التقرير الطبي المفصل -->
+  <div id="tab-report" class="section">
+    <div class="card">
+      <h2>📄 معاينة التقرير الطبي المفصل</h2>
       <label for="reportCount">عدد القراءات المطلوبة في التقرير:</label>
       <select id="reportCount" onchange="updateReportPreview()">
         <option value="5">آخر 5 قراءات</option>
         <option value="10" selected>آخر 10 قراءات</option>
         <option value="20">آخر 20 قراءة</option>
       </select>
-    </div>
 
-    <div class="card">
-      <h2>📄 معاينة التقرير المفصل</h2>
       <div id="reportPreview" class="preview-box"></div>
 
       <button class="btn-whatsapp" onclick="sendWhatsAppReport()">
@@ -262,18 +352,33 @@
   </div>
 </div>
 
+<!-- شريط الرعاية الإعلانية -->
+<div class="sponsor-bar">
+  <div class="sponsor-text">
+    <strong>✨ مساحة رعاية متاحة (اللاذقية)</strong>
+    اعرض اسم مخبرك أو صيدليتك هنا
+  </div>
+  <!-- استبدل الرقم برقم واتسابك مع رمز الدولة 963 -->
+  <a class="sponsor-btn" href="https://wa.me/9639XXXXXXXX?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank">
+    أعلن معنا 📲
+  </a>
+</div>
+
 <script>
   let meds = JSON.parse(localStorage.getItem('hc_meds')) || [];
   let readings = JSON.parse(localStorage.getItem('hc_readings')) || [];
   let settings = JSON.parse(localStorage.getItem('hc_settings')) || {
-    name: '', age: '', blood: '', history: '', phone: ''
+    name: '', age: '', blood: '', history: '', emergencyName: '', emergencyPhone: '', phone: ''
   };
   let selectedSyms = [];
 
+  // تحميل الإعدادات
   document.getElementById('patientName').value = settings.name || '';
   document.getElementById('patientAge').value = settings.age || '';
   document.getElementById('bloodType').value = settings.blood || '';
   document.getElementById('medicalHistory').value = settings.history || '';
+  document.getElementById('emergencyName').value = settings.emergencyName || '';
+  document.getElementById('emergencyPhone').value = settings.emergencyPhone || '';
   document.getElementById('doctorPhone').value = settings.phone || '';
 
   function switchTab(tab, btn) {
@@ -282,6 +387,7 @@
     document.getElementById('tab-' + tab).classList.add('active');
     btn.classList.add('active');
     if (tab === 'report') updateReportPreview();
+    if (tab === 'card') renderEmergencyCard();
   }
 
   function saveSettings() {
@@ -290,10 +396,43 @@
       age: document.getElementById('patientAge').value.trim(),
       blood: document.getElementById('bloodType').value,
       history: document.getElementById('medicalHistory').value.trim(),
+      emergencyName: document.getElementById('emergencyName').value.trim(),
+      emergencyPhone: document.getElementById('emergencyPhone').value.trim(),
       phone: document.getElementById('doctorPhone').value.trim()
     };
     localStorage.setItem('hc_settings', JSON.stringify(settings));
+    renderEmergencyCard();
     updateReportPreview();
+  }
+
+  function renderEmergencyCard() {
+    const sosLink = document.getElementById('sosLink');
+    const sosSub = document.getElementById('sosSubtitle');
+    if (settings.emergencyPhone) {
+      sosLink.href = `tel:${settings.emergencyPhone}`;
+      sosSub.textContent = `اتصال فوري بـ: ${settings.emergencyName || 'المرافق'} (${settings.emergencyPhone})`;
+    } else {
+      sosLink.href = '#';
+      sosSub.textContent = 'اضغط هنا لإضافة رقم المرافق من قسم (البطاقة)';
+    }
+
+    document.getElementById('emergencySummary').innerHTML = `
+      <strong>👤 الاسم:</strong> ${settings.name || 'غير محدد'}
+      ${settings.age ? ` | <strong>العمر:</strong> ${settings.age}` : ''}<br>
+      <strong>🩸 فصيلة الدم:</strong> ${settings.blood || 'غير محددة'}<br>
+      <strong>⚠️ الحساسية/الأمراض:</strong> ${settings.history || 'لا توجد بيانات مسجلة'}<br>
+      <strong>📞 للطوارئ:</strong> ${settings.emergencyName || '—'} ${settings.emergencyPhone || ''}
+    `;
+  }
+
+  function checkSosNumber() {
+    if (!settings.emergencyPhone) {
+      alert('يرجى إدخال رقم هاتف الطوارئ أولاً في قسم (البطاقة).');
+      const cardBtn = document.querySelectorAll('.tab-btn')[2];
+      switchTab('card', cardBtn);
+      return false;
+    }
+    return true;
   }
 
   function toggleSym(btn, sym) {
@@ -305,20 +444,43 @@
     }
   }
 
+  // ---- الأدوية والمخزون ----
   function addMed() {
     const name = document.getElementById('medName').value.trim();
     const time = document.getElementById('medTime').value;
+    const stockVal = document.getElementById('medStock').value.trim();
+    const stock = stockVal !== '' ? Math.max(0, parseInt(stockVal)) : null;
+
     if (!name) return alert('يرجى كتابة اسم الدواء أولاً');
-    meds.push({ id: Date.now(), name, time, done: false });
+    meds.push({ id: Date.now(), name, time, done: false, stock });
     localStorage.setItem('hc_meds', JSON.stringify(meds));
     document.getElementById('medName').value = '';
+    document.getElementById('medStock').value = '';
     renderMeds();
   }
 
   function toggleMed(id) {
-    meds = meds.map(m => m.id === id ? { ...m, done: !m.done } : m);
+    meds = meds.map(m => {
+      if (m.id !== id) return m;
+      const newDone = !m.done;
+      let newStock = m.stock;
+      if (typeof m.stock === 'number') {
+        newStock = newDone ? Math.max(0, m.stock - 1) : m.stock + 1;
+      }
+      return { ...m, done: newDone, stock: newStock };
+    });
     localStorage.setItem('hc_meds', JSON.stringify(meds));
     renderMeds();
+  }
+
+  function refillMed(id) {
+    const add = prompt('كم حبة أضفت للعلبة الجديدة؟', '30');
+    const num = parseInt(add);
+    if (!isNaN(num) && num > 0) {
+      meds = meds.map(m => m.id === id ? { ...m, stock: (m.stock || 0) + num } : m);
+      localStorage.setItem('hc_meds', JSON.stringify(meds));
+      renderMeds();
+    }
   }
 
   function deleteMed(id) {
@@ -341,20 +503,36 @@
       list.innerHTML = '<div class="empty-msg">لا توجد أدوية مضافة بعد.</div>';
       return;
     }
-    list.innerHTML = meds.map(m => `
-      <li class="med-item ${m.done ? 'done' : ''}">
-        <div style="flex:1">
-          <strong>${m.name}</strong><br>
-          <span class="med-time">🕒 ${m.time}</span>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
-          <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
-        </div>
-      </li>
-    `).join('');
+    list.innerHTML = meds.map(m => {
+      const hasStock = typeof m.stock === 'number';
+      const isLow = hasStock && m.stock <= 5;
+      return `
+        <li class="med-item ${m.done ? 'done' : ''}">
+          <div class="med-top">
+            <div style="flex:1">
+              <strong>${m.name}</strong>
+              <div class="med-badges">
+                <span class="badge badge-time">🕒 ${m.time}</span>
+                ${hasStock ? `<span class="badge ${isLow ? 'badge-low' : 'badge-stock'}">💊 المتبقي: ${m.stock}</span>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
+              <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
+            </div>
+          </div>
+          ${isLow ? `
+            <div class="low-alert" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span>⚠️ الدواء على وشك النفاد (${m.stock} متبقية)</span>
+              <button class="btn-small btn-refill" onclick="refillMed(${m.id})">+ تعبئة</button>
+            </div>
+          ` : ''}
+        </li>
+      `;
+    }).join('');
   }
 
+  // ---- القراءات ----
   function addReading() {
     const sys = parseFloat(document.getElementById('bpSys').value) || null;
     const dia = parseFloat(document.getElementById('bpDia').value) || null;
@@ -419,6 +597,7 @@
     }).join('');
   }
 
+  // ---- التقرير الطبي المفصل ----
   function generateReportText() {
     const count = parseInt(document.getElementById('reportCount').value) || 10;
     const subset = readings.slice(0, count);
@@ -437,7 +616,8 @@
       msg += `- لا توجد أدوية مسجلة\n`;
     } else {
       meds.forEach(m => {
-        msg += `• ${m.name} (${m.time}) — ${m.done ? '[تم التناول ✓]' : '[لم يُؤخذ بعد]'}\n`;
+        const stockText = typeof m.stock === 'number' ? ` | المتبقي: ${m.stock}` : '';
+        msg += `• ${m.name} (${m.time}) — ${m.done ? '[تم التناول ✓]' : '[لم يُؤخذ بعد]'}${stockText}\n`;
       });
     }
 
@@ -483,7 +663,7 @@
 
   function sendWhatsAppReport() {
     const phone = settings.phone.replace(/[^0-9]/g, '');
-    if (!phone) return alert('يرجى إدخال رقم واتساب الطبيب مع رمز الدولة (مثال لسوريا: 9639XXXXXXXX)');
+    if (!phone) return alert('يرجى إدخال رقم واتساب الطبيب مع رمز الدولة في قسم (البطاقة) أولاً.');
     const text = generateReportText();
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
   }
@@ -501,6 +681,7 @@
 
   renderMeds();
   renderReadings();
+  renderEmergencyCard();
   updateReportPreview();
 </script>
 </body>
