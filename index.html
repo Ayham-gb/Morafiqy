@@ -419,17 +419,27 @@
         📋 نسخ نص التقرير
       </button>
       <p class="note">جميع البيانات محفوظة على هاتفك فقط لخصوصيتك الكاملة.</p>
-      <div style="margin-top:14px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;font-size:0.84rem;color:#475569;line-height:1.7;">
-  <strong style="color:#0f172a;display:block;margin-bottom:4px;">⚖️ حقوق الملكية وإخلاء المسؤولية</strong>
-  جميع الحقوق محفوظة لتطبيق <strong>«مرافقي الصحي»</strong> © 2026. يُمنع نسخ أو إعادة نشر أو استغلال الشيفرة أو الهوية التجارية لأغراض تجارية دون إذن خطي مسبق.
-  <br><br>
-  <strong>تنبيه طبي:</strong> التطبيق أداة تنظيم ومتابعة ذاتية تعمل محلياً على هاتف المستخدم، ولا يُعد بديلاً عن الاستشارة الطبية المباشرة أو التشخيص السريري. في الحالات الإسعافية يُرجى الاتصال بالطوارئ أو التوجه لأقرب مركز طبي فوراً.
-</div>
 
+      <div style="margin-top:14px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;font-size:0.84rem;color:#475569;line-height:1.7;">
+        <strong style="color:#0f172a;display:block;margin-bottom:4px;">⚖️ حقوق الملكية وإخلاء المسؤولية</strong>
+        جميع الحقوق محفوظة لتطبيق <strong>«مرافقي الصحي»</strong> © 2026. يُمنع نسخ أو إعادة نشر أو استغلال الشيفرة أو الهوية التجارية لأغراض تجارية دون إذن خطي مسبق.
+        <br><br>
+        <strong>تنبيه طبي:</strong> التطبيق أداة تنظيم ومتابعة ذاتية تعمل محلياً على هاتف المستخدم، ولا يُعد بديلاً عن الاستشارة الطبية المباشرة أو التشخيص السريري. في الحالات الإسعافية يُرجى الاتصال بالطوارئ أو التوجه لأقرب مركز طبي فوراً.
+      </div>
     </div>
+  </div>
+
+  <!-- سطر الحقوق المختصر وزر النافذة المنبثقة (يظهر في كل الصفحات) -->
+  <div style="text-align:center;margin:18px 0 8px;font-size:0.82rem;color:#64748b;">
+    © مرافقي الصحي 2026 — أداة متابعة ذاتية وليست بديلاً طبياً
+    <br>
+    <button type="button" onclick="openAboutModal()" style="width:auto;background:none;color:#0f766e;text-decoration:underline;font-size:0.84rem;padding:4px 8px;margin-top:4px;font-weight:bold;">
+      ℹ️ حول التطبيق والحقوق
+    </button>
   </div>
 </div>
 
+<!-- شريط الرعاية الإعلانية -->
 <div class="sponsor-bar">
   <div class="sponsor-text">
     <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
@@ -440,6 +450,7 @@
   </a>
 </div>
 
+<!-- نافذة إرشادات التثبيت لآيفون -->
 <div id="iosInstallModal" class="ios-modal" onclick="closeIosModal(event)">
   <div class="ios-box">
     <h3 style="margin:0 0 10px;color:#0f766e;">تثبيت التطبيق على آيفون</h3>
@@ -448,6 +459,20 @@
       2. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم <strong>Add</strong>.
     </p>
     <button type="button" class="btn-primary" onclick="document.getElementById('iosInstallModal').style.display='none'">فهمت</button>
+  </div>
+</div>
+
+<!-- نافذة حول التطبيق والحقوق -->
+<div id="aboutModal" class="ios-modal" onclick="closeAboutModal(event)">
+  <div class="ios-box" style="text-align:right;">
+    <h3 style="margin:0 0 10px;color:#0f766e;">⚖️ حول التطبيق والحقوق</h3>
+    <p style="margin:0 0 10px;font-size:0.9rem;color:#334155;">
+      <strong>حقوق الملكية:</strong> جميع الحقوق محفوظة لتطبيق <strong>«مرافقي الصحي»</strong> © 2026. يُمنع نسخ أو إعادة نشر أو استغلال الشيفرة أو الهوية التجارية لأغراض تجارية دون إذن خطي مسبق.
+    </p>
+    <p style="margin:0 0 14px;font-size:0.9rem;color:#334155;">
+      <strong>إخلاء مسؤولية طبي:</strong> التطبيق أداة تنظيم ومتابعة ذاتية (الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب) ويعمل محلياً على هاتف المستخدم دون خادم خارجي؛ ولا يُعد بديلاً عن الاستشارة الطبية المباشرة أو التشخيص السريري. في الحالات الإسعافية يُرجى التوجه لأقرب مركز طبي أو الاتصال بالطوارئ فوراً.
+    </p>
+    <button type="button" class="btn-primary" onclick="document.getElementById('aboutModal').style.display='none'">إغلاق</button>
   </div>
 </div>
 
@@ -901,6 +926,17 @@
 
   function closeIosModal(e) {
     if (e.target.id === 'iosInstallModal') {
+      e.currentTarget.style.display = 'none';
+    }
+  }
+
+  // ---- نافذة حول التطبيق والحقوق ----
+  function openAboutModal() {
+    document.getElementById('aboutModal').style.display = 'flex';
+  }
+
+  function closeAboutModal(e) {
+    if (e.target.id === 'aboutModal') {
       e.currentTarget.style.display = 'none';
     }
   }
