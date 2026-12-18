@@ -57,6 +57,48 @@
     .sos-text span { font-size: 0.85rem; opacity: 0.95; }
     .sos-icon { font-size: 1.8rem; }
 
+    /* شريط التثبيت الذكي (أندرويد وآيفون) */
+    .install-bar {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .install-btn {
+      width: auto;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      background: #0d9488;
+      color: #fff;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .ios-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .ios-box {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      line-height: 1.7;
+    }
+
     .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
     .tab-btn {
       flex: 1; background: white; color: var(--muted);
@@ -189,6 +231,15 @@
     </div>
     <div class="sos-icon">📞</div>
   </a>
+
+  <!-- شريط تثبيت التطبيق (أندرويد وآيفون) -->
+  <div id="installBar" class="install-bar">
+    <div>
+      <strong>📲 ثبّت التطبيق على هاتفك</strong>
+      <div style="font-size:0.85rem;">وصول سريع وبدون متصفح</div>
+    </div>
+    <button type="button" id="installBtn" class="install-btn" onclick="handleInstallClick()">تثبيت</button>
+  </div>
 
   <!-- أزرار التنقل -->
   <div class="tabs">
@@ -324,7 +375,7 @@
       <input type="tel" id="emergencyPhone" placeholder="مثال: 09XXXXXXXX" oninput="saveSettings()">
 
       <label for="doctorPhone">رقم واتساب الطبيب (مع رمز الدولة بدون +):</label>
-      <input type="tel" id="doctorPhone" placeholder="مثال لسوريا: 963985246293" oninput="saveSettings()">
+      <input type="tel" id="doctorPhone" placeholder="مثال لسوريا: 9639XXXXXXXX" oninput="saveSettings()">
     </div>
   </div>
 
@@ -355,13 +406,24 @@
 <!-- شريط الرعاية الإعلانية -->
 <div class="sponsor-bar">
   <div class="sponsor-text">
-   <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
-اعرض اسم مخبرك، صيدليتك، أو عيادتك هنا
+    <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
+    اعرض اسم مخبرك، صيدليتك، أو عيادتك هنا
   </div>
-  <!-- استبدل الرقم برقم واتسابك مع رمز الدولة 963 -->
   <a class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank">
     أعلن معنا 📲
   </a>
+</div>
+
+<!-- نافذة إرشادات التثبيت لآيفون -->
+<div id="iosInstallModal" class="ios-modal" onclick="closeIosModal(event)">
+  <div class="ios-box">
+    <h3 style="margin:0 0 10px;color:#0f766e;">تثبيت التطبيق على آيفون</h3>
+    <p style="margin:0 0 12px;">
+      1. اضغط على زر <strong>المشاركة (Share)</strong> في أسفل Safari.<br>
+      2. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم <strong>Add</strong>.
+    </p>
+    <button type="button" class="btn-primary" onclick="document.getElementById('iosInstallModal').style.display='none'">فهمت</button>
+  </div>
 </div>
 
 <script>
@@ -674,6 +736,50 @@
       alert('تم نسخ التقرير الطبي بنجاح! يمكنك لصقه في أي محادثة.');
     });
   }
+
+  // ---- زر التثبيت الذكي (أندرويد وآيفون) ----
+  let deferredPrompt = null;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  function showInstallBarIfNeeded() {
+    if (isStandalone) return;
+    const bar = document.getElementById('installBar');
+    if (deferredPrompt || isIos) {
+      bar.style.display = 'flex';
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallBarIfNeeded();
+  });
+
+  async function handleInstallClick() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBar').style.display = 'none';
+      return;
+    }
+    if (isIos) {
+      document.getElementById('iosInstallModal').style.display = 'flex';
+    }
+  }
+
+  function closeIosModal(e) {
+    if (e.target.id === 'iosInstallModal') {
+      e.currentTarget.style.display = 'none';
+    }
+  }
+
+  window.addEventListener('appinstalled', () => {
+    document.getElementById('installBar').style.display = 'none';
+  });
+
+  showInstallBarIfNeeded();
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js');
