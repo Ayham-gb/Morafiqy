@@ -39,7 +39,6 @@
 
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
 
-    /* زر الطوارئ الثابت أعلى الصفحة */
     .sos-banner {
       background: linear-gradient(135deg, var(--danger), var(--danger-dark));
       color: white;
@@ -57,7 +56,6 @@
     .sos-text span { font-size: 0.85rem; opacity: 0.95; }
     .sos-icon { font-size: 1.8rem; }
 
-    /* شريط التثبيت الذكي (أندرويد وآيفون) */
     .install-bar {
       display: none;
       background: #ecfdf5;
@@ -153,6 +151,7 @@
       font-size: 0.82rem; padding: 3px 8px; border-radius: 6px; font-weight: bold;
     }
     .badge-time { background: #e0f2fe; color: #0369a1; }
+    .badge-alarm { background: #fef3c7; color: #92400e; }
     .badge-stock { background: #f1f5f9; color: #334155; }
     .badge-low { background: var(--warning-bg); color: var(--warning); border: 1px solid #f59e0b; }
 
@@ -165,10 +164,21 @@
     .reading-item { border-right: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .reading-date { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
 
-    .btn-small { width: auto; padding: 8px 12px; font-size: 0.9rem; border-radius: 8px; }
+    .btn-small { width: auto; padding: 8px 10px; font-size: 0.85rem; border-radius: 8px; }
     .btn-check { background: var(--success); color: white; }
+    .btn-alarm { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
     .btn-del { background: #fee2e2; color: var(--danger); }
     .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; }
+
+    .alarm-banner {
+      display: none;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
 
     .symptoms-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .sym-btn {
@@ -192,7 +202,6 @@
     .note { font-size: 0.88rem; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.5; }
     .empty-msg { text-align: center; color: var(--muted); padding: 12px; font-size: 0.95rem; }
 
-    /* شريط الرعاية الإعلانية الثابت في الأسفل */
     .sponsor-bar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -223,7 +232,6 @@
 </header>
 
 <div class="container">
-  <!-- زر الطوارئ السريع -->
   <a id="sosLink" href="#" class="sos-banner" onclick="return checkSosNumber()">
     <div class="sos-text">
       <strong>🆘 اتصال طوارئ عاجل</strong>
@@ -232,7 +240,16 @@
     <div class="sos-icon">📞</div>
   </a>
 
-  <!-- شريط تثبيت التطبيق (أندرويد وآيفون) -->
+  <div id="alarmBanner" class="alarm-banner">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <strong>⏰ حان موعد الدواء</strong>
+        <div id="alarmBannerText" style="font-size:0.92rem;"></div>
+      </div>
+      <button type="button" class="btn-small btn-alarm" onclick="dismissAlarmBanner()">إغلاق</button>
+    </div>
+  </div>
+
   <div id="installBar" class="install-bar">
     <div>
       <strong>📲 ثبّت التطبيق على هاتفك</strong>
@@ -241,7 +258,6 @@
     <button type="button" id="installBtn" class="install-btn" onclick="handleInstallClick()">تثبيت</button>
   </div>
 
-  <!-- أزرار التنقل -->
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('meds', this)">💊 الأدوية</button>
     <button class="tab-btn" onclick="switchTab('readings', this)">❤️ القراءات</button>
@@ -269,12 +285,16 @@
           </select>
         </div>
         <div>
-          <label for="medStock">عدد الحبوب المتبقية:</label>
-          <input type="number" id="medStock" placeholder="مثال: 30" min="0">
+          <label for="medAlarmTime">ساعة المنبّه اليومي:</label>
+          <input type="time" id="medAlarmTime" value="08:00">
         </div>
       </div>
 
+      <label for="medStock">عدد الحبوب المتبقية:</label>
+      <input type="number" id="medStock" placeholder="مثال: 30" min="0">
+
       <button class="btn-primary" onclick="addMed()">إضافة إلى الجدول</button>
+      <button type="button" class="btn-reset" onclick="requestNotificationPermission()">🔔 تفعيل إشعارات المتصفح عند فتح التطبيق</button>
     </div>
 
     <div class="card">
@@ -403,7 +423,6 @@
   </div>
 </div>
 
-<!-- شريط الرعاية الإعلانية -->
 <div class="sponsor-bar">
   <div class="sponsor-text">
     <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
@@ -414,7 +433,6 @@
   </a>
 </div>
 
-<!-- نافذة إرشادات التثبيت لآيفون -->
 <div id="iosInstallModal" class="ios-modal" onclick="closeIosModal(event)">
   <div class="ios-box">
     <h3 style="margin:0 0 10px;color:#0f766e;">تثبيت التطبيق على آيفون</h3>
@@ -432,9 +450,9 @@
   let settings = JSON.parse(localStorage.getItem('hc_settings')) || {
     name: '', age: '', blood: '', history: '', emergencyName: '', emergencyPhone: '', phone: ''
   };
+  let firedAlarms = JSON.parse(localStorage.getItem('hc_fired_alarms')) || {};
   let selectedSyms = [];
 
-  // تحميل الإعدادات
   document.getElementById('patientName').value = settings.name || '';
   document.getElementById('patientAge').value = settings.age || '';
   document.getElementById('bloodType').value = settings.blood || '';
@@ -506,15 +524,16 @@
     }
   }
 
-  // ---- الأدوية والمخزون ----
+  // ---- الأدوية والمخزون والمنبّه ----
   function addMed() {
     const name = document.getElementById('medName').value.trim();
     const time = document.getElementById('medTime').value;
+    const alarmTime = document.getElementById('medAlarmTime').value || '08:00';
     const stockVal = document.getElementById('medStock').value.trim();
     const stock = stockVal !== '' ? Math.max(0, parseInt(stockVal)) : null;
 
     if (!name) return alert('يرجى كتابة اسم الدواء أولاً');
-    meds.push({ id: Date.now(), name, time, done: false, stock });
+    meds.push({ id: Date.now(), name, time, alarmTime, done: false, stock });
     localStorage.setItem('hc_meds', JSON.stringify(meds));
     document.getElementById('medName').value = '';
     document.getElementById('medStock').value = '';
@@ -555,8 +574,109 @@
 
   function resetMedsToday() {
     meds = meds.map(m => ({ ...m, done: false }));
+    firedAlarms = {};
+    localStorage.setItem('hc_fired_alarms', JSON.stringify(firedAlarms));
     localStorage.setItem('hc_meds', JSON.stringify(meds));
     renderMeds();
+  }
+
+  function escapeIcsText(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+
+  function downloadDailyAlarmIcs(id) {
+    const med = meds.find(m => m.id === id);
+    if (!med) return;
+    const [hh, mm] = (med.alarmTime || '08:00').split(':').map(v => String(parseInt(v, 10) || 0).padStart(2, '0'));
+    const now = new Date();
+    const y = now.getFullYear();
+    const mo = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const dtStart = `${y}${mo}${d}T${hh}${mm}00`;
+    const dtStamp = `${y}${mo}${d}T000000Z`;
+    const summary = escapeIcsText(`دواء: ${med.name}`);
+    const desc = escapeIcsText(`الوقت: ${med.time} — مرافقي الصحي`);
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Morafiqy Health//AR',
+      'BEGIN:VEVENT',
+      `UID:med-${med.id}@morafiqy`,
+      `DTSTAMP:${dtStamp}`,
+      `DTSTART:${dtStart}`,
+      'RRULE:FREQ=DAILY',
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT0M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${summary}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `med-alarm-${med.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function playAlarmTone() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.value = 0.12;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 600);
+    } catch (_) {}
+  }
+
+  function requestNotificationPermission() {
+    if (!('Notification' in window)) {
+      return alert('هذا المتصفح لا يدعم إشعارات النظام؛ سيظل المنبّه الصوتي والملف اليومي يعملان.');
+    }
+    Notification.requestPermission().then(perm => {
+      alert(perm === 'granted' ? 'تم تفعيل الإشعارات بنجاح.' : 'لم يتم منح إذن الإشعارات؛ يمكنك الاعتماد على المنبّه اليومي للتقويم.');
+    });
+  }
+
+  function dismissAlarmBanner() {
+    document.getElementById('alarmBanner').style.display = 'none';
+  }
+
+  function checkDueAlarms() {
+    const now = new Date();
+    const todayKey = now.toISOString().slice(0, 10);
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const nowHM = `${hh}:${mm}`;
+
+    meds.forEach(m => {
+      if (m.done || !m.alarmTime) return;
+      const fireKey = `${todayKey}_${m.id}_${m.alarmTime}`;
+      if (m.alarmTime === nowHM && !firedAlarms[fireKey]) {
+        firedAlarms[fireKey] = true;
+        localStorage.setItem('hc_fired_alarms', JSON.stringify(firedAlarms));
+        document.getElementById('alarmBannerText').textContent = `${m.name} (${m.time}) — الساعة ${m.alarmTime}`;
+        document.getElementById('alarmBanner').style.display = 'block';
+        playAlarmTone();
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('مرافقي الصحي — موعد الدواء', { body: `${m.name} (${m.alarmTime})` });
+        }
+      }
+    });
   }
 
   function renderMeds() {
@@ -575,10 +695,12 @@
               <strong>${m.name}</strong>
               <div class="med-badges">
                 <span class="badge badge-time">🕒 ${m.time}</span>
+                ${m.alarmTime ? `<span class="badge badge-alarm">⏰ ${m.alarmTime}</span>` : ''}
                 ${hasStock ? `<span class="badge ${isLow ? 'badge-low' : 'badge-stock'}">💊 المتبقي: ${m.stock}</span>` : ''}
               </div>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;">
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+              <button class="btn-small btn-alarm" onclick="downloadDailyAlarmIcs(${m.id})" title="إضافة إلى تقويم/منبّه الهاتف">🔔 منبّه يومي</button>
               <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
               <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
             </div>
@@ -679,7 +801,8 @@
     } else {
       meds.forEach(m => {
         const stockText = typeof m.stock === 'number' ? ` | المتبقي: ${m.stock}` : '';
-        msg += `• ${m.name} (${m.time}) — ${m.done ? '[تم التناول ✓]' : '[لم يُؤخذ بعد]'}${stockText}\n`;
+        const alarmText = m.alarmTime ? ` | منبّه: ${m.alarmTime}` : '';
+        msg += `• ${m.name} (${m.time}${alarmText}) — ${m.done ? '[تم التناول ✓]' : '[لم يُؤخذ بعد]'}${stockText}\n`;
       });
     }
 
@@ -737,7 +860,7 @@
     });
   }
 
-  // ---- زر التثبيت الذكي (أندرويد وآيفون) ----
+  // ---- زر التثبيت الذكي ----
   let deferredPrompt = null;
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -789,6 +912,8 @@
   renderReadings();
   renderEmergencyCard();
   updateReportPreview();
+  checkDueAlarms();
+  setInterval(checkDueAlarms, 30000);
 </script>
 </body>
 </html>
