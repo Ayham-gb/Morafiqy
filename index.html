@@ -129,6 +129,10 @@
       margin-bottom: 10px;
       font-weight: bold;
       font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .low-alert {
@@ -457,6 +461,8 @@
 </div>
 
 <script>
+  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQXMqhsLSUgNKj2TY9j_lS1ZVSuUyo34FfluR5OSan30CYkLDqFHHmSBx2wG_7V0A9brAORoch0QFG_/pub?gid=0&single=true&output=csv';
+
   let meds = JSON.parse(localStorage.getItem('hc_meds')) || [];
   let readings = JSON.parse(localStorage.getItem('hc_readings')) || [];
   let settings = JSON.parse(localStorage.getItem('hc_settings')) || {
@@ -464,6 +470,7 @@
   };
   let selectedSyms = [];
   let lastNotifiedMinuteKey = '';
+  let mutedDueMinuteKey = '';
 
   const fallbackCoreAds = [
     { id: 'c-1', tier: 'supporter', priority: 100, group: 'عيادات', category: 'عيادة قلبية', title: 'عيادة د. سامر للقلب والضغط', subtitle: 'تخطيط قلب وإيكو ومتابعة كبار السن', address: 'الحي المركزي - بناء الشفاء', phone: '963940000001', whatsapp: '963940000001' },
@@ -514,7 +521,7 @@
 
   function rebuildAdViews(baseAds) {
     coreAds = baseAds.length ? baseAds : [...fallbackCoreAds];
-    directoryCatalog = buildDirectoryCatalog(coreAds);
+    directoryCatalog = coreAds.length >= 100 ? coreAds : buildDirectoryCatalog(coreAds);
     const supporters = directoryCatalog.filter(a => a.tier === 'supporter').sort((a, b) => b.priority - a.priority);
     barAds = supporters.length ? supporters : coreAds;
     bottomAdIndex = 0;
@@ -630,6 +637,49 @@
     `).join('') || '<div class="empty-msg">لا توجد نتائج مطابقة.</div>';
   }
 
+  function splitCsvLine(line) {
+    const out = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if (ch === ',' && !inQuotes) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function parseCsvAds(csvText) {
+    const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length < 2) return [];
+    const headers = splitCsvLine(lines[0]).map(h => h.toLowerCase());
+    return lines.slice(1).map((line, idx) => {
+      const cols = splitCsvLine(line);
+      const row = {};
+      headers.forEach((h, i) => { row[h] = cols[i] || ''; });
+      return {
+        id: row.id || `gs-${idx + 1}`,
+        tier: row.tier === 'supporter' ? 'supporter' : 'standard',
+        priority: Number(row.priority) || (row.tier === 'supporter' ? 90 : 50),
+        group: row.group || 'عيادات',
+        category: row.category || 'خدمات صحية',
+        title: row.title || '',
+        subtitle: row.subtitle || '',
+        address: row.address || '',
+        phone: (row.phone || '').replace(/[^0-9]/g, ''),
+        whatsapp: (row.whatsapp || row.phone || '').replace(/[^0-9]/g, '')
+      };
+    }).filter(a => a.title);
+  }
+
   async function loadExternalAds() {
     try {
       const res = await fetch('./ads.json?t=' + Date.now(), { cache: 'no-store' });
@@ -640,6 +690,22 @@
       }
     } catch (err) {
       console.warn('استخدام القائمة الاحتياطية للإعلانات:', err);
+    }
+  }
+
+  async function loadGoogleSheetAds() {
+    if (!SHEET_CSV_URL) return;
+    try {
+      const sep = SHEET_CSV_URL.includes('?') ? '&' : '?';
+      const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const csvText = await res.text();
+      const sheetAds = parseCsvAds(csvText);
+      if (sheetAds.length) {
+        rebuildAdViews(sheetAds);
+      }
+    } catch (err) {
+      console.warn('تعذر قراءة Google Sheets، الإبقاء على المصدر الحالي:', err);
     }
   }
 
@@ -938,8 +1004,15 @@
     } catch (_) {}
   }
 
+  function muteDueAlertForMinute() {
+    mutedDueMinuteKey = `${new Date().toDateString()}-${getCurrentHhMm()}`;
+    const banner = document.getElementById('dueMedBanner');
+    if (banner) banner.style.display = 'none';
+  }
+
   function checkDueMeds() {
     const nowHhMm = getCurrentHhMm();
+    const minuteKey = `${new Date().toDateString()}-${nowHhMm}`;
     const dueMeds = meds.filter(m => !m.done && m.alarmTime === nowHhMm);
 
     document.querySelectorAll('.med-item').forEach(el => el.classList.remove('due'));
@@ -962,18 +1035,17 @@
 
     const banner = document.getElementById('dueMedBanner');
     if (banner) {
-      if (dueMeds.length) {
-        banner.style.display = 'block';
+      if (dueMeds.length && mutedDueMinuteKey !== minuteKey) {
+        banner.style.display = 'flex';
         banner.className = 'due-banner';
-        banner.textContent = `⏰ حان الآن موعد: ${dueMeds.map(m => m.name).join('، ')}`;
+        banner.innerHTML = `<span>⏰ حان الآن موعد: ${dueMeds.map(m => m.name).join('، ')}</span><button type="button" class="btn-small btn-secondary" onclick="muteDueAlertForMinute()">كتم</button>`;
       } else {
         banner.style.display = 'none';
-        banner.textContent = '';
+        banner.innerHTML = '';
       }
     }
 
-    const minuteKey = `${new Date().toDateString()}-${nowHhMm}`;
-    if (dueMeds.length && minuteKey !== lastNotifiedMinuteKey) {
+    if (dueMeds.length && minuteKey !== lastNotifiedMinuteKey && mutedDueMinuteKey !== minuteKey) {
       lastNotifiedMinuteKey = minuteKey;
       playGentleBrowserBeep();
     }
@@ -1075,15 +1147,16 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=26');
+    navigator.serviceWorker.register('./sw.js?v=28');
   }
   renderMeds();
   renderReadings();
   renderEmergencyCard();
   updateReportPreview();
   rebuildAdViews(fallbackCoreAds);
-  loadExternalAds();
+  loadExternalAds().then(() => loadGoogleSheetAds());
   setInterval(checkDueMeds, 30000);
+  setInterval(() => { if (!document.hidden) loadGoogleSheetAds(); }, 600000);
 </script>
 </body>
 </html>
