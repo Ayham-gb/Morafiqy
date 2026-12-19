@@ -474,9 +474,6 @@
       <a id="smCallBtn" href="#" style="flex:1;text-align:center;padding:12px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📞 اتصال</a>
       <a id="smWaBtn" href="#" onclick="return openSponsorWhatsAppChooser(event)" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
     </div>
-    <div style="font-size:0.78rem;color:#64748b;margin-bottom:8px;line-height:1.5;">
-      إذا فتح أحد التطبيقين تلقائياً: إعدادات الهاتف ← التطبيقات ← واتساب ← الفتح افتراضياً ← مسح الإعداد.
-    </div>
     <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض الإعلان التالي</button>
     <a id="smAdHereLink" href="#" onclick="return openAdInquiryWhatsApp(event)" style="display:block;text-align:center;margin-top:8px;font-size:0.84rem;color:#0f766e;font-weight:bold;text-decoration:underline;">
       ✨ إعلانك هنا (تواصل لإضافة منشأتك)
@@ -535,6 +532,24 @@
   document.getElementById('emergencyName').value = settings.emergencyName || '';
   document.getElementById('emergencyPhone').value = settings.emergencyPhone || '';
   document.getElementById('doctorPhone').value = settings.phone || '';
+
+  function openWhatsAppSmart(phone, text) {
+    const cleanPhone = String(phone || '').replace(/[^0-9]/g, '');
+    if (!cleanPhone) {
+      alert('رقم الواتساب غير مضاف.');
+      return false;
+    }
+    const encoded = encodeURIComponent(text || '');
+    const isAndroid = /android/i.test(navigator.userAgent);
+    const fallbackUrl = `https://wa.me/${cleanPhone}?text=${encoded}`;
+
+    if (isAndroid) {
+      window.location.href = `intent://send?phone=${cleanPhone}&text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
+    } else {
+      window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    }
+    return false;
+  }
 
   function switchTab(tab, btn) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -958,8 +973,7 @@
   function sendWhatsAppReport() {
     const phone = settings.phone.replace(/[^0-9]/g, '');
     if (!phone) return alert('يرجى إدخال رقم واتساب الطبيب مع رمز الدولة في قسم (البطاقة) أولاً.');
-    const text = generateReportText();
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+    return openWhatsAppSmart(phone, generateReportText());
   }
 
   function copyReport() {
@@ -1053,14 +1067,8 @@
 
   function applySponsorDemo() {
     const s = sponsorDemos[currentSponsorIdx];
-    const encoded = encodeURIComponent(s.waText);
-    const appSchemeUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
-    const webUrl = `https://wa.me/${s.wa}?text=${encoded}`;
-
     document.getElementById('spTitle').textContent = s.title;
     document.getElementById('spSub').textContent = s.sub;
-    document.getElementById('spWaBtn').href = appSchemeUrl;
-    document.getElementById('spWaBtn').dataset.fallbackUrl = webUrl;
 
     document.getElementById('smTitle').textContent = s.title;
     document.getElementById('smDesc').textContent = s.desc;
@@ -1074,40 +1082,17 @@
     }
     document.getElementById('smPhone').textContent = s.phone;
     document.getElementById('smCallBtn').href = `tel:+${s.wa}`;
-    document.getElementById('smWaBtn').href = appSchemeUrl;
-    document.getElementById('smWaBtn').dataset.fallbackUrl = webUrl;
   }
 
   function openSponsorWhatsAppChooser(e) {
     const s = sponsorDemos[currentSponsorIdx];
-    const encoded = encodeURIComponent(s.waText);
-    const appSchemeUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
-    const fallbackUrl = `https://wa.me/${s.wa}?text=${encoded}`;
-    const start = Date.now();
-    window.location.href = appSchemeUrl;
-    setTimeout(() => {
-      if (Date.now() - start < 1600 && document.visibilityState === 'visible') {
-        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-      }
-    }, 900);
     if (e) e.preventDefault();
-    return false;
+    return openWhatsAppSmart(s.wa, s.waText);
   }
 
   function openAdInquiryWhatsApp(e) {
-    const waNumber = '963985246293';
-    const encoded = encodeURIComponent(`مرحباً، أرغب بإضافة إعلان لمنشأتي في تطبيق مرافقي الصحي (${APP_URL})`);
-    const appSchemeUrl = `whatsapp://send?phone=${waNumber}&text=${encoded}`;
-    const fallbackUrl = `https://wa.me/${waNumber}?text=${encoded}`;
-    const start = Date.now();
-    window.location.href = appSchemeUrl;
-    setTimeout(() => {
-      if (Date.now() - start < 1600 && document.visibilityState === 'visible') {
-        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-      }
-    }, 900);
     if (e) e.preventDefault();
-    return false;
+    return openWhatsAppSmart('963985246293', `مرحباً، أرغب بإضافة إعلان لمنشأتي في تطبيق مرافقي الصحي (${APP_URL})`);
   }
 
   function toggleSponsorDemo() {
