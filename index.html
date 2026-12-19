@@ -23,7 +23,7 @@
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-    body { margin: 0; padding: 0 0 110px; background: var(--bg); color: var(--text); }
+    body { margin: 0; padding: 0 0 130px; background: var(--bg); color: var(--text); }
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -56,11 +56,11 @@
     .sos-text span { font-size: 0.85rem; opacity: 0.95; }
     .sos-icon { font-size: 1.8rem; }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
     .tab-btn {
-      flex: 1; background: white; color: var(--muted);
-      border: 2px solid #cbd5e1; padding: 12px 4px;
-      font-size: 0.92rem; font-weight: bold; border-radius: 12px; cursor: pointer;
+      flex: 1 1 18%; background: white; color: var(--muted);
+      border: 2px solid #cbd5e1; padding: 10px 4px;
+      font-size: 0.82rem; font-weight: bold; border-radius: 12px; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
@@ -98,7 +98,7 @@
     .btn-secondary { background: #e2e8f0; color: var(--text); margin-top: 8px; }
     .btn-reset { background: #f1f5f9; color: var(--muted); font-size: 0.92rem; padding: 10px; margin-top: 8px; }
 
-    .med-item, .reading-item {
+    .med-item, .reading-item, .ad-card-item {
       padding: 12px; border-radius: 12px; background: #f8fafc;
       border: 1px solid #e2e8f0; margin-bottom: 10px;
     }
@@ -147,8 +147,59 @@
       overflow-y: auto; margin: 10px 0;
     }
 
-    .note { font-size: 0.88rem; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.5; }
     .empty-msg { text-align: center; color: var(--muted); padding: 12px; font-size: 0.95rem; }
+
+    /* الشريط الإعلاني السفلي المجاني مع زر التبديل */
+    .bottom-ad-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: #ffffff;
+      border-top: 2px solid #0d9488;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.12);
+      padding: 8px 12px;
+    }
+    .bottom-ad-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bottom-ad-content { flex: 1; min-width: 0; }
+    .bottom-ad-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    .bottom-ad-title { font-size: 0.9rem; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-ad-sub { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-ad-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-ad-switch {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-ad-more {
+      width: auto;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
   </style>
 </head>
 <body>
@@ -172,6 +223,7 @@
     <button class="tab-btn" onclick="switchTab('readings', this)">❤️ القراءات</button>
     <button class="tab-btn" onclick="switchTab('card', this)">🪪 البطاقة</button>
     <button class="tab-btn" onclick="switchTab('report', this)">📄 التقرير</button>
+    <button class="tab-btn" id="adsTabBtn" onclick="switchTab('ads', this)">📢 الإعلانات</button>
   </div>
 
   <div id="tab-meds" class="section active">
@@ -320,6 +372,33 @@
       <button class="btn-secondary" onclick="copyReport()">📋 نسخ نص التقرير</button>
     </div>
   </div>
+
+  <div id="tab-ads" class="section">
+    <div class="card">
+      <h2>📢 الإعلانات المميزة في الشريط السفلي</h2>
+      <div id="featuredAdsList"></div>
+    </div>
+    <div class="card">
+      <h2>🗂️ بقية الإعلانات والنشرات</h2>
+      <div id="otherAdsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-ad-bar" role="region" aria-label="شريط الإعلانات">
+  <div class="bottom-ad-inner">
+    <div class="bottom-ad-content">
+      <div class="bottom-ad-title">
+        <span class="bottom-ad-tag" id="bottomAdTag">إعلان 1/2</span>
+        <span id="bottomAdTitle">تنبيه انتظام الدواء</span>
+      </div>
+      <div class="bottom-ad-sub" id="bottomAdSub">اضغط للتبديل بين الإعلانات أو فتح البقية</div>
+    </div>
+    <div class="bottom-ad-actions">
+      <button type="button" class="btn-ad-switch" onclick="switchBottomAd()">تبديل</button>
+      <button type="button" class="btn-ad-more" onclick="openAdsTab()">الكل</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -329,6 +408,106 @@
     name: '', age: '', blood: '', history: '', emergencyName: '', emergencyPhone: '', phone: ''
   };
   let selectedSyms = [];
+
+  // قائمة إعلانات مجانية محلية: أول إعلانين يظهران في الشريط السفلي، والباقي في تبويب الإعلانات
+  const adsCatalog = [
+    {
+      id: 'ad1',
+      featured: true,
+      title: 'تذكير ذكي بمواعيد الأدوية',
+      subtitle: 'فعّل المنبّه اليومي لكل دواء لضمان الالتزام',
+      ctaText: 'الذهاب للأدوية',
+      targetTab: 'meds'
+    },
+    {
+      id: 'ad2',
+      featured: true,
+      title: 'بطاقة الطوارئ جاهزة للاتصال',
+      subtitle: 'احفظ رقم المرافق وفصيلة الدم للوصول السريع',
+      ctaText: 'فتح البطاقة',
+      targetTab: 'card'
+    },
+    {
+      id: 'ad3',
+      featured: false,
+      title: 'تقرير مختصر للطبيب عبر واتساب',
+      subtitle: 'شارك آخر القراءات بضغطة واحدة قبل الموعد',
+      ctaText: 'فتح التقرير',
+      targetTab: 'report'
+    },
+    {
+      id: 'ad4',
+      featured: false,
+      title: 'متابعة الضغط والسكر والأكسجين',
+      subtitle: 'سجّل الأعراض اليومية مع ملاحظات الصيام',
+      ctaText: 'فتح القراءات',
+      targetTab: 'readings'
+    },
+    {
+      id: 'ad5',
+      featured: false,
+      title: 'تنبيه نفاد العلبة مبكراً',
+      subtitle: 'أضف عدد الحبوب المتبقية لتصلك رسالة تعبئة',
+      ctaText: 'مراجعة المخزون',
+      targetTab: 'meds'
+    }
+  ];
+
+  const featuredAds = adsCatalog.filter(a => a.featured);
+  let bottomAdIndex = 0;
+
+  function renderBottomAd() {
+    if (!featuredAds.length) return;
+    const ad = featuredAds[bottomAdIndex % featuredAds.length];
+    document.getElementById('bottomAdTag').textContent = `إعلان ${(bottomAdIndex % featuredAds.length) + 1}/${featuredAds.length}`;
+    document.getElementById('bottomAdTitle').textContent = ad.title;
+    document.getElementById('bottomAdSub').textContent = ad.subtitle;
+  }
+
+  function switchBottomAd() {
+    if (!featuredAds.length) return;
+    bottomAdIndex = (bottomAdIndex + 1) % featuredAds.length;
+    renderBottomAd();
+  }
+
+  function openAdsTab() {
+    const btn = document.getElementById('adsTabBtn');
+    switchTab('ads', btn);
+  }
+
+  function renderAdsTab() {
+    const renderItem = (ad, index) => `
+      <div class="ad-card-item">
+        <div class="med-top">
+          <div style="flex:1;min-width:160px;">
+            <strong>${ad.title}</strong>
+            <div class="reading-date" style="margin-top:4px;">${ad.subtitle}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${ad.featured ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottom(${index})">عرض في الأسفل</button>` : ''}
+            <button type="button" class="btn-small btn-check" onclick="jumpToTab('${ad.targetTab}')">${ad.ctaText}</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('featuredAdsList').innerHTML =
+      featuredAds.map((ad, i) => renderItem(ad, i)).join('') || '<div class="empty-msg">لا توجد إعلانات مميزة.</div>';
+    const otherAds = adsCatalog.filter(a => !a.featured);
+    document.getElementById('otherAdsList').innerHTML =
+      otherAds.map((ad, i) => renderItem(ad, i)).join('') || '<div class="empty-msg">لا توجد إعلانات إضافية.</div>';
+  }
+
+  function pinAdToBottom(index) {
+    bottomAdIndex = index;
+    renderBottomAd();
+  }
+
+  function jumpToTab(tab) {
+    const btns = document.querySelectorAll('.tab-btn');
+    const map = { meds: 0, readings: 1, card: 2, report: 3, ads: 4 };
+    const idx = map[tab] ?? 0;
+    switchTab(tab, btns[idx]);
+  }
 
   document.getElementById('patientName').value = settings.name || '';
   document.getElementById('patientAge').value = settings.age || '';
@@ -394,9 +573,10 @@
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     if (tab === 'report') updateReportPreview();
     if (tab === 'card') renderEmergencyCard();
+    if (tab === 'ads') renderAdsTab();
   }
 
   function saveSettings() {
@@ -617,9 +797,9 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=19');
+    navigator.serviceWorker.register('./sw.js?v=21');
   }
-  renderMeds(); renderReadings(); renderEmergencyCard(); updateReportPreview();
+  renderMeds(); renderReadings(); renderEmergencyCard(); updateReportPreview(); renderBottomAd(); renderAdsTab();
 </script>
 </body>
 </html>
