@@ -444,7 +444,7 @@
   </div>
 </div>
 
-<!-- شريط الرعاية الإعلانية (يبدأ بعيادة الدكتورة ريم يونس مع إمكانية التبديل) -->
+<!-- شريط الرعاية الإعلانية -->
 <div class="sponsor-bar" id="sponsorBarDemo">
   <div class="sponsor-text" onclick="openSponsorModal()" style="cursor:pointer;flex:1;">
     <strong id="spTitle">🦷 عيادة الدكتورة ريم يونس</strong>
@@ -454,13 +454,13 @@
     <button type="button" onclick="event.stopPropagation(); toggleSponsorDemo();" style="width:auto;padding:7px 9px;font-size:0.76rem;background:#334155;color:#e2e8f0;border-radius:8px;white-space:nowrap;">
       تبديل 🔄
     </button>
-    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963946444225?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9%20%D8%B1%D9%8A%D9%85%20%D9%8A%D9%88%D9%86%D8%B3" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+    <a id="spWaBtn" class="sponsor-btn" href="whatsapp://send?phone=963946444225&text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9%20%D8%B1%D9%8A%D9%85%20%D9%8A%D9%88%D9%86%D8%B3" onclick="event.stopPropagation();">
       واتساب 📲
     </a>
   </div>
 </div>
 
-<!-- نافذة تفاصيل الراعي (تتضمن زر واتساب بزنس + رابط إعلانك هنا) -->
+<!-- نافذة تفاصيل الراعي (زر واتساب واحد يترك للنظام حرية الاختيار + رابط إعلانك هنا) -->
 <div id="sponsorModal" class="ios-modal" onclick="closeSponsorModal(event)">
   <div class="ios-box" style="text-align:right;">
     <h3 id="smTitle" style="margin:0 0 10px;color:#0f766e;"></h3>
@@ -472,13 +472,10 @@
     </div>
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <a id="smCallBtn" href="#" style="flex:1;text-align:center;padding:12px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📞 اتصال</a>
-      <a id="smWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
+      <a id="smWaBtn" href="#" onclick="return openSponsorWhatsAppChooser(event)" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
     </div>
-    <button type="button" id="smWaBizBtn" onclick="openSponsorWhatsAppBiz()" style="width:100%;padding:10px;font-size:0.88rem;background:#ecfdf5;color:#065f46;border:1px solid #10b981;border-radius:10px;margin-bottom:8px;">
-      💼 فتح عبر واتساب بزنس (إن وُجد)
-    </button>
     <div style="font-size:0.78rem;color:#64748b;margin-bottom:8px;line-height:1.5;">
-      إذا فتح الواتساب العادي تلقائياً: إعدادات الهاتف ← التطبيقات ← واتساب ← الفتح افتراضياً ← مسح الإعداد.
+      إذا فتح أحد التطبيقين تلقائياً: إعدادات الهاتف ← التطبيقات ← واتساب ← الفتح افتراضياً ← مسح الإعداد.
     </div>
     <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض الإعلان التالي</button>
     <a id="smAdHereLink" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;font-size:0.84rem;color:#0f766e;font-weight:bold;text-decoration:underline;">
@@ -1054,9 +1051,14 @@
 
   function applySponsorDemo() {
     const s = sponsorDemos[currentSponsorIdx];
+    const encoded = encodeURIComponent(s.waText);
+    const appSchemeUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
+    const webUrl = `https://wa.me/${s.wa}?text=${encoded}`;
+
     document.getElementById('spTitle').textContent = s.title;
     document.getElementById('spSub').textContent = s.sub;
-    document.getElementById('spWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+    document.getElementById('spWaBtn').href = appSchemeUrl;
+    document.getElementById('spWaBtn').dataset.fallbackUrl = webUrl;
 
     document.getElementById('smTitle').textContent = s.title;
     document.getElementById('smDesc').textContent = s.desc;
@@ -1070,21 +1072,24 @@
     }
     document.getElementById('smPhone').textContent = s.phone;
     document.getElementById('smCallBtn').href = `tel:+${s.wa}`;
-    document.getElementById('smWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+    document.getElementById('smWaBtn').href = appSchemeUrl;
+    document.getElementById('smWaBtn').dataset.fallbackUrl = webUrl;
   }
 
-  function openSponsorWhatsAppBiz() {
+  function openSponsorWhatsAppChooser(e) {
     const s = sponsorDemos[currentSponsorIdx];
     const encoded = encodeURIComponent(s.waText);
-    const bizUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
+    const appSchemeUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
     const fallbackUrl = `https://wa.me/${s.wa}?text=${encoded}`;
     const start = Date.now();
-    window.location.href = bizUrl;
+    window.location.href = appSchemeUrl;
     setTimeout(() => {
       if (Date.now() - start < 1600 && document.visibilityState === 'visible') {
         window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
       }
     }, 900);
+    if (e) e.preventDefault();
+    return false;
   }
 
   function toggleSponsorDemo() {
