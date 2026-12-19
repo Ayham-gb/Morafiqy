@@ -25,6 +25,7 @@
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
     body { margin: 0; padding: 0 0 130px; background: var(--bg); color: var(--text); }
+    body.ads-hidden { padding-bottom: 24px; }
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -404,14 +405,14 @@
       <div id="featuredAdsList"></div>
     </div>
     <div class="card">
-      <h2>🗂️ الإعلانات العشرة الأساسية</h2>
+      <h2>🗂️ الإعلانات الأساسية</h2>
       <div id="otherAdsList"></div>
     </div>
   </div>
 
   <div id="tab-directory" class="section">
     <div class="card">
-      <h2>🗂️ بوابة الإعلانات المبوبة (حتى 100 إعلان)</h2>
+      <h2>🗂️ بوابة الإعلانات المبوبة</h2>
       <input type="search" id="dirSearch" placeholder="ابحث باسم العيادة، الصيدلية، المنطقة، أو التخصص..." oninput="renderDirectory()">
       <div class="row">
         <div>
@@ -429,7 +430,7 @@
           <label for="dirSort">الترتيب:</label>
           <select id="dirSort" onchange="renderDirectory()">
             <option value="priority">أولوية الداعمين</option>
-            <option value="featured10">الإعلانات الـ 10 أولاً</option>
+            <option value="featured10">الإعلانات الأساسية أولاً</option>
             <option value="az">أبجدي</option>
           </select>
         </div>
@@ -486,48 +487,67 @@
   ];
 
   let coreAds = [...fallbackCoreAds];
-  let directoryCatalog = [];
+  let directoryCatalog = [...fallbackCoreAds];
   let barAds = [];
   let bottomAdIndex = 0;
   let barPauseUntil = 0;
+  let sheetLoadedSuccessfully = false;
 
-  function buildDirectoryCatalog(baseAds) {
-    const groups = [
-      { group: 'عيادات', category: 'عيادة تخصصية', prefix: 'عيادة' },
-      { group: 'صيدليات', category: 'صيدلية مجتمعية', prefix: 'صيدلية' },
-      { group: 'مخابر', category: 'مخبر تشخيصي', prefix: 'مخبر' },
-      { group: 'أشعة', category: 'مركز تصوير', prefix: 'مركز أشعة' },
-      { group: 'رعاية منزلية', category: 'خدمة منزلية', prefix: 'فريق رعاية' }
-    ];
-    const extra = [];
-    for (let i = baseAds.length + 1; i <= 100; i++) {
-      const g = groups[i % groups.length];
-      const isSupporter = i <= 16;
-      extra.push({
-        id: `d-${i}`,
-        tier: isSupporter ? 'supporter' : 'standard',
-        priority: isSupporter ? 85 : (35 - (i % 25)),
-        group: g.group,
-        category: g.category,
-        title: `${g.prefix} رقم ${i} — خدمات صحية`,
-        subtitle: 'استقبال كبار السن وحجز مواعيد مباشرة',
-        address: `قطاع ${((i - 1) % 8) + 1}`,
-        phone: `963940000${String(i).padStart(3, '0')}`,
-        whatsapp: `963940000${String(i).padStart(3, '0')}`
-      });
-    }
-    return [...baseAds, ...extra];
+  function isHiddenTier(tierValue) {
+    const t = String(tierValue || '').trim().toLowerCase();
+    return ['hidden', 'off', 'false', '0', 'inactive', 'disabled', 'paused'].includes(t);
   }
 
-  function rebuildAdViews(baseAds) {
-    coreAds = baseAds.length ? baseAds : [...fallbackCoreAds];
-    directoryCatalog = coreAds.length >= 100 ? coreAds : buildDirectoryCatalog(coreAds);
-    const supporters = directoryCatalog.filter(a => a.tier === 'supporter').sort((a, b) => b.priority - a.priority);
-    barAds = supporters.length ? supporters : coreAds;
+  function applyAdsVisibility() {
+    const hasAnyAds = directoryCatalog.length > 0;
+    const barEl = document.querySelector('.bottom-ad-bar');
+    const adsBtn = document.getElementById('adsTabBtn');
+    const dirBtn = document.getElementById('dirTabBtn');
+    const adsSec = document.getElementById('tab-ads');
+    const dirSec = document.getElementById('tab-directory');
+
+    if (barEl) barEl.style.display = (hasAnyAds && barAds.length) ? '' : 'none';
+    if (adsBtn) adsBtn.style.display = hasAnyAds ? '' : 'none';
+    if (dirBtn) dirBtn.style.display = hasAnyAds ? '' : 'none';
+    document.body.classList.toggle('ads-hidden', !(hasAnyAds && barAds.length));
+
+    if (!hasAnyAds) {
+      if (adsSec && adsSec.classList.contains('active')) {
+        switchTab('meds', document.querySelector('.tab-btn'));
+      }
+      if (dirSec && dirSec.classList.contains('active')) {
+        switchTab('meds', document.querySelector('.tab-btn'));
+      }
+    }
+  }
+
+  function rebuildAdViews(adsList, fromAuthoritativeSource = false) {
+    const cleanAds = Array.isArray(adsList)
+      ? adsList.filter(a => a && a.title && !isHiddenTier(a.tier))
+      : [];
+
+    if (fromAuthoritativeSource) {
+      directoryCatalog = cleanAds;
+      coreAds = cleanAds.slice(0, 10);
+    } else {
+      coreAds = cleanAds.length ? cleanAds : [...fallbackCoreAds];
+      directoryCatalog = [...coreAds];
+    }
+
+    const supporters = directoryCatalog
+      .filter(a => String(a.tier || '').toLowerCase() === 'supporter')
+      .sort((a, b) => b.priority - a.priority);
+
+    // إذا كان المصدر هو Google Sheets: لا نفرض احتياطياً في الشريط السفلي إذا أخفيت كل الداعمين
+    barAds = supporters.length
+      ? supporters
+      : (fromAuthoritativeSource ? [] : coreAds.slice().sort((a, b) => b.priority - a.priority));
+
     bottomAdIndex = 0;
     renderBottomAd();
     renderAdsTab();
     renderDirectory();
+    applyAdsVisibility();
   }
 
   function renderBottomAd() {
@@ -559,7 +579,7 @@
   }
 
   setInterval(() => {
-    if (Date.now() >= barPauseUntil && !document.hidden) {
+    if (barAds.length && Date.now() >= barPauseUntil && !document.hidden) {
       switchBottomAd(false);
     }
   }, 15000);
@@ -568,26 +588,33 @@
     const featuredEl = document.getElementById('featuredAdsList');
     const otherEl = document.getElementById('otherAdsList');
     if (!featuredEl || !otherEl) return;
+
     const topSupporters = barAds.slice(0, 3);
     const draw = (ad) => `
       <div class="ad-card-item">
         <div class="med-top">
           <div style="flex:1;min-width:170px;">
-            <span class="badge badge-type">${ad.tier === 'supporter' ? '⭐ داعم' : ad.category}</span>
+            <span class="badge badge-type">${String(ad.tier || '').toLowerCase() === 'supporter' ? '⭐ داعم' : ad.category}</span>
             <strong style="display:block;margin-top:6px;">${ad.title}</strong>
             <div class="reading-date">${ad.subtitle}<br>📍 ${ad.address}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${ad.tier === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">تثبيت بالأسفل</button>` : ''}
-            <a class="btn-small btn-check" href="tel:+${ad.phone}">📞 اتصال</a>
-            <a class="btn-small btn-wa-small" href="https://wa.me/${ad.whatsapp}" target="_blank" rel="noopener">واتساب</a>
+            ${String(ad.tier || '').toLowerCase() === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">تثبيت بالأسفل</button>` : ''}
+            ${ad.phone ? `<a class="btn-small btn-check" href="tel:+${ad.phone}">📞 اتصال</a>` : ''}
+            ${ad.whatsapp ? `<a class="btn-small btn-wa-small" href="https://wa.me/${ad.whatsapp}" target="_blank" rel="noopener">واتساب</a>` : ''}
           </div>
         </div>
       </div>
     `;
-    featuredEl.innerHTML = topSupporters.map(draw).join('');
-    otherEl.innerHTML = coreAds.slice(0, 10).map(draw).join('') +
-      `<button type="button" class="btn-secondary" onclick="switchTab('directory', document.getElementById('dirTabBtn'))">فتح بوابة الـ 100 إعلان المبوبة</button>`;
+
+    featuredEl.innerHTML = topSupporters.length
+      ? topSupporters.map(draw).join('')
+      : '<div class="empty-msg">لا توجد إعلانات داعمة مفعّلة حالياً في الجدول.</div>';
+
+    otherEl.innerHTML = (coreAds.length
+      ? coreAds.slice(0, 10).map(draw).join('')
+      : '<div class="empty-msg">لا توجد إعلانات مفعّلة حالياً.</div>') +
+      `<button type="button" class="btn-secondary" onclick="switchTab('directory', document.getElementById('dirTabBtn'))">فتح بوابة الإعلانات</button>`;
   }
 
   function renderDirectory() {
@@ -602,7 +629,7 @@
 
     let rows = directoryCatalog.filter(a => {
       if (cat !== 'all' && a.group !== cat) return false;
-      if (supportersOnly && a.tier !== 'supporter') return false;
+      if (supportersOnly && String(a.tier || '').toLowerCase() !== 'supporter') return false;
       if (q) {
         const hay = `${a.title} ${a.subtitle} ${a.address} ${a.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -611,30 +638,30 @@
     });
 
     if (sort === 'priority') {
-      rows.sort((a, b) => (b.tier === 'supporter') - (a.tier === 'supporter') || b.priority - a.priority);
+      rows.sort((a, b) => (String(b.tier).toLowerCase() === 'supporter') - (String(a.tier).toLowerCase() === 'supporter') || b.priority - a.priority);
     } else if (sort === 'featured10') {
-      rows.sort((a, b) => Number(b.id.startsWith('c-')) - Number(a.id.startsWith('c-')) || b.priority - a.priority);
+      rows.sort((a, b) => Number(String(b.id).startsWith('c-')) - Number(String(a.id).startsWith('c-')) || b.priority - a.priority);
     } else {
       rows.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
     }
 
-    statsEl.textContent = `المعروض: ${rows.length} من أصل ${directoryCatalog.length} إعلان (الداعمون لهم أولوية الشريط السفلي).`;
+    statsEl.textContent = `المعروض: ${rows.length} من أصل ${directoryCatalog.length} إعلان مفعّل في الجدول.`;
     listEl.innerHTML = rows.slice(0, 100).map(ad => `
       <div class="ad-card-item">
         <div class="med-top">
           <div style="flex:1;min-width:170px;">
-            <span class="badge badge-type">${ad.tier === 'supporter' ? '⭐ داعم • ' : ''}${ad.category}</span>
+            <span class="badge badge-type">${String(ad.tier || '').toLowerCase() === 'supporter' ? '⭐ داعم • ' : ''}${ad.category}</span>
             <strong style="display:block;margin-top:6px;">${ad.title}</strong>
             <div class="reading-date">${ad.subtitle} — 📍 ${ad.address}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${ad.tier === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">للشريط</button>` : ''}
-            <a class="btn-small btn-check" href="tel:+${ad.phone}">📞</a>
-            <a class="btn-small btn-wa-small" href="https://wa.me/${ad.whatsapp}" target="_blank" rel="noopener">واتساب</a>
+            ${String(ad.tier || '').toLowerCase() === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">للشريط</button>` : ''}
+            ${ad.phone ? `<a class="btn-small btn-check" href="tel:+${ad.phone}">📞</a>` : ''}
+            ${ad.whatsapp ? `<a class="btn-small btn-wa-small" href="https://wa.me/${ad.whatsapp}" target="_blank" rel="noopener">واتساب</a>` : ''}
           </div>
         </div>
       </div>
-    `).join('') || '<div class="empty-msg">لا توجد نتائج مطابقة.</div>';
+    `).join('') || '<div class="empty-msg">لا توجد إعلانات مطابقة أو مفعّلة حالياً.</div>';
   }
 
   function splitCsvLine(line) {
@@ -665,10 +692,11 @@
       const cols = splitCsvLine(line);
       const row = {};
       headers.forEach((h, i) => { row[h] = cols[i] || ''; });
+      const rawTier = String(row.tier || 'standard').trim().toLowerCase();
       return {
         id: row.id || `gs-${idx + 1}`,
-        tier: row.tier === 'supporter' ? 'supporter' : 'standard',
-        priority: Number(row.priority) || (row.tier === 'supporter' ? 90 : 50),
+        tier: isHiddenTier(rawTier) ? 'hidden' : (rawTier === 'supporter' ? 'supporter' : 'standard'),
+        priority: Number(row.priority) || (rawTier === 'supporter' ? 90 : 50),
         group: row.group || 'عيادات',
         category: row.category || 'خدمات صحية',
         title: row.title || '',
@@ -677,16 +705,17 @@
         phone: (row.phone || '').replace(/[^0-9]/g, ''),
         whatsapp: (row.whatsapp || row.phone || '').replace(/[^0-9]/g, '')
       };
-    }).filter(a => a.title);
+    }).filter(a => a.title && !isHiddenTier(a.tier));
   }
 
   async function loadExternalAds() {
+    if (sheetLoadedSuccessfully) return;
     try {
       const res = await fetch('./ads.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
+      if (!res.ok || sheetLoadedSuccessfully) return;
       const externalAds = await res.json();
-      if (Array.isArray(externalAds) && externalAds.length) {
-        rebuildAdViews(externalAds);
+      if (Array.isArray(externalAds) && externalAds.length && !sheetLoadedSuccessfully) {
+        rebuildAdViews(externalAds, false);
       }
     } catch (err) {
       console.warn('استخدام القائمة الاحتياطية للإعلانات:', err);
@@ -700,10 +729,11 @@
       const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
       const csvText = await res.text();
+      const firstLine = (csvText.split(/\r?\n/)[0] || '').toLowerCase();
+      if (!firstLine.includes('title') && !firstLine.includes('tier')) return;
       const sheetAds = parseCsvAds(csvText);
-      if (sheetAds.length) {
-        rebuildAdViews(sheetAds);
-      }
+      sheetLoadedSuccessfully = true;
+      rebuildAdViews(sheetAds, true);
     } catch (err) {
       console.warn('تعذر قراءة Google Sheets، الإبقاء على المصدر الحالي:', err);
     }
@@ -1147,14 +1177,16 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=28');
+    navigator.serviceWorker.register('./sw.js?v=29');
   }
   renderMeds();
   renderReadings();
   renderEmergencyCard();
   updateReportPreview();
-  rebuildAdViews(fallbackCoreAds);
-  loadExternalAds().then(() => loadGoogleSheetAds());
+  rebuildAdViews(fallbackCoreAds, false);
+  loadGoogleSheetAds().then(() => {
+    if (!sheetLoadedSuccessfully) loadExternalAds();
+  });
   setInterval(checkDueMeds, 30000);
   setInterval(() => { if (!document.hidden) loadGoogleSheetAds(); }, 600000);
 </script>
