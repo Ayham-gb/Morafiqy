@@ -1,4 +1,4 @@
-const CACHE_NAME = 'morafiqy-health-v13';
+const CACHE_NAME = 'morafiqy-health-v14';
 const ASSETS = [
   './',
   './index.html',
