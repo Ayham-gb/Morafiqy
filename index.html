@@ -20,6 +20,7 @@
       --warning-bg: #fef3c7;
       --success: #16a34a;
       --whatsapp: #25D366;
+      --calendar: #0284c7;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
@@ -126,6 +127,7 @@
     .btn-small { width: auto; padding: 8px 10px; font-size: 0.84rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; }
     .btn-check { background: var(--success); color: white; border: none; }
     .btn-alarm { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .btn-cal { background: #e0f2fe; color: var(--calendar); border: 1px solid #7dd3fc; }
     .btn-del { background: #fee2e2; color: var(--danger); border: none; }
     .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; border: none; }
     .btn-wa-small { background: var(--whatsapp); color: white; border: none; }
@@ -675,6 +677,69 @@
     }
   }
 
+  function escapeIcsText(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+
+  function addMedToIosCalendar(id) {
+    const med = meds.find(m => m.id === id);
+    if (!med) return;
+
+    let timeStr = med.alarmTime;
+    if (!timeStr) {
+      const picked = prompt('أدخل ساعة التذكير في تقويم الآيفون (بصيغة 24 ساعة مثل 08:00):', '08:00');
+      if (!picked || !/^\d{1,2}:\d{2}$/.test(picked.trim())) return;
+      const [h, min] = picked.trim().split(':').map(Number);
+      timeStr = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+    }
+
+    const [hour, minute] = timeStr.split(':').map(Number);
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0);
+    if (start <= now) start.setDate(start.getDate() + 1);
+    const end = new Date(start.getTime() + 15 * 60000);
+
+    const fmt = (d) => {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    };
+
+    const uid = `morafiqy-${med.id}@local`;
+    const summary = escapeIcsText(`⏰ دواء: ${med.name}`);
+    const desc = escapeIcsText(`وقت التناول: ${med.time} — مرافقي الصحي`);
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Morafiqy//Health Companion//AR',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      'RRULE:FREQ=DAILY',
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT0M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${summary}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dواء-${med.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
   function requestNotificationPermission() {
     if (window.Capacitor && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.LocalNotifications) {
       window.Capacitor.Plugins.LocalNotifications.requestPermissions().then(perm => {
@@ -840,6 +905,7 @@
               </div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+              <button class="btn-small btn-cal" onclick="addMedToIosCalendar(${m.id})">📅 تقويم</button>
               <button class="btn-small btn-alarm" onclick="toggleMedAlarm(${m.id})">${m.alarmTime ? '🔕 إلغاء المنبّه' : '⏰ ضبط منبّه'}</button>
               <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
               <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
@@ -912,7 +978,7 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=23');
+    navigator.serviceWorker.register('./sw.js?v=24');
   }
   renderMeds();
   renderReadings();
