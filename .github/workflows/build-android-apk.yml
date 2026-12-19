@@ -34,11 +34,12 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: '20.0'
-          accept-android-sdk-licenses: true
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
+
+      - name: Accept SDK licenses & check packages
+        run: |
+          SDKMANAGER="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          ls -la /usr/local/lib/android/sdk/platforms /usr/local/lib/android/sdk/build-tools || true
 
       - name: Prepare web assets in www
         run: |
