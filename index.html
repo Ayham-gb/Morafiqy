@@ -695,6 +695,24 @@
     }
   }
 
+  function requestNotificationPermission() {
+    if (window.Capacitor && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+      window.Capacitor.Plugins.LocalNotifications.requestPermissions().then(perm => {
+        alert(perm.display === 'granted' ? 'تم تفعيل الإشعارات بنجاح.' : 'لم يتم منح إذن الإشعارات.');
+      });
+      return;
+    }
+
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then(perm => {
+        alert(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح (أثناء الفتح). للآيفون استخدم زر التقويم أو المنبّه.' : 'لم يتم منح إذن إشعارات المتصفح.');
+      });
+      return;
+    }
+
+    alert('هذا الزر مخصص لتطبيق الأندرويد (APK). على الآيفون استخدم زر 📅 تقويم أو منبّه الساعة.');
+  }
+
   function escapeIcsText(str) {
     return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   }
@@ -756,14 +774,6 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }
-
-  function requestNotificationPermission() {
-    if (window.Capacitor && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.LocalNotifications) {
-      window.Capacitor.Plugins.LocalNotifications.requestPermissions().then(perm => {
-        alert(perm.display === 'granted' ? 'تم تفعيل الإشعارات بنجاح.' : 'لم يتم منح إذن الإشعارات.');
-      });
-    }
   }
 
   function switchTab(tab, btn) {
@@ -1065,7 +1075,7 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=25');
+    navigator.serviceWorker.register('./sw.js?v=26');
   }
   renderMeds();
   renderReadings();
