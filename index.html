@@ -460,7 +460,7 @@
   </div>
 </div>
 
-<!-- نافذة تفاصيل الراعي -->
+<!-- نافذة تفاصيل الراعي (تتضمن زر واتساب بزنس + رابط إعلانك هنا) -->
 <div id="sponsorModal" class="ios-modal" onclick="closeSponsorModal(event)">
   <div class="ios-box" style="text-align:right;">
     <h3 id="smTitle" style="margin:0 0 10px;color:#0f766e;"></h3>
@@ -474,7 +474,16 @@
       <a id="smCallBtn" href="#" style="flex:1;text-align:center;padding:12px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📞 اتصال</a>
       <a id="smWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
     </div>
+    <button type="button" id="smWaBizBtn" onclick="openSponsorWhatsAppBiz()" style="width:100%;padding:10px;font-size:0.88rem;background:#ecfdf5;color:#065f46;border:1px solid #10b981;border-radius:10px;margin-bottom:8px;">
+      💼 فتح عبر واتساب بزنس (إن وُجد)
+    </button>
+    <div style="font-size:0.78rem;color:#64748b;margin-bottom:8px;line-height:1.5;">
+      إذا فتح الواتساب العادي تلقائياً: إعدادات الهاتف ← التطبيقات ← واتساب ← الفتح افتراضياً ← مسح الإعداد.
+    </div>
     <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض الإعلان التالي</button>
+    <a id="smAdHereLink" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;font-size:0.84rem;color:#0f766e;font-weight:bold;text-decoration:underline;">
+      ✨ إعلانك هنا (تواصل لإضافة منشأتك)
+    </a>
     <button type="button" class="btn-secondary" onclick="document.getElementById('sponsorModal').style.display='none'">إغلاق</button>
   </div>
 </div>
@@ -498,9 +507,15 @@
     <p style="margin:0 0 10px;font-size:0.9rem;color:#334155;">
       <strong>حقوق الملكية:</strong> جميع الحقوق محفوظة لتطبيق <strong>«مرافقي الصحي»</strong> © 2026. يُمنع نسخ أو إعادة نشر أو استغلال الشيفرة أو الهوية التجارية لأغراض تجارية دون إذن خطي مسبق.
     </p>
-    <p style="margin:0 0 14px;font-size:0.9rem;color:#334155;">
+    <p style="margin:0 0 12px;font-size:0.9rem;color:#334155;">
       <strong>إخلاء مسؤولية طبي:</strong> التطبيق أداة تنظيم ومتابعة ذاتية (الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب) ويعمل محلياً على هاتف المستخدم دون خادم خارجي؛ ولا يُعد بديلاً عن الاستشارة الطبية المباشرة أو التشخيص السريري. في الحالات الإسعافية يُرجى التوجه لأقرب مركز طبي أو الاتصال بالطوارئ فوراً.
     </p>
+    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:10px;margin-bottom:14px;text-align:center;">
+      <strong style="display:block;color:#0f766e;font-size:0.92rem;margin-bottom:6px;">✨ إعلانك هنا (للعيادات والمخابر والصيدليات)</strong>
+      <a href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;font-size:0.88rem;">
+        📲 تواصل عبر واتساب: 0985246293
+      </a>
+    </div>
     <button type="button" class="btn-primary" onclick="document.getElementById('aboutModal').style.display='none'">إغلاق</button>
   </div>
 </div>
@@ -1056,6 +1071,20 @@
     document.getElementById('smPhone').textContent = s.phone;
     document.getElementById('smCallBtn').href = `tel:+${s.wa}`;
     document.getElementById('smWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+  }
+
+  function openSponsorWhatsAppBiz() {
+    const s = sponsorDemos[currentSponsorIdx];
+    const encoded = encodeURIComponent(s.waText);
+    const bizUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
+    const fallbackUrl = `https://wa.me/${s.wa}?text=${encoded}`;
+    const start = Date.now();
+    window.location.href = bizUrl;
+    setTimeout(() => {
+      if (Date.now() - start < 1600 && document.visibilityState === 'visible') {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      }
+    }, 900);
   }
 
   function toggleSponsorDemo() {
