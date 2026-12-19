@@ -1,0 +1,8 @@
+{
+  "appId": "com.morafiqy.health",
+  "appName": "مرافقي الصحي",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
