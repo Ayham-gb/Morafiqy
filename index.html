@@ -305,6 +305,10 @@
     <div class="card">
       <h2>📋 جدول أدوية اليوم</h2>
       <ul id="medList" style="list-style:none;padding:0;margin:0;"></ul>
+      <p class="note">
+        يُضبط التذكير مرة واحدة بواسطة المرافق عبر حفظ الملف في تقويم الهاتف ليعمل حتى دون إنترنت.<br>
+        للأدوية الحرجة، يُفضّل إضافة منبّه صوتي يومي في تطبيق الساعة مع التأكد من عدم كتم الصوت.
+      </p>
       <button class="btn-reset" onclick="resetMedsToday()">🔄 إعادة ضبط علامات (تم) ليوم جديد</button>
     </div>
   </div>
@@ -545,10 +549,8 @@
     const waWebUrl = `https://wa.me/${cleanPhone}?text=${encoded}`;
 
     if (isAndroid) {
-      // على أندرويد: يطلب واتساب بزنس أولاً مع بديل تلقائي لـ wa.me
       window.location.href = `intent://send?phone=${cleanPhone}&text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(waWebUrl)};end`;
     } else {
-      // على آيفون وسطح المكتب: يفتح رابط wa.me الرسمي ليظهر لك خيار بزنس / العادي
       window.location.href = waWebUrl;
     }
     return false;
@@ -713,31 +715,47 @@
   function downloadDailyAlarmIcs(id) {
     const med = meds.find(m => m.id === id);
     if (!med || !med.alarmTime) return;
-    const [hh, mm] = med.alarmTime.split(':').map(v => String(parseInt(v, 10) || 0).padStart(2, '0'));
+
+    const parts = med.alarmTime.split(':');
+    const hh = String(parseInt(parts[0], 10) || 0).padStart(2, '0');
+    const mm = String(parseInt(parts[1], 10) || 0).padStart(2, '0');
+
     const now = new Date();
-    const y = now.getFullYear();
-    const mo = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
+    const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(hh, 10), parseInt(mm, 10), 0);
+    if (startDate <= now) {
+      startDate.setDate(startDate.getDate() + 1);
+    }
+
+    const y = startDate.getFullYear();
+    const mo = String(startDate.getMonth() + 1).padStart(2, '0');
+    const d = String(startDate.getDate()).padStart(2, '0');
     const dtStart = `${y}${mo}${d}T${hh}${mm}00`;
-    const dtStamp = `${y}${mo}${d}T000000Z`;
+
+    const endDate = new Date(startDate.getTime() + 15 * 60 * 1000);
+    const dtEnd = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, '0')}${String(endDate.getDate()).padStart(2, '0')}T${String(endDate.getHours()).padStart(2, '0')}${String(endDate.getMinutes()).padStart(2, '0')}00`;
+
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     const summary = escapeIcsText(`دواء: ${med.name}`);
-    const desc = escapeIcsText(`الوقت: ${med.time} — مرافقي الصحي`);
+    const desc = escapeIcsText(`موعد الدواء (${med.time}) — تطبيق مرافقي الصحي`);
 
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//Morafiqy Health//AR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      `UID:med-${med.id}@morafiqy`,
-      `DTSTAMP:${dtStamp}`,
+      `UID:med-${med.id}-${hh}${mm}@morafiqy`,
+      `DTSTAMP:${stamp}`,
       `DTSTART:${dtStart}`,
+      `DTEND:${dtEnd}`,
       'RRULE:FREQ=DAILY',
       `SUMMARY:${summary}`,
       `DESCRIPTION:${desc}`,
       'BEGIN:VALARM',
-      'TRIGGER:-PT0M',
       'ACTION:DISPLAY',
       `DESCRIPTION:${summary}`,
+      'TRIGGER:-PT0M',
       'END:VALARM',
       'END:VEVENT',
       'END:VCALENDAR'
@@ -746,12 +764,14 @@
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
+    const safeName = String(med.name || 'med').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, '_').slice(0, 30);
+
     a.href = url;
-    a.download = `med-alarm-${med.id}.ics`;
+    a.download = `morafiqy-${safeName}-${hh}${mm}.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
   }
 
   function playAlarmTone() {
