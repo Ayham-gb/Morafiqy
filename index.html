@@ -478,7 +478,7 @@
       إذا فتح أحد التطبيقين تلقائياً: إعدادات الهاتف ← التطبيقات ← واتساب ← الفتح افتراضياً ← مسح الإعداد.
     </div>
     <button type="button" class="btn-reset" onclick="toggleSponsorDemo()">🔄 عرض الإعلان التالي</button>
-    <a id="smAdHereLink" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;font-size:0.84rem;color:#0f766e;font-weight:bold;text-decoration:underline;">
+    <a id="smAdHereLink" href="#" onclick="return openAdInquiryWhatsApp(event)" style="display:block;text-align:center;margin-top:8px;font-size:0.84rem;color:#0f766e;font-weight:bold;text-decoration:underline;">
       ✨ إعلانك هنا (تواصل لإضافة منشأتك)
     </a>
     <button type="button" class="btn-secondary" onclick="document.getElementById('sponsorModal').style.display='none'">إغلاق</button>
@@ -509,7 +509,7 @@
     </p>
     <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:10px;margin-bottom:14px;text-align:center;">
       <strong style="display:block;color:#0f766e;font-size:0.92rem;margin-bottom:6px;">✨ إعلانك هنا (للعيادات والمخابر والصيدليات)</strong>
-      <a href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;font-size:0.88rem;">
+      <a href="#" onclick="return openAdInquiryWhatsApp(event)" style="display:inline-block;padding:8px 14px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold;font-size:0.88rem;">
         📲 تواصل عبر واتساب: 0985246293
       </a>
     </div>
@@ -1083,6 +1083,22 @@
     const encoded = encodeURIComponent(s.waText);
     const appSchemeUrl = `whatsapp://send?phone=${s.wa}&text=${encoded}`;
     const fallbackUrl = `https://wa.me/${s.wa}?text=${encoded}`;
+    const start = Date.now();
+    window.location.href = appSchemeUrl;
+    setTimeout(() => {
+      if (Date.now() - start < 1600 && document.visibilityState === 'visible') {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      }
+    }, 900);
+    if (e) e.preventDefault();
+    return false;
+  }
+
+  function openAdInquiryWhatsApp(e) {
+    const waNumber = '963985246293';
+    const encoded = encodeURIComponent(`مرحباً، أرغب بإضافة إعلان لمنشأتي في تطبيق مرافقي الصحي (${APP_URL})`);
+    const appSchemeUrl = `whatsapp://send?phone=${waNumber}&text=${encoded}`;
+    const fallbackUrl = `https://wa.me/${waNumber}?text=${encoded}`;
     const start = Date.now();
     window.location.href = appSchemeUrl;
     setTimeout(() => {
