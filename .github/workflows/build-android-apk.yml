@@ -30,16 +30,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: '20.0'
-
-      - name: Accept SDK licenses & check packages
+      - name: Configure Android SDK environment
         run: |
-          SDKMANAGER="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
-          (yes || true) | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          ls -la /usr/local/lib/android/sdk/platforms /usr/local/lib/android/sdk/build-tools || true
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=$ANDROID_HOME
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          ls -la "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
 
       - name: Prepare web assets in www
         run: |
@@ -76,7 +74,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
