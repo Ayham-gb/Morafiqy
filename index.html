@@ -542,21 +542,14 @@
     const encoded = encodeURIComponent(text || '');
     const ua = navigator.userAgent;
     const isAndroid = /android/i.test(ua);
-    const isIos = /iphone|ipad|ipod/i.test(ua);
-    const fallbackUrl = `https://wa.me/${cleanPhone}?text=${encoded}`;
+    const waWebUrl = `https://wa.me/${cleanPhone}?text=${encoded}`;
 
     if (isAndroid) {
-      window.location.href = `intent://send?phone=${cleanPhone}&text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
-    } else if (isIos) {
-      const start = Date.now();
-      window.location.href = `whatsapp://send?phone=${cleanPhone}&text=${encoded}`;
-      setTimeout(() => {
-        if (Date.now() - start < 1500 && document.visibilityState === 'visible') {
-          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-        }
-      }, 900);
+      // على أندرويد: يطلب واتساب بزنس أولاً مع بديل تلقائي لـ wa.me
+      window.location.href = `intent://send?phone=${cleanPhone}&text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(waWebUrl)};end`;
     } else {
-      window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      // على آيفون وسطح المكتب: يفتح رابط wa.me الرسمي ليظهر لك خيار بزنس / العادي
+      window.location.href = waWebUrl;
     }
     return false;
   }
