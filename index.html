@@ -454,13 +454,13 @@
     <button type="button" onclick="event.stopPropagation(); toggleSponsorDemo();" style="width:auto;padding:7px 9px;font-size:0.76rem;background:#334155;color:#e2e8f0;border-radius:8px;white-space:nowrap;">
       تبديل 🔄
     </button>
-    <a id="spWaBtn" class="sponsor-btn" href="whatsapp://send?phone=963946444225&text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9%20%D8%B1%D9%8A%D9%85%20%D9%8A%D9%88%D9%86%D8%B3" onclick="event.stopPropagation();">
+    <a id="spWaBtn" class="sponsor-btn" href="#" onclick="event.stopPropagation(); return openSponsorWhatsAppChooser(event);">
       واتساب 📲
     </a>
   </div>
 </div>
 
-<!-- نافذة تفاصيل الراعي (زر واتساب واحد يترك للنظام حرية الاختيار + رابط إعلانك هنا) -->
+<!-- نافذة تفاصيل الراعي -->
 <div id="sponsorModal" class="ios-modal" onclick="closeSponsorModal(event)">
   <div class="ios-box" style="text-align:right;">
     <h3 id="smTitle" style="margin:0 0 10px;color:#0f766e;"></h3>
@@ -518,6 +518,8 @@
 </div>
 
 <script>
+  const APP_URL = 'https://YOUR-USERNAME.github.io/my-health/'; // استبدله برابط تطبيقك الفعلي على GitHub Pages
+
   let meds = JSON.parse(localStorage.getItem('hc_meds')) || [];
   let readings = JSON.parse(localStorage.getItem('hc_readings')) || [];
   let settings = JSON.parse(localStorage.getItem('hc_settings')) || {
@@ -1023,7 +1025,7 @@
       hours: '',
       phone: '0946444225',
       wa: '963946444225',
-      waText: 'مرحباً، أرغب بالاستفسار عن موعد في عيادة الدكتورة ريم يونس (عبر تطبيق مرافقي الصحي)'
+      waText: `مرحباً، أرغب بالاستفسار عن موعد في عيادة الدكتورة ريم يونس.\n\n(عبر تطبيق مرافقي الصحي: ${APP_URL})\n\n• الاسم:\n• نوع الاستفسار: (حجز موعد / استشارة / متابعة)\n• الوقت المناسب لي:`
     },
     {
       title: '💊 صيدلية الشفاء الحديثة',
@@ -1033,7 +1035,7 @@
       hours: 'يومياً من 8:30 صباحاً حتى 11:00 مساءً',
       phone: '0985246293',
       wa: '963985246293',
-      waText: 'مرحباً، أرغب بالاستفسار عن توفر دواء (عبر تطبيق مرافقي الصحي)'
+      waText: `مرحباً، أرغب بالاستفسار عن توفر دواء.\n\n(عبر تطبيق مرافقي الصحي: ${APP_URL})\n\n• اسم الدواء أو صورة الوصفة:\n• طريقة الاستلام: (من الصيدلية / توصيل منزلي)`
     },
     {
       title: '🔬 مخبر الأمل للتحاليل الطبية',
@@ -1043,7 +1045,7 @@
       hours: 'السبت - الخميس: 8:00 صباحاً حتى 4:00 عصراً',
       phone: '0985246293',
       wa: '963985246293',
-      waText: 'مرحباً، أرغب بحجز موعد سحب عينة منزلي (عبر تطبيق مرافقي الصحي)'
+      waText: `مرحباً، أرغب بحجز موعد تحليل طبي.\n\n(عبر تطبيق مرافقي الصحي: ${APP_URL})\n\n• التحليل المطلوب:\n• المكان: (الحضور للمخبر / سحب عينة منزلي)`
     }
   ];
 
