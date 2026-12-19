@@ -60,7 +60,7 @@
     .tab-btn {
       flex: 1 1 18%; background: white; color: var(--muted);
       border: 2px solid #cbd5e1; padding: 10px 4px;
-      font-size: 0.82rem; font-weight: bold; border-radius: 12px; cursor: pointer;
+      font-size: 0.8rem; font-weight: bold; border-radius: 12px; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
@@ -112,6 +112,7 @@
     .badge-alarm { background: #fef3c7; color: #92400e; }
     .badge-stock { background: #f1f5f9; color: #334155; }
     .badge-low { background: var(--warning-bg); color: var(--warning); border: 1px solid #f59e0b; }
+    .badge-type { background: #ccfbf1; color: var(--primary-dark); }
 
     .low-alert {
       margin-top: 8px; padding: 8px 10px; border-radius: 8px;
@@ -120,13 +121,14 @@
     }
 
     .reading-item { border-right: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .reading-date { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .reading-date { font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 
-    .btn-small { width: auto; padding: 8px 10px; font-size: 0.85rem; border-radius: 8px; }
-    .btn-check { background: var(--success); color: white; }
+    .btn-small { width: auto; padding: 8px 10px; font-size: 0.84rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; }
+    .btn-check { background: var(--success); color: white; border: none; }
     .btn-alarm { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
-    .btn-del { background: #fee2e2; color: var(--danger); }
-    .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; }
+    .btn-del { background: #fee2e2; color: var(--danger); border: none; }
+    .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; border: none; }
+    .btn-wa-small { background: var(--whatsapp); color: white; border: none; }
 
     .symptoms-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .sym-btn {
@@ -149,7 +151,6 @@
 
     .empty-msg { text-align: center; color: var(--muted); padding: 12px; font-size: 0.95rem; }
 
-    /* الشريط الإعلاني السفلي المجاني مع زر التبديل */
     .bottom-ad-bar {
       position: fixed;
       bottom: 0;
@@ -224,6 +225,7 @@
     <button class="tab-btn" onclick="switchTab('card', this)">🪪 البطاقة</button>
     <button class="tab-btn" onclick="switchTab('report', this)">📄 التقرير</button>
     <button class="tab-btn" id="adsTabBtn" onclick="switchTab('ads', this)">📢 الإعلانات</button>
+    <button class="tab-btn" id="dirTabBtn" onclick="switchTab('directory', this)">🗂️ البوابة</button>
   </div>
 
   <div id="tab-meds" class="section active">
@@ -375,27 +377,61 @@
 
   <div id="tab-ads" class="section">
     <div class="card">
-      <h2>📢 الإعلانات المميزة في الشريط السفلي</h2>
+      <h2>🏥 إعلانات العملاء الداعمين (أولوية الشريط السفلي)</h2>
       <div id="featuredAdsList"></div>
     </div>
     <div class="card">
-      <h2>🗂️ بقية الإعلانات والنشرات</h2>
+      <h2>🗂️ الإعلانات العشرة الأساسية</h2>
       <div id="otherAdsList"></div>
+    </div>
+  </div>
+
+  <div id="tab-directory" class="section">
+    <div class="card">
+      <h2>🗂️ بوابة الإعلانات المبوبة (حتى 100 إعلان)</h2>
+      <input type="search" id="dirSearch" placeholder="ابحث باسم العيادة، الصيدلية، المنطقة، أو التخصص..." oninput="renderDirectory()">
+      <div class="row">
+        <div>
+          <label for="dirCategory">التصنيف:</label>
+          <select id="dirCategory" onchange="renderDirectory()">
+            <option value="all">الكل</option>
+            <option value="عيادات">عيادات</option>
+            <option value="صيدليات">صيدليات</option>
+            <option value="مخابر">مخابر</option>
+            <option value="أشعة">أشعة</option>
+            <option value="رعاية منزلية">رعاية منزلية</option>
+          </select>
+        </div>
+        <div>
+          <label for="dirSort">الترتيب:</label>
+          <select id="dirSort" onchange="renderDirectory()">
+            <option value="priority">أولوية الداعمين</option>
+            <option value="featured10">الإعلانات الـ 10 أولاً</option>
+            <option value="az">أبجدي</option>
+          </select>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;">
+        <input type="checkbox" id="dirSupportersOnly" onchange="renderDirectory()" style="width:auto;margin:0;">
+        إظهار العملاء الداعمين فقط
+      </label>
+      <div id="dirStats" class="reading-date" style="margin-bottom:10px;"></div>
+      <div id="directoryList"></div>
     </div>
   </div>
 </div>
 
-<div class="bottom-ad-bar" role="region" aria-label="شريط الإعلانات">
+<div class="bottom-ad-bar" role="region" aria-label="إعلانات العيادات والصيدليات">
   <div class="bottom-ad-inner">
     <div class="bottom-ad-content">
       <div class="bottom-ad-title">
-        <span class="bottom-ad-tag" id="bottomAdTag">إعلان 1/2</span>
-        <span id="bottomAdTitle">تنبيه انتظام الدواء</span>
+        <span class="bottom-ad-tag" id="bottomAdTag">داعم 1/3</span>
+        <span id="bottomAdTitle">عيادة د. سامر للقلب والضغط</span>
       </div>
-      <div class="bottom-ad-sub" id="bottomAdSub">اضغط للتبديل بين الإعلانات أو فتح البقية</div>
+      <div class="bottom-ad-sub" id="bottomAdSub">تخطيط قلب وإيكو ومتابعة كبار السن</div>
     </div>
     <div class="bottom-ad-actions">
-      <button type="button" class="btn-ad-switch" onclick="switchBottomAd()">تبديل</button>
+      <button type="button" class="btn-ad-switch" onclick="switchBottomAd(true)">تبديل</button>
       <button type="button" class="btn-ad-more" onclick="openAdsTab()">الكل</button>
     </div>
   </div>
@@ -409,104 +445,182 @@
   };
   let selectedSyms = [];
 
-  // قائمة إعلانات مجانية محلية: أول إعلانين يظهران في الشريط السفلي، والباقي في تبويب الإعلانات
-  const adsCatalog = [
-    {
-      id: 'ad1',
-      featured: true,
-      title: 'تذكير ذكي بمواعيد الأدوية',
-      subtitle: 'فعّل المنبّه اليومي لكل دواء لضمان الالتزام',
-      ctaText: 'الذهاب للأدوية',
-      targetTab: 'meds'
-    },
-    {
-      id: 'ad2',
-      featured: true,
-      title: 'بطاقة الطوارئ جاهزة للاتصال',
-      subtitle: 'احفظ رقم المرافق وفصيلة الدم للوصول السريع',
-      ctaText: 'فتح البطاقة',
-      targetTab: 'card'
-    },
-    {
-      id: 'ad3',
-      featured: false,
-      title: 'تقرير مختصر للطبيب عبر واتساب',
-      subtitle: 'شارك آخر القراءات بضغطة واحدة قبل الموعد',
-      ctaText: 'فتح التقرير',
-      targetTab: 'report'
-    },
-    {
-      id: 'ad4',
-      featured: false,
-      title: 'متابعة الضغط والسكر والأكسجين',
-      subtitle: 'سجّل الأعراض اليومية مع ملاحظات الصيام',
-      ctaText: 'فتح القراءات',
-      targetTab: 'readings'
-    },
-    {
-      id: 'ad5',
-      featured: false,
-      title: 'تنبيه نفاد العلبة مبكراً',
-      subtitle: 'أضف عدد الحبوب المتبقية لتصلك رسالة تعبئة',
-      ctaText: 'مراجعة المخزون',
-      targetTab: 'meds'
-    }
+  const fallbackCoreAds = [
+    { id: 'c-1', tier: 'supporter', priority: 100, group: 'عيادات', category: 'عيادة قلبية', title: 'عيادة د. سامر للقلب والضغط', subtitle: 'تخطيط قلب وإيكو ومتابعة كبار السن', address: 'الحي المركزي - بناء الشفاء', phone: '963940000001', whatsapp: '963940000001' },
+    { id: 'c-2', tier: 'supporter', priority: 95,  group: 'صيدليات', category: 'صيدلية مناوبة', title: 'صيدلية النور 24 ساعة', subtitle: 'أدوية مزمنة وتوصيل منزلي سريع', address: 'ساحة المحافظة - قرب المشفى', phone: '963940000002', whatsapp: '963940000002' },
+    { id: 'c-3', tier: 'supporter', priority: 90,  group: 'عيادات', category: 'عيادة باطنية', title: 'عيادة الأمراض الباطنية والسكري', subtitle: 'ضبط جرعات السكري والغدة', address: 'شارع الجامعة - الطابق الثاني', phone: '963940000003', whatsapp: '963940000003' },
+    { id: 'c-4', tier: 'standard',  priority: 70,  group: 'مخابر', category: 'مخبر تحاليل', title: 'مخبر الحياة للتحاليل الطبية', subtitle: 'سحب عينات منزلي ونتائج واتساب', address: 'الحديقة العامة', phone: '963940000004', whatsapp: '963940000004' },
+    { id: 'c-5', tier: 'standard',  priority: 65,  group: 'صيدليات', category: 'صيدلية', title: 'صيدلية الأمل للأدوية', subtitle: 'مستلزمات العناية والأكسجين', address: 'طريق الكورنيش', phone: '963940000005', whatsapp: '963940000005' },
+    { id: 'c-6', tier: 'standard',  priority: 60,  group: 'أشعة', category: 'مركز أشعة', title: 'مركز الفجر للأشعة والتصوير', subtitle: 'إيكو دوبلر وأشعة سينية', address: 'دوار الزراعة', phone: '963940000006', whatsapp: '963940000006' },
+    { id: 'c-7', tier: 'standard',  priority: 55,  group: 'رعاية منزلية', category: 'علاج طبيعي', title: 'مركز الحركة للعلاج الفيزيائي', subtitle: 'تأهيل المفاصل وجلسات منزلية', address: 'شارع بغداد', phone: '963940000007', whatsapp: '963940000007' },
+    { id: 'c-8', tier: 'standard',  priority: 50,  group: 'رعاية منزلية', category: 'تمريض منزلي', title: 'فريق الرعاية التمريضية المنزلية', subtitle: 'تركيب سيروم ومتابعة حيوية', address: 'تغطية شاملة', phone: '963940000008', whatsapp: '963940000008' },
+    { id: 'c-9', tier: 'standard',  priority: 45,  group: 'عيادات', category: 'عيادة عصبية', title: 'عيادة الأعصاب والذاكرة', subtitle: 'متابعة الجلطات واضطرابات النوم', address: 'شارع الثورة', phone: '963940000009', whatsapp: '963940000009' },
+    { id: 'c-10', tier: 'standard', priority: 40,  group: 'عيادات', category: 'بصريات وسمعيات', title: 'مجمع البصر والسمع الطبي', subtitle: 'فحص نظر ومعينات سمعية', address: 'سوق المدينة', phone: '963940000010', whatsapp: '963940000010' }
   ];
 
-  const featuredAds = adsCatalog.filter(a => a.featured);
+  let coreAds = [...fallbackCoreAds];
+  let directoryCatalog = [];
+  let barAds = [];
   let bottomAdIndex = 0;
+  let barPauseUntil = 0;
 
-  function renderBottomAd() {
-    if (!featuredAds.length) return;
-    const ad = featuredAds[bottomAdIndex % featuredAds.length];
-    document.getElementById('bottomAdTag').textContent = `إعلان ${(bottomAdIndex % featuredAds.length) + 1}/${featuredAds.length}`;
-    document.getElementById('bottomAdTitle').textContent = ad.title;
-    document.getElementById('bottomAdSub').textContent = ad.subtitle;
+  function buildDirectoryCatalog(baseAds) {
+    const groups = [
+      { group: 'عيادات', category: 'عيادة تخصصية', prefix: 'عيادة' },
+      { group: 'صيدليات', category: 'صيدلية مجتمعية', prefix: 'صيدلية' },
+      { group: 'مخابر', category: 'مخبر تشخيصي', prefix: 'مخبر' },
+      { group: 'أشعة', category: 'مركز تصوير', prefix: 'مركز أشعة' },
+      { group: 'رعاية منزلية', category: 'خدمة منزلية', prefix: 'فريق رعاية' }
+    ];
+    const extra = [];
+    for (let i = baseAds.length + 1; i <= 100; i++) {
+      const g = groups[i % groups.length];
+      const isSupporter = i <= 16;
+      extra.push({
+        id: `d-${i}`,
+        tier: isSupporter ? 'supporter' : 'standard',
+        priority: isSupporter ? 85 : (35 - (i % 25)),
+        group: g.group,
+        category: g.category,
+        title: `${g.prefix} رقم ${i} — خدمات صحية`,
+        subtitle: 'استقبال كبار السن وحجز مواعيد مباشرة',
+        address: `قطاع ${((i - 1) % 8) + 1}`,
+        phone: `963940000${String(i).padStart(3, '0')}`,
+        whatsapp: `963940000${String(i).padStart(3, '0')}`
+      });
+    }
+    return [...baseAds, ...extra];
   }
 
-  function switchBottomAd() {
-    if (!featuredAds.length) return;
-    bottomAdIndex = (bottomAdIndex + 1) % featuredAds.length;
+  function rebuildAdViews(baseAds) {
+    coreAds = baseAds.length ? baseAds : [...fallbackCoreAds];
+    directoryCatalog = buildDirectoryCatalog(coreAds);
+    const supporters = directoryCatalog.filter(a => a.tier === 'supporter').sort((a, b) => b.priority - a.priority);
+    barAds = supporters.length ? supporters : coreAds;
+    bottomAdIndex = 0;
+    renderBottomAd();
+    renderAdsTab();
+    renderDirectory();
+  }
+
+  function renderBottomAd() {
+    if (!barAds.length) return;
+    const ad = barAds[bottomAdIndex % barAds.length];
+    document.getElementById('bottomAdTag').textContent = `داعم ${(bottomAdIndex % barAds.length) + 1}/${barAds.length}`;
+    document.getElementById('bottomAdTitle').textContent = ad.title;
+    document.getElementById('bottomAdSub').textContent = `${ad.subtitle} — ${ad.address}`;
+  }
+
+  function switchBottomAd(manual = true) {
+    if (!barAds.length) return;
+    bottomAdIndex = (bottomAdIndex + 1) % barAds.length;
+    if (manual) barPauseUntil = Date.now() + 45000;
     renderBottomAd();
   }
 
-  function openAdsTab() {
-    const btn = document.getElementById('adsTabBtn');
-    switchTab('ads', btn);
+  function pinAdToBottomById(id) {
+    const idx = barAds.findIndex(a => a.id === id);
+    if (idx !== -1) {
+      bottomAdIndex = idx;
+      barPauseUntil = Date.now() + 45000;
+      renderBottomAd();
+    }
   }
 
+  function openAdsTab() {
+    switchTab('ads', document.getElementById('adsTabBtn'));
+  }
+
+  setInterval(() => {
+    if (Date.now() >= barPauseUntil && !document.hidden) {
+      switchBottomAd(false);
+    }
+  }, 15000);
+
   function renderAdsTab() {
-    const renderItem = (ad, index) => `
+    const featuredEl = document.getElementById('featuredAdsList');
+    const otherEl = document.getElementById('otherAdsList');
+    if (!featuredEl || !otherEl) return;
+    const topSupporters = barAds.slice(0, 3);
+    const draw = (ad) => `
       <div class="ad-card-item">
         <div class="med-top">
-          <div style="flex:1;min-width:160px;">
-            <strong>${ad.title}</strong>
-            <div class="reading-date" style="margin-top:4px;">${ad.subtitle}</div>
+          <div style="flex:1;min-width:170px;">
+            <span class="badge badge-type">${ad.tier === 'supporter' ? '⭐ داعم' : ad.category}</span>
+            <strong style="display:block;margin-top:6px;">${ad.title}</strong>
+            <div class="reading-date">${ad.subtitle}<br>📍 ${ad.address}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${ad.featured ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottom(${index})">عرض في الأسفل</button>` : ''}
-            <button type="button" class="btn-small btn-check" onclick="jumpToTab('${ad.targetTab}')">${ad.ctaText}</button>
+            ${ad.tier === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">تثبيت بالأسفل</button>` : ''}
+            <a class="btn-small btn-check" href="tel:+${ad.phone}">📞 اتصال</a>
+            <a class="btn-small btn-wa-small" href="https://wa.me/${ad.whatsapp}" target="_blank" rel="noopener">واتساب</a>
           </div>
         </div>
       </div>
     `;
-    document.getElementById('featuredAdsList').innerHTML =
-      featuredAds.map((ad, i) => renderItem(ad, i)).join('') || '<div class="empty-msg">لا توجد إعلانات مميزة.</div>';
-    const otherAds = adsCatalog.filter(a => !a.featured);
-    document.getElementById('otherAdsList').innerHTML =
-      otherAds.map((ad, i) => renderItem(ad, i)).join('') || '<div class="empty-msg">لا توجد إعلانات إضافية.</div>';
+    featuredEl.innerHTML = topSupporters.map(draw).join('');
+    otherEl.innerHTML = coreAds.slice(0, 10).map(draw).join('') +
+      `<button type="button" class="btn-secondary" onclick="switchTab('directory', document.getElementById('dirTabBtn'))">فتح بوابة الـ 100 إعلان المبوبة</button>`;
   }
 
-  function pinAdToBottom(index) {
-    bottomAdIndex = index;
-    renderBottomAd();
+  function renderDirectory() {
+    const listEl = document.getElementById('directoryList');
+    const statsEl = document.getElementById('dirStats');
+    if (!listEl || !statsEl) return;
+
+    const q = (document.getElementById('dirSearch')?.value || '').trim().toLowerCase();
+    const cat = document.getElementById('dirCategory')?.value || 'all';
+    const sort = document.getElementById('dirSort')?.value || 'priority';
+    const supportersOnly = !!document.getElementById('dirSupportersOnly')?.checked;
+
+    let rows = directoryCatalog.filter(a => {
+      if (cat !== 'all' && a.group !== cat) return false;
+      if (supportersOnly && a.tier !== 'supporter') return false;
+      if (q) {
+        const hay = `${a.title} ${a.subtitle} ${a.address} ${a.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sort === 'priority') {
+      rows.sort((a, b) => (b.tier === 'supporter') - (a.tier === 'supporter') || b.priority - a.priority);
+    } else if (sort === 'featured10') {
+      rows.sort((a, b) => Number(b.id.startsWith('c-')) - Number(a.id.startsWith('c-')) || b.priority - a.priority);
+    } else {
+      rows.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+    }
+
+    statsEl.textContent = `المعروض: ${rows.length} من أصل ${directoryCatalog.length} إعلان (الداعمون لهم أولوية الشريط السفلي).`;
+    listEl.innerHTML = rows.slice(0, 100).map(ad => `
+      <div class="ad-card-item">
+        <div class="med-top">
+          <div style="flex:1;min-width:170px;">
+            <span class="badge badge-type">${ad.tier === 'supporter' ? '⭐ داعم • ' : ''}${ad.category}</span>
+            <strong style="display:block;margin-top:6px;">${ad.title}</strong>
+            <div class="reading-date">${ad.subtitle} — 📍 ${ad.address}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${ad.tier === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">للشريط</button>` : ''}
+            <a class="btn-small btn-check" href="tel:+${ad.phone}">📞</a>
+            <a class="btn-small btn-wa-small" href="https://wa.me/${ad.whatsapp}" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+      </div>
+    `).join('') || '<div class="empty-msg">لا توجد نتائج مطابقة.</div>';
   }
 
-  function jumpToTab(tab) {
-    const btns = document.querySelectorAll('.tab-btn');
-    const map = { meds: 0, readings: 1, card: 2, report: 3, ads: 4 };
-    const idx = map[tab] ?? 0;
-    switchTab(tab, btns[idx]);
+  async function loadExternalAds() {
+    try {
+      const res = await fetch('./ads.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const externalAds = await res.json();
+      if (Array.isArray(externalAds) && externalAds.length) {
+        rebuildAdViews(externalAds);
+      }
+    } catch (err) {
+      console.warn('استخدام القائمة الاحتياطية للإعلانات:', err);
+    }
   }
 
   document.getElementById('patientName').value = settings.name || '';
@@ -577,6 +691,7 @@
     if (tab === 'report') updateReportPreview();
     if (tab === 'card') renderEmergencyCard();
     if (tab === 'ads') renderAdsTab();
+    if (tab === 'directory') renderDirectory();
   }
 
   function saveSettings() {
@@ -797,9 +912,14 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=21');
+    navigator.serviceWorker.register('./sw.js?v=23');
   }
-  renderMeds(); renderReadings(); renderEmergencyCard(); updateReportPreview(); renderBottomAd(); renderAdsTab();
+  renderMeds();
+  renderReadings();
+  renderEmergencyCard();
+  updateReportPreview();
+  rebuildAdViews(fallbackCoreAds);
+  loadExternalAds();
 </script>
 </body>
 </html>
