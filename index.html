@@ -106,14 +106,30 @@
     .med-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .med-item.done { background: #dcfce7; border-color: #86efac; opacity: 0.9; }
     .med-item.done strong { text-decoration: line-through; }
+    .med-item.due {
+      background: #fff7ed;
+      border: 2px solid #ea580c;
+    }
 
     .med-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .badge { font-size: 0.82rem; padding: 3px 8px; border-radius: 6px; font-weight: bold; }
     .badge-time { background: #e0f2fe; color: #0369a1; }
     .badge-alarm { background: #fef3c7; color: #92400e; }
+    .badge-due { background: #ea580c; color: #ffffff; }
     .badge-stock { background: #f1f5f9; color: #334155; }
     .badge-low { background: var(--warning-bg); color: var(--warning); border: 1px solid #f59e0b; }
     .badge-type { background: #ccfbf1; color: var(--primary-dark); }
+
+    .due-banner {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
 
     .low-alert {
       margin-top: 8px; padding: 8px 10px; border-radius: 8px;
@@ -266,6 +282,7 @@
 
     <div class="card">
       <h2>📋 جدول أدوية اليوم</h2>
+      <div id="dueMedBanner" style="display:none;"></div>
       <ul id="medList" style="list-style:none;padding:0;margin:0;"></ul>
       <button class="btn-reset" onclick="resetMedsToday()">🔄 إعادة ضبط علامات (تم) ليوم جديد</button>
     </div>
@@ -446,6 +463,7 @@
     name: '', age: '', blood: '', history: '', emergencyName: '', emergencyPhone: '', phone: ''
   };
   let selectedSyms = [];
+  let lastNotifiedMinuteKey = '';
 
   const fallbackCoreAds = [
     { id: 'c-1', tier: 'supporter', priority: 100, group: 'عيادات', category: 'عيادة قلبية', title: 'عيادة د. سامر للقلب والضغط', subtitle: 'تخطيط قلب وإيكو ومتابعة كبار السن', address: 'الحي المركزي - بناء الشفاء', phone: '963940000001', whatsapp: '963940000001' },
@@ -733,7 +751,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `dواء-${med.id}.ics`;
+    a.download = `med-${med.id}.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -757,6 +775,7 @@
     if (tab === 'card') renderEmergencyCard();
     if (tab === 'ads') renderAdsTab();
     if (tab === 'directory') renderDirectory();
+    if (tab === 'meds') checkDueMeds();
   }
 
   function saveSettings() {
@@ -887,9 +906,76 @@
     renderMeds();
   }
 
+  function getCurrentHhMm() {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function playGentleBrowserBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+    } catch (_) {}
+  }
+
+  function checkDueMeds() {
+    const nowHhMm = getCurrentHhMm();
+    const dueMeds = meds.filter(m => !m.done && m.alarmTime === nowHhMm);
+
+    document.querySelectorAll('.med-item').forEach(el => el.classList.remove('due'));
+    document.querySelectorAll('.badge-due').forEach(el => el.remove());
+
+    dueMeds.forEach(m => {
+      const btn = document.querySelector(`button[onclick="toggleMed(${m.id})"]`);
+      const item = btn ? btn.closest('.med-item') : null;
+      if (item) {
+        item.classList.add('due');
+        const badges = item.querySelector('.med-badges');
+        if (badges && !badges.querySelector('.badge-due')) {
+          const span = document.createElement('span');
+          span.className = 'badge badge-due';
+          span.textContent = '🔔 حان الموعد الآن';
+          badges.prepend(span);
+        }
+      }
+    });
+
+    const banner = document.getElementById('dueMedBanner');
+    if (banner) {
+      if (dueMeds.length) {
+        banner.style.display = 'block';
+        banner.className = 'due-banner';
+        banner.textContent = `⏰ حان الآن موعد: ${dueMeds.map(m => m.name).join('، ')}`;
+      } else {
+        banner.style.display = 'none';
+        banner.textContent = '';
+      }
+    }
+
+    const minuteKey = `${new Date().toDateString()}-${nowHhMm}`;
+    if (dueMeds.length && minuteKey !== lastNotifiedMinuteKey) {
+      lastNotifiedMinuteKey = minuteKey;
+      playGentleBrowserBeep();
+    }
+  }
+
   function renderMeds() {
     const list = document.getElementById('medList');
-    if (!meds.length) return list.innerHTML = '<div class="empty-msg">لا توجد أدوية مضافة بعد.</div>';
+    if (!meds.length) {
+      list.innerHTML = '<div class="empty-msg">لا توجد أدوية مضافة بعد.</div>';
+      checkDueMeds();
+      return;
+    }
     list.innerHTML = meds.map(m => {
       const hasStock = typeof m.stock === 'number';
       const isLow = hasStock && m.stock <= 5;
@@ -915,6 +1001,7 @@
         </li>
       `;
     }).join('');
+    checkDueMeds();
   }
 
   function addReading() {
@@ -978,7 +1065,7 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=24');
+    navigator.serviceWorker.register('./sw.js?v=25');
   }
   renderMeds();
   renderReadings();
@@ -986,6 +1073,7 @@
   updateReportPreview();
   rebuildAdViews(fallbackCoreAds);
   loadExternalAds();
+  setInterval(checkDueMeds, 30000);
 </script>
 </body>
 </html>
