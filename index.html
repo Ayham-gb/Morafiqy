@@ -24,20 +24,31 @@
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-    body { margin: 0; padding: 0 0 175px; background: var(--bg); color: var(--text); }
-    body.ads-hidden { padding-bottom: 52px; }
+    body { margin: 0; padding: 0 0 116px; background: var(--bg); color: var(--text); }
+    body.ads-hidden { padding-bottom: 48px; }
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
-      padding: 18px 16px;
+      padding: 18px 16px 16px;
       text-align: center;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
       box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
-    header h1 { margin: 0 0 4px; font-size: 1.5rem; }
-    header p { margin: 0; font-size: 0.95rem; opacity: 0.95; }
+    header h1 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -0.2px; }
+    header .tagline { margin: 0; font-size: 0.92rem; opacity: 0.95; }
+    header .header-disclaimer {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #f0fdfa;
+    }
 
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
 
@@ -46,7 +57,7 @@
       color: white;
       border-radius: 14px;
       padding: 12px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -58,7 +69,7 @@
     .sos-text span { font-size: 0.85rem; opacity: 0.95; }
     .sos-icon { font-size: 1.8rem; }
 
-    .tabs { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
     .tab-btn {
       flex: 1 1 18%; background: white; color: var(--muted);
       border: 2px solid #cbd5e1; padding: 10px 4px;
@@ -66,18 +77,72 @@
     }
     .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    .legal-notice-bar {
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-      line-height: 1.55;
-      box-shadow: 0 1px 4px rgba(245, 158, 11, 0.12);
+    .copyright-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
-    .legal-notice-bar strong { color: #92400e; }
+    .copyright-info-btn {
+      width: auto;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.1rem; color: var(--primary-dark); }
+    .modal-close {
+      width: auto;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .modal-body { font-size: 0.9rem; line-height: 1.65; color: var(--text); }
+    .modal-body p { margin: 0 0 10px; }
 
     .section { display: none; }
     .section.active { display: block; }
@@ -201,37 +266,58 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
-
-    .advertise-card {
-      background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    .ad-toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-ad-cta {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
       border: 1px solid #5eead4;
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
     }
-    .advertise-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--primary-dark); }
-    .advertise-card p { margin: 0 0 10px; font-size: 0.9rem; color: var(--text); line-height: 1.55; }
-    .advertise-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .bottom-ad-bar {
+    .bottom-ad-wrap {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 999;
+      pointer-events: none;
+    }
+    .bottom-ad-popover {
+      max-width: 600px;
+      margin: 0 auto 6px;
+      padding: 10px 12px;
       background: #ffffff;
-      border-top: 2px solid #0d9488;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.18);
+      display: none;
+      pointer-events: auto;
+    }
+    .bottom-ad-popover.open { display: block; }
+    .bottom-ad-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .bottom-ad-popover-head strong { font-size: 0.92rem; color: var(--primary-dark); }
+    .bottom-ad-popover-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+    .bottom-ad-popover-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .bottom-ad-bar {
+      background: #ffffff;
+      border-top: 2px solid var(--primary);
       box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.14);
       padding: 8px 12px;
+      pointer-events: auto;
     }
     .bottom-ad-inner {
       max-width: 600px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .bottom-ad-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -248,21 +334,30 @@
       font-weight: bold;
       margin-left: 6px;
     }
-    .bottom-ad-title { font-size: 0.9rem; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bottom-ad-sub { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bottom-ad-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+    .bottom-ad-title { font-size: 0.88rem; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-ad-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-ad-actions { display: flex; gap: 5px; flex-shrink: 0; align-items: center; }
+    .btn-ad-detail {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
+    }
     .btn-ad-switch {
       width: auto;
-      padding: 6px 10px;
-      font-size: 0.78rem;
+      padding: 6px 9px;
+      font-size: 0.76rem;
       border-radius: 8px;
       background: var(--primary);
       color: #fff;
     }
     .btn-ad-more {
       width: auto;
-      padding: 6px 9px;
-      font-size: 0.78rem;
+      padding: 6px 8px;
+      font-size: 0.76rem;
       border-radius: 8px;
       background: #f1f5f9;
       color: var(--text);
@@ -274,7 +369,8 @@
 
 <header>
   <h1>🩺 مرافقي الصحي</h1>
-  <p>الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
+  <p class="tagline">الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
+  <div class="header-disclaimer">أداة تنظيم ومتابعة مساعدة — ليست بديلاً عن استشارة الطبيب أو الطوارئ</div>
 </header>
 
 <div class="container">
@@ -295,8 +391,12 @@
     <button class="tab-btn" id="dirTabBtn" onclick="switchTab('directory', this)">🗂️ البوابة</button>
   </div>
 
-  <div class="legal-notice-bar" role="note" aria-label="الحقوق والتحذير الطبي">
-    <strong>© حقوق مرافقي الصحي:</strong> جميع الحقوق محفوظة. هذا التطبيق أداة تنظيم ومتابعة مساعدة <strong>ولا يُعد بديلاً عن استشارة الطبيب المختص</strong> أو الاتصال بخدمات الطوارئ في الحالات العاجلة.
+  <div class="copyright-strip" role="contentinfo" aria-label="حقوق التطبيق">
+    <span>© 2026 مرافقي الصحي</span>
+    <button type="button" class="copyright-info-btn" onclick="openRightsModal()" aria-label="تفاصيل الحقوق">
+      <span>ℹ️</span>
+      <span>تفاصيل الحقوق</span>
+    </button>
   </div>
 
   <div id="tab-meds" class="section active">
@@ -452,20 +552,26 @@
       <h2>🏥 إعلانات العملاء الداعمين (أولوية الشريط السفلي)</h2>
       <div class="ad-toolbar">
         <span id="adSourceStatus">المصدر: جاري التحميل...</span>
-        <button type="button" class="btn-small btn-cal" onclick="refreshAdsNow()">🔄 تحديث من الشيت</button>
+        <div class="ad-toolbar-actions">
+          <button type="button" class="btn-ad-cta" onclick="openAdvertiseModal()">📣 أعلن معنا</button>
+          <button type="button" class="btn-small btn-cal" onclick="refreshAdsNow()">🔄 تحديث من الشيت</button>
+        </div>
       </div>
       <div id="featuredAdsList"></div>
     </div>
     <div class="card">
       <h2>🗂️ الإعلانات الأساسية</h2>
       <div id="otherAdsList"></div>
-      <div id="advertiseBoxAds"></div>
     </div>
   </div>
 
   <div id="tab-directory" class="section">
     <div class="card">
       <h2>🗂️ بوابة الإعلانات المبوبة</h2>
+      <div class="ad-toolbar">
+        <span>إدارة الإعلانات</span>
+        <button type="button" class="btn-ad-cta" onclick="openAdvertiseModal()">📣 أعلن معنا</button>
+      </div>
       <input type="search" id="dirSearch" placeholder="ابحث باسم العيادة، الصيدلية، المنطقة، أو التخصص..." oninput="renderDirectory()">
       <div class="row">
         <div>
@@ -494,14 +600,22 @@
       </label>
       <div id="dirStats" class="reading-date" style="margin-bottom:10px;"></div>
       <div id="directoryList"></div>
-      <div id="advertiseBoxDir"></div>
     </div>
   </div>
 </div>
 
-<div class="bottom-ad-bar" role="region" aria-label="إعلانات العيادات والصيدليات">
-  <div class="bottom-ad-inner">
-    <div class="bottom-ad-top">
+<div class="bottom-ad-wrap" role="region" aria-label="إعلانات العيادات والصيدليات">
+  <div class="bottom-ad-popover" id="bottomAdPopover">
+    <div class="bottom-ad-popover-head">
+      <strong id="popoverAdTitle">تفاصيل المعلن</strong>
+      <button type="button" class="modal-close" onclick="toggleBottomAdPopover(false)">✕</button>
+    </div>
+    <div class="bottom-ad-popover-meta" id="popoverAdMeta"></div>
+    <div class="bottom-ad-popover-btns" id="popoverAdActions"></div>
+  </div>
+
+  <div class="bottom-ad-bar">
+    <div class="bottom-ad-inner">
       <div class="bottom-ad-content">
         <div class="bottom-ad-title">
           <span class="bottom-ad-tag" id="bottomAdTag">داعم 1/3</span>
@@ -509,11 +623,42 @@
         </div>
         <div class="bottom-ad-sub" id="bottomAdSub">تخطيط قلب وإيكو ومتابعة كبار السن</div>
       </div>
+      <div class="bottom-ad-actions">
+        <button type="button" class="btn-ad-detail" onclick="toggleBottomAdPopover()">تفاصيل</button>
+        <button type="button" class="btn-ad-switch" onclick="switchBottomAd(true)">تبديل</button>
+        <button type="button" class="btn-ad-more" onclick="openAdsTab()">الكل</button>
+      </div>
     </div>
-    <div class="bottom-ad-actions" id="bottomAdActions">
-      <span id="bottomAdContactBtns" style="display:inline-flex;gap:6px;flex-wrap:wrap;"></span>
-      <button type="button" class="btn-ad-switch" onclick="switchBottomAd(true)">تبديل</button>
-      <button type="button" class="btn-ad-more" onclick="openAdsTab()">الكل</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rightsModal" role="dialog" aria-modal="true" aria-labelledby="rightsModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="rightsModalTitle">ℹ️ تفاصيل الحقوق وإخلاء المسؤولية</h3>
+      <button type="button" class="modal-close" onclick="closeRightsModal()">إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>© 2026 مرافقي الصحي:</strong> جميع الحقوق محفوظة للتصميم والبرمجة والتنظيم الداخلي للتطبيق.</p>
+      <p><strong>تنبيه طبي:</strong> هذا التطبيق أداة مساعدة لتنظيم الأدوية وتسجيل القراءات ومشاركة التقارير، ولا يُعد بديلاً عن التشخيص أو الاستشارة الطبية المباشرة، وفي الحالات الطارئة يجب الاتصال بالإسعاف أو التوجه لأقرب مركز طوارئ.</p>
+      <p><strong>الإعلانات والبيانات:</strong> تُدار بيانات العيادات والصيدليات والمراكز عبر Google Sheets، وتقع مسؤولية دقة المواعيد والخدمات على الجهة المعلنة.</p>
+      <p><strong>التواصل الإداري للإعلانات:</strong> واتساب / اتصال على الرقم <code>963985246293</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="advertiseModal" role="dialog" aria-modal="true" aria-labelledby="advertiseModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="advertiseModalTitle">📣 أعلن معنا في مرافقي الصحي</h3>
+      <button type="button" class="modal-close" onclick="closeAdvertiseModal()">إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <p>اربط عيادتك أو صيدليتك أو مخبرك أو مركز الرعاية بكبار السن والمرافقين مع أولوية في الشريط السفلي والبوابة.</p>
+      <div class="bottom-ad-popover-btns">
+        <a class="btn-small btn-wa-small" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A%2F%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%AA%D9%8A%2F%D9%85%D8%B1%D9%83%D8%B2%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A." target="_blank" rel="noopener">💬 واتساب للإعلانات</a>
+        <a class="btn-small btn-check" href="tel:+963985246293">📞 اتصال بالإدارة</a>
+      </div>
     </div>
   </div>
 </div>
@@ -553,32 +698,31 @@
   let sheetLoadedSuccessfully = false;
   let adSourceLabel = 'احتياطي محلي';
 
+  function openRightsModal() {
+    document.getElementById('rightsModal')?.classList.add('open');
+  }
+  function closeRightsModal() {
+    document.getElementById('rightsModal')?.classList.remove('open');
+  }
+  function openAdvertiseModal() {
+    document.getElementById('advertiseModal')?.classList.add('open');
+  }
+  function closeAdvertiseModal() {
+    document.getElementById('advertiseModal')?.classList.remove('open');
+  }
+
+  ['rightsModal', 'advertiseModal'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) el.classList.remove('open');
+      });
+    }
+  });
+
   function isHiddenTier(tierValue) {
     const t = String(tierValue || '').trim().toLowerCase();
     return ['hidden', 'off', 'false', '0', 'inactive', 'disabled', 'paused'].includes(t);
-  }
-
-  function buildAdvertiseBoxHtml(compact = false) {
-    const msg = encodeURIComponent('مرحباً، أرغب بإضافة إعلان عيادتي/صيدليتي/مركزي الصحي في تطبيق مرافقي الصحي.');
-    const waUrl = ADS_ADMIN_WHATSAPP ? `https://wa.me/${ADS_ADMIN_WHATSAPP}?text=${msg}` : '#';
-    const telHref = ADS_ADMIN_PHONE ? `tel:+${ADS_ADMIN_PHONE}` : '#';
-    return `
-      <div class="advertise-card">
-        <h3>📣 أعلن معنا في مرافقي الصحي</h3>
-        <p>${compact ? 'هل تدير عيادة، صيدلية، مخبراً، أو مركز رعاية؟ تواصل مع الإدارة لحجز مكانك.' : 'اربط عيادتك أو صيدليتك أو مخبرك بكبار السن والمرافقين مع أولوية في الشريط السفلي والبوابة.'}</p>
-        <div class="advertise-actions">
-          ${ADS_ADMIN_WHATSAPP ? `<a class="btn-small btn-wa-small" href="${waUrl}" target="_blank" rel="noopener">💬 واتساب للإعلانات</a>` : ''}
-          ${ADS_ADMIN_PHONE ? `<a class="btn-small btn-check" href="${telHref}">📞 اتصال بالإدارة</a>` : ''}
-        </div>
-      </div>
-    `;
-  }
-
-  function renderAdvertiseBoxes() {
-    const adsBox = document.getElementById('advertiseBoxAds');
-    const dirBox = document.getElementById('advertiseBoxDir');
-    if (adsBox) adsBox.innerHTML = buildAdvertiseBoxHtml(false);
-    if (dirBox) dirBox.innerHTML = buildAdvertiseBoxHtml(true);
   }
 
   function updateSourceStatus() {
@@ -588,14 +732,15 @@
 
   function applyAdsVisibility() {
     const hasAnyAds = directoryCatalog.length > 0;
-    const barEl = document.querySelector('.bottom-ad-bar');
+    const wrapEl = document.querySelector('.bottom-ad-wrap');
     const adsBtn = document.getElementById('adsTabBtn');
     const dirBtn = document.getElementById('dirTabBtn');
     const adsSec = document.getElementById('tab-ads');
     const dirSec = document.getElementById('tab-directory');
 
     const showBar = hasAnyAds && barAds.length > 0;
-    if (barEl) barEl.style.display = showBar ? '' : 'none';
+    if (wrapEl) wrapEl.style.display = showBar ? '' : 'none';
+    if (!showBar) toggleBottomAdPopover(false);
     if (adsBtn) adsBtn.style.display = hasAnyAds ? '' : 'none';
     if (dirBtn) dirBtn.style.display = hasAnyAds ? '' : 'none';
     document.body.classList.toggle('ads-hidden', !showBar);
@@ -628,10 +773,10 @@
       : (fromAuthoritativeSource ? [] : coreAds.slice().sort((a, b) => b.priority - a.priority));
 
     bottomAdIndex = 0;
+    toggleBottomAdPopover(false);
     renderBottomAd();
     renderAdsTab();
     renderDirectory();
-    renderAdvertiseBoxes();
     updateSourceStatus();
     applyAdsVisibility();
   }
@@ -649,14 +794,36 @@
     return btns.join('');
   }
 
+  function syncBottomAdPopover(ad) {
+    const titleEl = document.getElementById('popoverAdTitle');
+    const metaEl = document.getElementById('popoverAdMeta');
+    const actionsEl = document.getElementById('popoverAdActions');
+    if (!titleEl || !metaEl || !actionsEl || !ad) return;
+    titleEl.textContent = ad.title;
+    metaEl.textContent = `${ad.category} — ${ad.subtitle} — 📍 ${ad.address}`;
+    const contactHtml = renderContactButtonsHtml(ad, false);
+    actionsEl.innerHTML = contactHtml || '<span class="reading-date">لا يتوفر رقم تواصل مباشر لهذا المعلن.</span>';
+  }
+
+  function toggleBottomAdPopover(forceState) {
+    const pop = document.getElementById('bottomAdPopover');
+    if (!pop) return;
+    const next = typeof forceState === 'boolean' ? forceState : !pop.classList.contains('open');
+    if (next && barAds.length) {
+      syncBottomAdPopover(barAds[bottomAdIndex % barAds.length]);
+      barPauseUntil = Date.now() + 45000;
+    }
+    pop.classList.toggle('open', next);
+  }
+
   function renderBottomAd() {
     if (!barAds.length) return;
     const ad = barAds[bottomAdIndex % barAds.length];
     document.getElementById('bottomAdTag').textContent = `داعم ${(bottomAdIndex % barAds.length) + 1}/${barAds.length}`;
     document.getElementById('bottomAdTitle').textContent = ad.title;
     document.getElementById('bottomAdSub').textContent = `${ad.subtitle} — ${ad.address}`;
-    const contactEl = document.getElementById('bottomAdContactBtns');
-    if (contactEl) contactEl.innerHTML = renderContactButtonsHtml(ad, true);
+    const pop = document.getElementById('bottomAdPopover');
+    if (pop && pop.classList.contains('open')) syncBottomAdPopover(ad);
   }
 
   function switchBottomAd(manual = true) {
@@ -986,10 +1153,11 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tab).classList.add('active');
     if (btn) btn.classList.add('active');
+    toggleBottomAdPopover(false);
     if (tab === 'report') updateReportPreview();
     if (tab === 'card') renderEmergencyCard();
-    if (tab === 'ads') { renderAdsTab(); renderAdvertiseBoxes(); updateSourceStatus(); }
-    if (tab === 'directory') { renderDirectory(); renderAdvertiseBoxes(); }
+    if (tab === 'ads') { renderAdsTab(); updateSourceStatus(); }
+    if (tab === 'directory') renderDirectory();
     if (tab === 'meds') checkDueMeds();
   }
 
@@ -1287,13 +1455,12 @@
   }
 
   if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
-    navigator.serviceWorker.register('./sw.js?v=30');
+    navigator.serviceWorker.register('./sw.js?v=31');
   }
   renderMeds();
   renderReadings();
   renderEmergencyCard();
   updateReportPreview();
-  renderAdvertiseBoxes();
   rebuildAdViews(fallbackCoreAds, false);
   loadGoogleSheetAds().then(() => {
     if (!sheetLoadedSuccessfully) loadExternalAds();
