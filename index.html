@@ -267,7 +267,6 @@
     <button class="tab-btn" onclick="switchTab('report', this)">📄 التقرير</button>
   </div>
 
-  <!-- القسم 1: الأدوية والمخزون -->
   <div id="tab-meds" class="section active">
     <div class="card">
       <h2>➕ إضافة دواء جديد</h2>
@@ -313,7 +312,6 @@
     </div>
   </div>
 
-  <!-- القسم 2: القراءات والأعراض -->
   <div id="tab-readings" class="section">
     <div class="card">
       <h2>📝 تسجيل قراءة جديدة</h2>
@@ -364,7 +362,6 @@
     </div>
   </div>
 
-  <!-- القسم 3: البطاقة الصحية الطارئة -->
   <div id="tab-card" class="section">
     <div class="card">
       <h2>🪪 البطاقة الصحية الطارئة</h2>
@@ -408,7 +405,6 @@
     </div>
   </div>
 
-  <!-- القسم 4: التقرير الطبي المفصل -->
   <div id="tab-report" class="section">
     <div class="card">
       <h2>📄 معاينة التقرير الطبي المفصل</h2>
@@ -438,7 +434,6 @@
     </div>
   </div>
 
-  <!-- سطر الحقوق المختصر وزر النافذة المنبثقة -->
   <div style="text-align:center;margin:18px 0 8px;font-size:0.82rem;color:#64748b;">
     © مرافقي الصحي 2026 — أداة متابعة ذاتية وليست بديلاً طبياً
     <br>
@@ -448,7 +443,6 @@
   </div>
 </div>
 
-<!-- شريط الرعاية الإعلانية -->
 <div class="sponsor-bar" id="sponsorBarDemo">
   <div class="sponsor-text" onclick="openSponsorModal()" style="cursor:pointer;flex:1;">
     <strong id="spTitle">🦷 عيادة الدكتورة ريم يونس</strong>
@@ -464,7 +458,6 @@
   </div>
 </div>
 
-<!-- نافذة تفاصيل الراعي -->
 <div id="sponsorModal" class="ios-modal" onclick="closeSponsorModal(event)">
   <div class="ios-box" style="text-align:right;">
     <h3 id="smTitle" style="margin:0 0 10px;color:#0f766e;"></h3>
@@ -486,7 +479,6 @@
   </div>
 </div>
 
-<!-- نافذة إرشادات التثبيت لآيفون -->
 <div id="iosInstallModal" class="ios-modal" onclick="closeIosModal(event)">
   <div class="ios-box">
     <h3 style="margin:0 0 10px;color:#0f766e;">تثبيت التطبيق على آيفون</h3>
@@ -498,7 +490,6 @@
   </div>
 </div>
 
-<!-- نافذة حول التطبيق والحقوق -->
 <div id="aboutModal" class="ios-modal" onclick="closeAboutModal(event)">
   <div class="ios-box" style="text-align:right;">
     <h3 style="margin:0 0 10px;color:#0f766e;">⚖️ حول التطبيق والحقوق</h3>
@@ -519,7 +510,7 @@
 </div>
 
 <script>
-  const APP_URL = 'https://YOUR-USERNAME.github.io/my-health/';
+  const APP_URL = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`;
 
   let meds = JSON.parse(localStorage.getItem('hc_meds')) || [];
   let readings = JSON.parse(localStorage.getItem('hc_readings')) || [];
@@ -1142,7 +1133,7 @@
   showInstallBarIfNeeded();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
+    navigator.serviceWorker.register('./sw.js?v=19');
   }
 
   renderMeds();
