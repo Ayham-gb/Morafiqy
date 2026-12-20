@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرافقي الصحي - متابعة شاملة لكبار السن</title>
+  <meta name="theme-color" content="#0d9488">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --success: #16a34a;
+      --whatsapp: #25D366;
+      --calendar: #0284c7;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { margin: 0; padding: 0 0 116px; background: var(--bg); color: var(--text); }
+    body.ads-hidden { padding-bottom: 48px; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 18px 16px 16px;
+      text-align: center;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -0.2px; }
+    header .tagline { margin: 0; font-size: 0.92rem; opacity: 0.95; }
+    header .header-disclaimer {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #f0fdfa;
+    }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+
+    .sos-banner {
+      background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+      color: white;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      text-decoration: none;
+    }
+    .sos-text strong { display: block; font-size: 1.1rem; }
+    .sos-text span { font-size: 0.85rem; opacity: 0.95; }
+    .sos-icon { font-size: 1.8rem; }
+
+    .tabs { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1 1 18%; background: white; color: var(--muted);
+      border: 2px solid #cbd5e1; padding: 10px 4px;
+      font-size: 0.8rem; font-weight: bold; border-radius: 12px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .copyright-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .copyright-info-btn {
+      width: auto;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.1rem; color: var(--primary-dark); }
+    .modal-close {
+      width: auto;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .modal-body { font-size: 0.9rem; line-height: 1.65; color: var(--text); }
+    .modal-body p { margin: 0 0 10px; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px;
+      margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--primary-dark); }
+
+    label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%; padding: 12px; font-size: 1rem;
+      border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px;
+      background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    input:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+
+    button {
+      width: 100%; padding: 14px; font-size: 1.05rem; font-weight: bold;
+      border: none; border-radius: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-whatsapp {
+      background: var(--whatsapp); color: white; font-size: 1.05rem;
+      margin-top: 8px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .btn-secondary { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    .btn-reset { background: #f1f5f9; color: var(--muted); font-size: 0.92rem; padding: 10px; margin-top: 8px; }
+
+    .med-item, .reading-item, .ad-card-item {
+      padding: 12px; border-radius: 12px; background: #f8fafc;
+      border: 1px solid #e2e8f0; margin-bottom: 10px;
+    }
+    .med-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .med-item.done { background: #dcfce7; border-color: #86efac; opacity: 0.9; }
+    .med-item.done strong { text-decoration: line-through; }
+    .med-item.due {
+      background: #fff7ed;
+      border: 2px solid #ea580c;
+    }
+
+    .med-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge { font-size: 0.82rem; padding: 3px 8px; border-radius: 6px; font-weight: bold; }
+    .badge-time { background: #e0f2fe; color: #0369a1; }
+    .badge-alarm { background: #fef3c7; color: #92400e; }
+    .badge-due { background: #ea580c; color: #ffffff; }
+    .badge-stock { background: #f1f5f9; color: #334155; }
+    .badge-low { background: var(--warning-bg); color: var(--warning); border: 1px solid #f59e0b; }
+    .badge-type { background: #ccfbf1; color: var(--primary-dark); }
+
+    .due-banner {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .low-alert {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--warning-bg); color: #92400e;
+      font-size: 0.88rem; font-weight: bold;
+    }
+
+    .reading-item { border-right: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .reading-date { font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+    .btn-small { width: auto; padding: 8px 10px; font-size: 0.84rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; gap: 4px; }
+    .btn-check { background: var(--success); color: white; border: none; }
+    .btn-alarm { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .btn-cal { background: #e0f2fe; color: var(--calendar); border: 1px solid #7dd3fc; }
+    .btn-del { background: #fee2e2; color: var(--danger); border: none; }
+    .btn-refill { background: #dbeafe; color: #1d4ed8; font-size: 0.82rem; padding: 6px 10px; border: none; }
+    .btn-wa-small { background: var(--whatsapp); color: white; border: none; }
+
+    .symptoms-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .sym-btn {
+      width: auto; flex: 1 1 30%; padding: 10px 6px; font-size: 0.9rem;
+      background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; border-radius: 10px;
+    }
+    .sym-btn.selected { background: var(--warning-bg); border-color: #f59e0b; color: #92400e; }
+
+    .emergency-card {
+      background: #fef2f2; border: 2px solid #fca5a5; border-radius: 12px;
+      padding: 12px; margin-bottom: 12px; font-size: 0.95rem; line-height: 1.7;
+    }
+
+    .preview-box {
+      background: #f8fafc; border: 2px dashed var(--primary);
+      border-radius: 12px; padding: 12px; font-size: 0.92rem;
+      white-space: pre-wrap; line-height: 1.6; max-height: 280px;
+      overflow-y: auto; margin: 10px 0;
+    }
+
+    .empty-msg { text-align: center; color: var(--muted); padding: 12px; font-size: 0.95rem; }
+
+    .ad-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .ad-toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-ad-cta {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
+    }
+
+    .bottom-ad-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .bottom-ad-popover {
+      max-width: 600px;
+      margin: 0 auto 6px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.18);
+      display: none;
+      pointer-events: auto;
+    }
+    .bottom-ad-popover.open { display: block; }
+    .bottom-ad-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .bottom-ad-popover-head strong { font-size: 0.92rem; color: var(--primary-dark); }
+    .bottom-ad-popover-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+    .bottom-ad-popover-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .bottom-ad-bar {
+      background: #ffffff;
+      border-top: 2px solid var(--primary);
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.14);
+      padding: 8px 12px;
+      pointer-events: auto;
+    }
+    .bottom-ad-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bottom-ad-content { flex: 1; min-width: 0; }
+    .bottom-ad-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    .bottom-ad-title { font-size: 0.88rem; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-ad-sub { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-ad-actions { display: flex; gap: 5px; flex-shrink: 0; align-items: center; }
+    .btn-ad-detail {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
+    }
+    .btn-ad-switch {
+      width: auto;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-ad-more {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🩺 مرافقي الصحي</h1>
+  <p class="tagline">الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
+  <div class="header-disclaimer">أداة تنظيم ومتابعة مساعدة — ليست بديلاً عن استشارة الطبيب أو الطوارئ</div>
+</header>
+
+<div class="container">
+  <a id="sosLink" href="#" class="sos-banner" onclick="return checkSosNumber()">
+    <div class="sos-text">
+      <strong>🆘 اتصال طوارئ عاجل</strong>
+      <span id="sosSubtitle">اضغط هنا لإضافة رقم المرافق من قسم (البطاقة)</span>
+    </div>
+    <div class="sos-icon">📞</div>
+  </a>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('meds', this)">💊 الأدوية</button>
+    <button class="tab-btn" onclick="switchTab('readings', this)">❤️ القراءات</button>
+    <button class="tab-btn" onclick="switchTab('card', this)">🪪 البطاقة</button>
+    <button class="tab-btn" onclick="switchTab('report', this)">📄 التقرير</button>
+    <button class="tab-btn" id="adsTabBtn" onclick="switchTab('ads', this)">📢 الإعلانات</button>
+    <button class="tab-btn" id="dirTabBtn" onclick="switchTab('directory', this)">🗂️ البوابة</button>
+  </div>
+
+  <div class="copyright-strip" role="contentinfo" aria-label="حقوق التطبيق">
+    <span>© 2026 مرافقي الصحي</span>
+    <button type="button" class="copyright-info-btn" onclick="openRightsModal()" aria-label="تفاصيل الحقوق">
+      <span>ℹ️</span>
+      <span>تفاصيل الحقوق</span>
+    </button>
+  </div>
+
+  <div id="tab-meds" class="section active">
+    <div class="card">
+      <h2>➕ إضافة دواء جديد</h2>
+      <label for="medName">اسم الدواء والجرعة:</label>
+      <input type="text" id="medName" placeholder="مثال: دواء الضغط (5 ملغ)">
+
+      <div class="row">
+        <div>
+          <label for="medTime">وقت التناول:</label>
+          <select id="medTime">
+            <option value="صباحاً قبل الأكل">صباحاً قبل الأكل</option>
+            <option value="صباحاً بعد الأكل">صباحاً بعد الأكل</option>
+            <option value="ظهراً">ظهراً</option>
+            <option value="مساءً قبل الأكل">مساءً قبل الأكل</option>
+            <option value="مساءً بعد الأكل">مساءً بعد الأكل</option>
+            <option value="قبل النوم">قبل النوم</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:flex;align-items:center;gap:6px;margin-bottom:5px;cursor:pointer;">
+            <input type="checkbox" id="medAlarmEnabled" onchange="toggleAlarmInput()" style="width:auto;margin:0;">
+            تفعيل منبّه يومي
+          </label>
+          <input type="time" id="medAlarmTime" disabled>
+        </div>
+      </div>
+
+      <label for="medStock">عدد الحبوب المتبقية:</label>
+      <input type="number" id="medStock" placeholder="مثال: 30" min="0">
+
+      <button class="btn-primary" onclick="addMed()">إضافة إلى الجدول</button>
+      <button type="button" class="btn-reset" onclick="requestNotificationPermission()">🔔 تفعيل إشعارات التطبيق</button>
+    </div>
+
+    <div class="card">
+      <h2>📋 جدول أدوية اليوم</h2>
+      <div id="dueMedBanner" style="display:none;"></div>
+      <ul id="medList" style="list-style:none;padding:0;margin:0;"></ul>
+      <button class="btn-reset" onclick="resetMedsToday()">🔄 إعادة ضبط علامات (تم) ليوم جديد</button>
+    </div>
+  </div>
+
+  <div id="tab-readings" class="section">
+    <div class="card">
+      <h2>📝 تسجيل قراءة جديدة</h2>
+      <div class="row">
+        <div>
+          <label for="bpSys">الضغط العالي:</label>
+          <input type="number" id="bpSys" placeholder="120">
+        </div>
+        <div>
+          <label for="bpDia">الضغط المنخفض:</label>
+          <input type="number" id="bpDia" placeholder="80">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="sugarVal">السكر (ملغ):</label>
+          <input type="number" id="sugarVal" placeholder="110">
+        </div>
+        <div>
+          <label for="tempVal">الحرارة (°C):</label>
+          <input type="number" step="0.1" id="tempVal" placeholder="36.8">
+        </div>
+      </div>
+
+      <label for="spo2Val">نسبة الأكسجين (%):</label>
+      <input type="number" id="spo2Val" placeholder="98">
+
+      <label>أعراض سريعة:</label>
+      <div class="symptoms-grid" id="symGrid">
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'صداع')">🤕 صداع</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'دوخة')">😵 دوخة</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'خفقان')">💓 خفقان</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'تعب')">😴 تعب</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'ضيق نفس')">🫁 ضيق نفس</button>
+        <button type="button" class="sym-btn" onclick="toggleSym(this, 'غثيان')">🤢 غثيان</button>
+      </div>
+
+      <label for="readingNote">ملاحظة إضافية:</label>
+      <input type="text" id="readingNote" placeholder="مثال: صائم، بعد الغداء...">
+
+      <button class="btn-primary" onclick="addReading()">حفظ القراءة</button>
+    </div>
+
+    <div class="card">
+      <h2>📊 آخر القراءات المسجلة</h2>
+      <ul id="readingList" style="list-style:none;padding:0;margin:0;"></ul>
+    </div>
+  </div>
+
+  <div id="tab-card" class="section">
+    <div class="card">
+      <h2>🪪 البطاقة الصحية الطارئة</h2>
+      <div class="emergency-card" id="emergencySummary"></div>
+
+      <label for="patientName">اسم المريض:</label>
+      <input type="text" id="patientName" oninput="saveSettings()">
+
+      <div class="row">
+        <div>
+          <label for="patientAge">العمر:</label>
+          <input type="number" id="patientAge" oninput="saveSettings()">
+        </div>
+        <div>
+          <label for="bloodType">فصيلة الدم:</label>
+          <select id="bloodType" onchange="saveSettings()">
+            <option value="">غير محدد</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="medicalHistory">الأمراض المزمنة والحساسية:</label>
+      <input type="text" id="medicalHistory" oninput="saveSettings()">
+
+      <label for="emergencyName">اسم المرافق للطوارئ:</label>
+      <input type="text" id="emergencyName" oninput="saveSettings()">
+
+      <label for="emergencyPhone">رقم هاتف الطوارئ:</label>
+      <input type="tel" id="emergencyPhone" oninput="saveSettings()">
+
+      <label for="doctorPhone">رقم واتساب الطبيب (مع رمز الدولة بدون +):</label>
+      <input type="tel" id="doctorPhone" oninput="saveSettings()">
+    </div>
+  </div>
+
+  <div id="tab-report" class="section">
+    <div class="card">
+      <h2>📄 معاينة التقرير الطبي</h2>
+      <label for="reportCount">عدد القراءات:</label>
+      <select id="reportCount" onchange="updateReportPreview()">
+        <option value="5">آخر 5 قراءات</option>
+        <option value="10" selected>آخر 10 قراءات</option>
+        <option value="20">آخر 20 قراءة</option>
+      </select>
+
+      <div id="reportPreview" class="preview-box"></div>
+
+      <button class="btn-whatsapp" onclick="sendWhatsAppReport()">📲 إرسال التقرير للطبيب عبر واتساب</button>
+      <button class="btn-secondary" onclick="copyReport()">📋 نسخ نص التقرير</button>
+    </div>
+  </div>
+
+  <div id="tab-ads" class="section">
+    <div class="card">
+      <h2>🏥 إعلانات العملاء الداعمين (أولوية الشريط السفلي)</h2>
+      <div class="ad-toolbar">
+        <span id="adSourceStatus">المصدر: جاري التحميل...</span>
+        <div class="ad-toolbar-actions">
+          <button type="button" class="btn-ad-cta" onclick="openAdvertiseModal()">📣 أعلن معنا</button>
+          <button type="button" class="btn-small btn-cal" onclick="refreshAdsNow()">🔄 تحديث</button>
+        </div>
+      </div>
+      <div id="featuredAdsList"></div>
+    </div>
+    <div class="card">
+      <h2>🗂️ الإعلانات الأساسية</h2>
+      <div id="otherAdsList"></div>
+    </div>
+  </div>
+
+  <div id="tab-directory" class="section">
+    <div class="card">
+      <h2>🗂️ بوابة الإعلانات المبوبة</h2>
+      <div class="ad-toolbar">
+        <span>إدارة الإعلانات</span>
+        <button type="button" class="btn-ad-cta" onclick="openAdvertiseModal()">📣 أعلن معنا</button>
+      </div>
+      <input type="search" id="dirSearch" placeholder="ابحث باسم العيادة، الصيدلية، المنطقة، أو التخصص..." oninput="renderDirectory()">
+      <div class="row">
+        <div>
+          <label for="dirCategory">التصنيف:</label>
+          <select id="dirCategory" onchange="renderDirectory()">
+            <option value="all">الكل</option>
+            <option value="عيادات">عيادات</option>
+            <option value="صيدليات">صيدليات</option>
+            <option value="مخابر">مخابر</option>
+            <option value="أشعة">أشعة</option>
+            <option value="رعاية منزلية">رعاية منزلية</option>
+          </select>
+        </div>
+        <div>
+          <label for="dirSort">الترتيب:</label>
+          <select id="dirSort" onchange="renderDirectory()">
+            <option value="priority">أولوية الداعمين</option>
+            <option value="featured10">الإعلانات الأساسية أولاً</option>
+            <option value="az">أبجدي</option>
+          </select>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;">
+        <input type="checkbox" id="dirSupportersOnly" onchange="renderDirectory()" style="width:auto;margin:0;">
+        إظهار العملاء الداعمين فقط
+      </label>
+      <div id="dirStats" class="reading-date" style="margin-bottom:10px;"></div>
+      <div id="directoryList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-ad-wrap" role="region" aria-label="إعلانات العيادات والصيدليات">
+  <div class="bottom-ad-popover" id="bottomAdPopover">
+    <div class="bottom-ad-popover-head">
+      <strong id="popoverAdTitle">تفاصيل المعلن</strong>
+      <button type="button" class="modal-close" onclick="toggleBottomAdPopover(false)">✕</button>
+    </div>
+    <div class="bottom-ad-popover-meta" id="popoverAdMeta"></div>
+    <div class="bottom-ad-popover-btns" id="popoverAdActions"></div>
+  </div>
+
+  <div class="bottom-ad-bar">
+    <div class="bottom-ad-inner">
+      <div class="bottom-ad-content">
+        <div class="bottom-ad-title">
+          <span class="bottom-ad-tag" id="bottomAdTag">داعم 1/3</span>
+          <span id="bottomAdTitle">عيادة د. سامر للقلب والضغط</span>
+        </div>
+        <div class="bottom-ad-sub" id="bottomAdSub">تخطيط قلب وإيكو ومتابعة كبار السن</div>
+      </div>
+      <div class="bottom-ad-actions">
+        <button type="button" class="btn-ad-detail" onclick="toggleBottomAdPopover()">تفاصيل</button>
+        <button type="button" class="btn-ad-switch" onclick="switchBottomAd(true)">تبديل</button>
+        <button type="button" class="btn-ad-more" onclick="openAdsTab()">الكل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rightsModal" role="dialog" aria-modal="true" aria-labelledby="rightsModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="rightsModalTitle">ℹ️ تفاصيل الحقوق وإخلاء المسؤولية</h3>
+      <button type="button" class="modal-close" onclick="closeRightsModal()">إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>© 2026 مرافقي الصحي:</strong> جميع الحقوق محفوظة للتصميم والبرمجة والتنظيم الداخلي للتطبيق.</p>
+      <p><strong>تنبيه طبي:</strong> هذا التطبيق أداة مساعدة لتنظيم الأدوية وتسجيل القراءات ومشاركة التقارير، ولا يُعد بديلاً عن التشخيص أو الاستشارة الطبية المباشرة، وفي الحالات الطارئة يجب الاتصال بالإسعاف أو التوجه لأقرب مركز طوارئ.</p>
+      <p><strong>الإعلانات والبيانات:</strong> تُدار بيانات العيادات والصيدليات والمراكز عبر Google Sheets، وتقع مسؤولية دقة المواعيد والخدمات على الجهة المعلنة.</p>
+      <p><strong>التواصل الإداري للإعلانات:</strong> واتساب / اتصال على الرقم <code>963985246293</code>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="advertiseModal" role="dialog" aria-modal="true" aria-labelledby="advertiseModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="advertiseModalTitle">📣 أعلن معنا في مرافقي الصحي</h3>
+      <button type="button" class="modal-close" onclick="closeAdvertiseModal()">إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <p>اربط عيادتك أو صيدليتك أو مخبرك أو مركز الرعاية بكبار السن والمرافقين مع أولوية في الشريط السفلي والبوابة.</p>
+      <div class="bottom-ad-popover-btns">
+        <a class="btn-small btn-wa-small" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A%2F%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%AA%D9%8A%2F%D9%85%D8%B1%D9%83%D8%B2%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A." target="_blank" rel="noopener">💬 واتساب للإعلانات</a>
+        <a class="btn-small btn-check" href="tel:+963985246293">📞 اتصال بالإدارة</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQXMqhsLSUgNKj2TY9j_lS1ZVSuUyo34FfluR5OSan30CYkLDqFHHmSBx2wG_7V0A9brAORoch0QFG_/pub?gid=0&single=true&output=csv';
+  const ADS_ADMIN_WHATSAPP = '963985246293';
+  const ADS_ADMIN_PHONE = '963985246293';
+
+  let meds = JSON.parse(localStorage.getItem('hc_meds')) || [];
+  let readings = JSON.parse(localStorage.getItem('hc_readings')) || [];
+  let settings = JSON.parse(localStorage.getItem('hc_settings')) || {
+    name: '', age: '', blood: '', history: '', emergencyName: '', emergencyPhone: '', phone: ''
+  };
+  let selectedSyms = [];
+  let lastNotifiedMinuteKey = '';
+  let mutedDueMinuteKey = '';
+
+  const fallbackCoreAds = [
+    { id: 'c-1', tier: 'supporter', priority: 100, group: 'عيادات', category: 'عيادة قلبية', title: 'عيادة د. سامر للقلب والضغط', subtitle: 'تخطيط قلب وإيكو ومتابعة كبار السن', address: 'الحي المركزي - بناء الشفاء', phone: '963940000001', whatsapp: '963940000001' },
+    { id: 'c-2', tier: 'supporter', priority: 95,  group: 'صيدليات', category: 'صيدلية مناوبة', title: 'صيدلية النور 24 ساعة', subtitle: 'أدوية مزمنة وتوصيل منزلي سريع', address: 'ساحة المحافظة - قرب المشفى', phone: '963940000002', whatsapp: '963940000002' },
+    { id: 'c-3', tier: 'supporter', priority: 90,  group: 'عيادات', category: 'عيادة باطنية', title: 'عيادة الأمراض الباطنية والسكري', subtitle: 'ضبط جرعات السكري والغدة', address: 'شارع الجامعة - الطابق الثاني', phone: '963940000003', whatsapp: '963940000003' },
+    { id: 'c-4', tier: 'standard',  priority: 70,  group: 'مخابر', category: 'مخبر تحاليل', title: 'مخبر الحياة للتحاليل الطبية', subtitle: 'سحب عينات منزلي ونتائج واتساب', address: 'الحديقة العامة', phone: '963940000004', whatsapp: '963940000004' },
+    { id: 'c-5', tier: 'standard',  priority: 65,  group: 'صيدليات', category: 'صيدلية', title: 'صيدلية الأمل للأدوية', subtitle: 'مستلزمات العناية والأكسجين', address: 'طريق الكورنيش', phone: '963940000005', whatsapp: '963940000005' },
+    { id: 'c-6', tier: 'standard',  priority: 60,  group: 'أشعة', category: 'مركز أشعة', title: 'مركز الفجر للأشعة والتصوير', subtitle: 'إيكو دوبلر وأشعة سينية', address: 'دوار الزراعة', phone: '963940000006', whatsapp: '963940000006' },
+    { id: 'c-7', tier: 'standard',  priority: 55,  group: 'رعاية منزلية', category: 'علاج طبيعي', title: 'مركز الحركة للعلاج الفيزيائي', subtitle: 'تأهيل المفاصل وجلسات منزلية', address: 'شارع بغداد', phone: '963940000007', whatsapp: '963940000007' },
+    { id: 'c-8', tier: 'standard',  priority: 50,  group: 'رعاية منزلية', category: 'تمريض منزلي', title: 'فريق الرعاية التمريضية المنزلية', subtitle: 'تركيب سيروم ومتابعة حيوية', address: 'تغطية شاملة', phone: '963940000008', whatsapp: '963940000008' },
+    { id: 'c-9', tier: 'standard',  priority: 45,  group: 'عيادات', category: 'عيادة عصبية', title: 'عيادة الأعصاب والذاكرة', subtitle: 'متابعة الجلطات واضطرابات النوم', address: 'شارع الثورة', phone: '963940000009', whatsapp: '963940000009' },
+    { id: 'c-10', tier: 'standard', priority: 40,  group: 'عيادات', category: 'بصريات وسمعيات', title: 'مجمع البصر والسمع الطبي', subtitle: 'فحص نظر ومعينات سمعية', address: 'سوق المدينة', phone: '963940000010', whatsapp: '963940000010' }
+  ];
+
+  let coreAds = [...fallbackCoreAds];
+  let directoryCatalog = [...fallbackCoreAds];
+  let barAds = [];
+  let bottomAdIndex = 0;
+  let barPauseUntil = 0;
+  let sheetLoadedSuccessfully = false;
+  let adSourceLabel = 'احتياطي محلي';
+
+  function openRightsModal() {
+    document.getElementById('rightsModal')?.classList.add('open');
+  }
+  function closeRightsModal() {
+    document.getElementById('rightsModal')?.classList.remove('open');
+  }
+  function openAdvertiseModal() {
+    document.getElementById('advertiseModal')?.classList.add('open');
+  }
+  function closeAdvertiseModal() {
+    document.getElementById('advertiseModal')?.classList.remove('open');
+  }
+
+  ['rightsModal', 'advertiseModal'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) el.classList.remove('open');
+      });
+    }
+  });
+
+  function isHiddenTier(tierValue) {
+    const t = String(tierValue || '').trim().toLowerCase();
+    return ['hidden', 'off', 'false', '0', 'inactive', 'disabled', 'paused'].includes(t);
+  }
+
+  function updateSourceStatus() {
+    const el = document.getElementById('adSourceStatus');
+    if (el) el.textContent = `المصدر: ${adSourceLabel} (${directoryCatalog.length} مفعّل)`;
+  }
+
+  function applyAdsVisibility() {
+    const hasAnyAds = directoryCatalog.length > 0;
+    const wrapEl = document.querySelector('.bottom-ad-wrap');
+    const adsBtn = document.getElementById('adsTabBtn');
+    const dirBtn = document.getElementById('dirTabBtn');
+    const adsSec = document.getElementById('tab-ads');
+    const dirSec = document.getElementById('tab-directory');
+
+    const showBar = hasAnyAds && barAds.length > 0;
+    if (wrapEl) wrapEl.style.display = showBar ? '' : 'none';
+    if (!showBar) toggleBottomAdPopover(false);
+    if (adsBtn) adsBtn.style.display = hasAnyAds ? '' : 'none';
+    if (dirBtn) dirBtn.style.display = hasAnyAds ? '' : 'none';
+    document.body.classList.toggle('ads-hidden', !showBar);
+
+    if (!hasAnyAds) {
+      if (adsSec && adsSec.classList.contains('active')) switchTab('meds', document.querySelector('.tab-btn'));
+      if (dirSec && dirSec.classList.contains('active')) switchTab('meds', document.querySelector('.tab-btn'));
+    }
+  }
+
+  function rebuildAdViews(adsList, fromAuthoritativeSource = false) {
+    const cleanAds = Array.isArray(adsList)
+      ? adsList.filter(a => a && a.title && !isHiddenTier(a.tier))
+      : [];
+
+    if (fromAuthoritativeSource) {
+      directoryCatalog = cleanAds;
+      coreAds = cleanAds.slice(0, 10);
+    } else {
+      coreAds = cleanAds.length ? cleanAds : [...fallbackCoreAds];
+      directoryCatalog = [...coreAds];
+    }
+
+    const supporters = directoryCatalog
+      .filter(a => String(a.tier || '').toLowerCase() === 'supporter')
+      .sort((a, b) => b.priority - a.priority);
+
+    barAds = supporters.length
+      ? supporters
+      : (fromAuthoritativeSource ? [] : coreAds.slice().sort((a, b) => b.priority - a.priority));
+
+    bottomAdIndex = 0;
+    toggleBottomAdPopover(false);
+    renderBottomAd();
+    renderAdsTab();
+    renderDirectory();
+    updateSourceStatus();
+    applyAdsVisibility();
+  }
+
+  function renderContactButtonsHtml(ad, compact = false) {
+    const btns = [];
+    if (ad.phone && ad.phone.length >= 7) {
+      btns.push(`<a class="btn-small btn-check" href="tel:+${ad.phone}">${compact ? '📞' : '📞 اتصال'}</a>`);
+    }
+    const waNum = (ad.whatsapp && ad.whatsapp.length >= 7) ? ad.whatsapp : (ad.phone && ad.phone.length >= 7 ? ad.phone : '');
+    if (waNum) {
+      const text = encodeURIComponent(`مرحباً، تواصلت معكم عبر تطبيق مرافقي الصحي بخصوص: ${ad.title}`);
+      btns.push(`<a class="btn-small btn-wa-small" href="https://wa.me/${waNum}?text=${text}" target="_blank" rel="noopener">${compact ? 'واتساب' : '💬 واتساب'}</a>`);
+    }
+    return btns.join('');
+  }
+
+  function syncBottomAdPopover(ad) {
+    const titleEl = document.getElementById('popoverAdTitle');
+    const metaEl = document.getElementById('popoverAdMeta');
+    const actionsEl = document.getElementById('popoverAdActions');
+    if (!titleEl || !metaEl || !actionsEl || !ad) return;
+    titleEl.textContent = ad.title;
+    metaEl.textContent = `${ad.category} — ${ad.subtitle} — 📍 ${ad.address}`;
+    const contactHtml = renderContactButtonsHtml(ad, false);
+    actionsEl.innerHTML = contactHtml || '<span class="reading-date">لا يتوفر رقم تواصل مباشر لهذا المعلن.</span>';
+  }
+
+  function toggleBottomAdPopover(forceState) {
+    const pop = document.getElementById('bottomAdPopover');
+    if (!pop) return;
+    const next = typeof forceState === 'boolean' ? forceState : !pop.classList.contains('open');
+    if (next && barAds.length) {
+      syncBottomAdPopover(barAds[bottomAdIndex % barAds.length]);
+      barPauseUntil = Date.now() + 45000;
+    }
+    pop.classList.toggle('open', next);
+  }
+
+  function renderBottomAd() {
+    if (!barAds.length) return;
+    const ad = barAds[bottomAdIndex % barAds.length];
+    document.getElementById('bottomAdTag').textContent = `داعم ${(bottomAdIndex % barAds.length) + 1}/${barAds.length}`;
+    document.getElementById('bottomAdTitle').textContent = ad.title;
+    document.getElementById('bottomAdSub').textContent = `${ad.subtitle} — ${ad.address}`;
+    const pop = document.getElementById('bottomAdPopover');
+    if (pop && pop.classList.contains('open')) syncBottomAdPopover(ad);
+  }
+
+  function switchBottomAd(manual = true) {
+    if (!barAds.length) return;
+    bottomAdIndex = (bottomAdIndex + 1) % barAds.length;
+    if (manual) barPauseUntil = Date.now() + 45000;
+    renderBottomAd();
+  }
+
+  function pinAdToBottomById(id) {
+    const idx = barAds.findIndex(a => a.id === id);
+    if (idx !== -1) {
+      bottomAdIndex = idx;
+      barPauseUntil = Date.now() + 45000;
+      renderBottomAd();
+      applyAdsVisibility();
+    }
+  }
+
+  function openAdsTab() {
+    switchTab('ads', document.getElementById('adsTabBtn'));
+  }
+
+  setInterval(() => {
+    if (barAds.length && Date.now() >= barPauseUntil && !document.hidden) {
+      switchBottomAd(false);
+    }
+  }, 15000);
+
+  function renderAdsTab() {
+    const featuredEl = document.getElementById('featuredAdsList');
+    const otherEl = document.getElementById('otherAdsList');
+    if (!featuredEl || !otherEl) return;
+
+    const topSupporters = barAds.slice(0, 3);
+    const draw = (ad) => `
+      <div class="ad-card-item">
+        <div class="med-top">
+          <div style="flex:1;min-width:170px;">
+            <span class="badge badge-type">${String(ad.tier || '').toLowerCase() === 'supporter' ? '⭐ داعم' : ad.category}</span>
+            <strong style="display:block;margin-top:6px;">${ad.title}</strong>
+            <div class="reading-date">${ad.subtitle}<br>📍 ${ad.address}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${String(ad.tier || '').toLowerCase() === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">تثبيت بالأسفل</button>` : ''}
+            ${renderContactButtonsHtml(ad, false)}
+          </div>
+        </div>
+      </div>
+    `;
+
+    featuredEl.innerHTML = topSupporters.length
+      ? topSupporters.map(draw).join('')
+      : '<div class="empty-msg">لا توجد إعلانات داعمة مفعّلة حالياً في الجدول.</div>';
+
+    otherEl.innerHTML = (coreAds.length
+      ? coreAds.slice(0, 10).map(draw).join('')
+      : '<div class="empty-msg">لا توجد إعلانات مفعّلة حالياً.</div>') +
+      `<button type="button" class="btn-secondary" onclick="switchTab('directory', document.getElementById('dirTabBtn'))">فتح بوابة الإعلانات</button>`;
+  }
+
+  function renderDirectory() {
+    const listEl = document.getElementById('directoryList');
+    const statsEl = document.getElementById('dirStats');
+    if (!listEl || !statsEl) return;
+
+    const q = (document.getElementById('dirSearch')?.value || '').trim().toLowerCase();
+    const cat = document.getElementById('dirCategory')?.value || 'all';
+    const sort = document.getElementById('dirSort')?.value || 'priority';
+    const supportersOnly = !!document.getElementById('dirSupportersOnly')?.checked;
+
+    let rows = directoryCatalog.filter(a => {
+      if (cat !== 'all' && a.group !== cat) return false;
+      if (supportersOnly && String(a.tier || '').toLowerCase() !== 'supporter') return false;
+      if (q) {
+        const hay = `${a.title} ${a.subtitle} ${a.address} ${a.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sort === 'priority') {
+      rows.sort((a, b) => (String(b.tier).toLowerCase() === 'supporter') - (String(a.tier).toLowerCase() === 'supporter') || b.priority - a.priority);
+    } else if (sort === 'featured10') {
+      rows.sort((a, b) => Number(String(b.id).startsWith('c-')) - Number(String(a.id).startsWith('c-')) || b.priority - a.priority);
+    } else {
+      rows.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+    }
+
+    statsEl.textContent = `المعروض: ${rows.length} من أصل ${directoryCatalog.length} إعلان مفعّل في الجدول.`;
+    listEl.innerHTML = rows.slice(0, 100).map(ad => `
+      <div class="ad-card-item">
+        <div class="med-top">
+          <div style="flex:1;min-width:170px;">
+            <span class="badge badge-type">${String(ad.tier || '').toLowerCase() === 'supporter' ? '⭐ داعم • ' : ''}${ad.category}</span>
+            <strong style="display:block;margin-top:6px;">${ad.title}</strong>
+            <div class="reading-date">${ad.subtitle} — 📍 ${ad.address}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${String(ad.tier || '').toLowerCase() === 'supporter' ? `<button type="button" class="btn-small btn-alarm" onclick="pinAdToBottomById('${ad.id}')">للشريط</button>` : ''}
+            ${renderContactButtonsHtml(ad, true)}
+          </div>
+        </div>
+      </div>
+    `).join('') || '<div class="empty-msg">لا توجد إعلانات مطابقة أو مفعّلة حالياً.</div>';
+  }
+
+  function splitCsvLine(line) {
+    const out = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if (ch === ',' && !inQuotes) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function parseCsvAds(csvText) {
+    const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length < 2) return [];
+    const headers = splitCsvLine(lines[0]).map(h => h.toLowerCase());
+    return lines.slice(1).map((line, idx) => {
+      const cols = splitCsvLine(line);
+      const row = {};
+      headers.forEach((h, i) => { row[h] = cols[i] || ''; });
+      const rawTier = String(row.tier || 'standard').trim().toLowerCase();
+      return {
+        id: row.id || `gs-${idx + 1}`,
+        tier: isHiddenTier(rawTier) ? 'hidden' : (rawTier === 'supporter' ? 'supporter' : 'standard'),
+        priority: Number(row.priority) || (rawTier === 'supporter' ? 90 : 50),
+        group: row.group || 'عيادات',
+        category: row.category || 'خدمات صحية',
+        title: row.title || '',
+        subtitle: row.subtitle || '',
+        address: row.address || '',
+        phone: (row.phone || '').replace(/[^0-9]/g, ''),
+        whatsapp: (row.whatsapp || row.phone || '').replace(/[^0-9]/g, '')
+      };
+    }).filter(a => a.title && !isHiddenTier(a.tier));
+  }
+
+  async function loadExternalAds() {
+    if (sheetLoadedSuccessfully) return;
+    try {
+      const res = await fetch('./ads.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok || sheetLoadedSuccessfully) return;
+      const externalAds = await res.json();
+      if (Array.isArray(externalAds) && externalAds.length && !sheetLoadedSuccessfully) {
+        adSourceLabel = 'ملف ads.json';
+        rebuildAdViews(externalAds, false);
+      }
+    } catch (err) {
+      console.warn('استخدام القائمة الاحتياطية للإعلانات:', err);
+    }
+  }
+
+  async function loadGoogleSheetAds() {
+    if (!SHEET_CSV_URL) return;
+    try {
+      const sep = SHEET_CSV_URL.includes('?') ? '&' : '?';
+      const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const csvText = await res.text();
+      const firstLine = (csvText.split(/\r?\n/)[0] || '').toLowerCase();
+      if (!firstLine.includes('title') && !firstLine.includes('tier')) return;
+      const sheetAds = parseCsvAds(csvText);
+      sheetLoadedSuccessfully = true;
+      const nowTime = new Date().toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+      adSourceLabel = `Google Sheets (${nowTime})`;
+      rebuildAdViews(sheetAds, true);
+    } catch (err) {
+      console.warn('تعذر قراءة Google Sheets، الإبقاء على المصدر الحالي:', err);
+    }
+  }
+
+  async function refreshAdsNow() {
+    adSourceLabel = 'جاري التحديث...';
+    updateSourceStatus();
+    await loadGoogleSheetAds();
+  }
+
+  document.getElementById('patientName').value = settings.name || '';
+  document.getElementById('patientAge').value = settings.age || '';
+  document.getElementById('bloodType').value = settings.blood || '';
+  document.getElementById('medicalHistory').value = settings.history || '';
+  document.getElementById('emergencyName').value = settings.emergencyName || '';
+  document.getElementById('emergencyPhone').value = settings.emergencyPhone || '';
+  document.getElementById('doctorPhone').value = settings.phone || '';
+
+  function getNativeAlarmId(id) {
+    return Number(String(id).slice(-6));
+  }
+
+  async function scheduleNativeAlarm(med) {
+    if (!window.Capacitor || !window.Capacitor.isNativePlatform() || !med || !med.alarmTime) return;
+    try {
+      const { LocalNotifications } = window.Capacitor.Plugins;
+      if (!LocalNotifications) return;
+      const perm = await LocalNotifications.requestPermissions();
+      if (perm.display !== 'granted') return;
+
+      const [hour, minute] = med.alarmTime.split(':').map(Number);
+      const notifId = getNativeAlarmId(med.id);
+      if (!Number.isFinite(notifId)) return;
+
+      await LocalNotifications.cancel({ notifications: [{ id: notifId }] });
+      await LocalNotifications.schedule({
+        notifications: [{
+          title: '⏰ موعد الدواء — مرافقي الصحي',
+          body: `${med.name} (${med.time})`,
+          id: notifId,
+          schedule: { on: { hour, minute }, repeats: true, allowWhileIdle: true },
+          sound: 'default'
+        }]
+      });
+    } catch (err) {
+      console.warn('تعذر جدولة المنبّه المحلي:', err);
+    }
+  }
+
+  async function cancelNativeAlarm(id) {
+    if (!window.Capacitor || !window.Capacitor.isNativePlatform()) return;
+    try {
+      const { LocalNotifications } = window.Capacitor.Plugins;
+      if (!LocalNotifications) return;
+      const notifId = getNativeAlarmId(id);
+      if (!Number.isFinite(notifId)) return;
+      await LocalNotifications.cancel({ notifications: [{ id: notifId }] });
+    } catch (err) {
+      console.warn('تعذر إلغاء المنبّه المحلي:', err);
+    }
+  }
+
+  function requestNotificationPermission() {
+    if (window.Capacitor && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) {
+      window.Capacitor.Plugins.LocalNotifications.requestPermissions().then(perm => {
+        alert(perm.display === 'granted' ? 'تم تفعيل الإشعارات بنجاح.' : 'لم يتم منح إذن الإشعارات.');
+      });
+      return;
+    }
+
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then(perm => {
+        alert(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح (أثناء الفتح). للآيفون استخدم زر التقويم أو المنبّه.' : 'لم يتم منح إذن إشعارات المتصفح.');
+      });
+      return;
+    }
+
+    alert('هذا الزر مخصص لتطبيق الأندرويد (APK). على الآيفون استخدم زر 📅 تقويم أو منبّه الساعة.');
+  }
+
+  function escapeIcsText(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  }
+
+  function addMedToIosCalendar(id) {
+    const med = meds.find(m => m.id === id);
+    if (!med) return;
+
+    let timeStr = med.alarmTime;
+    if (!timeStr) {
+      const picked = prompt('أدخل ساعة التذكير في تقويم الآيفون (بصيغة 24 ساعة مثل 08:00):', '08:00');
+      if (!picked || !/^\d{1,2}:\d{2}$/.test(picked.trim())) return;
+      const [h, min] = picked.trim().split(':').map(Number);
+      timeStr = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+    }
+
+    const [hour, minute] = timeStr.split(':').map(Number);
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0);
+    if (start <= now) start.setDate(start.getDate() + 1);
+    const end = new Date(start.getTime() + 15 * 60000);
+
+    const fmt = (d) => {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    };
+
+    const uid = `morafiqy-${med.id}@local`;
+    const summary = escapeIcsText(`⏰ دواء: ${med.name}`);
+    const desc = escapeIcsText(`وقت التناول: ${med.time} — مرافقي الصحي`);
+
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Morafiqy//Health Companion//AR',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      'RRULE:FREQ=DAILY',
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT0M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${summary}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `med-${med.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+    toggleBottomAdPopover(false);
+    if (tab === 'report') updateReportPreview();
+    if (tab === 'card') renderEmergencyCard();
+    if (tab === 'ads') { renderAdsTab(); updateSourceStatus(); }
+    if (tab === 'directory') renderDirectory();
+    if (tab === 'meds') checkDueMeds();
+  }
+
+  function saveSettings() {
+    settings = {
+      name: document.getElementById('patientName').value.trim(),
+      age: document.getElementById('patientAge').value.trim(),
+      blood: document.getElementById('bloodType').value,
+      history: document.getElementById('medicalHistory').value.trim(),
+      emergencyName: document.getElementById('emergencyName').value.trim(),
+      emergencyPhone: document.getElementById('emergencyPhone').value.trim(),
+      phone: document.getElementById('doctorPhone').value.trim()
+    };
+    localStorage.setItem('hc_settings', JSON.stringify(settings));
+    renderEmergencyCard();
+    updateReportPreview();
+  }
+
+  function renderEmergencyCard() {
+    const sosLink = document.getElementById('sosLink');
+    const sosSub = document.getElementById('sosSubtitle');
+    if (settings.emergencyPhone) {
+      sosLink.href = `tel:${settings.emergencyPhone}`;
+      sosSub.textContent = `اتصال فوري بـ: ${settings.emergencyName || 'المرافق'} (${settings.emergencyPhone})`;
+    } else {
+      sosLink.href = '#';
+      sosSub.textContent = 'اضغط هنا لإضافة رقم المرافق من قسم (البطاقة)';
+    }
+    document.getElementById('emergencySummary').innerHTML = `
+      <strong>👤 الاسم:</strong> ${settings.name || 'غير محدد'}${settings.age ? ` | <strong>العمر:</strong> ${settings.age}` : ''}<br>
+      <strong>🩸 فصيلة الدم:</strong> ${settings.blood || 'غير محددة'}<br>
+      <strong>⚠️ الحساسية/الأمراض:</strong> ${settings.history || 'لا توجد بيانات مسجلة'}<br>
+      <strong>📞 للطوارئ:</strong> ${settings.emergencyName || '—'} ${settings.emergencyPhone || ''}
+    `;
+  }
+
+  function checkSosNumber() {
+    if (!settings.emergencyPhone) {
+      alert('يرجى إدخال رقم هاتف الطوارئ أولاً في قسم (البطاقة).');
+      switchTab('card', document.querySelectorAll('.tab-btn')[2]);
+      return false;
+    }
+    return true;
+  }
+
+  function toggleSym(btn, sym) {
+    btn.classList.toggle('selected');
+    selectedSyms = selectedSyms.includes(sym) ? selectedSyms.filter(s => s !== sym) : [...selectedSyms, sym];
+  }
+
+  function toggleAlarmInput() {
+    const enabled = document.getElementById('medAlarmEnabled').checked;
+    const input = document.getElementById('medAlarmTime');
+    input.disabled = !enabled;
+    if (!enabled) input.value = '';
+    else if (!input.value) input.value = '08:00';
+  }
+
+  function addMed() {
+    const name = document.getElementById('medName').value.trim();
+    const time = document.getElementById('medTime').value;
+    const alarmEnabled = document.getElementById('medAlarmEnabled').checked;
+    const rawAlarm = document.getElementById('medAlarmTime').value;
+    const alarmTime = (alarmEnabled && rawAlarm) ? rawAlarm : null;
+    const stockVal = document.getElementById('medStock').value.trim();
+    const stock = stockVal !== '' ? Math.max(0, parseInt(stockVal, 10)) : null;
+    if (!name) return alert('يرجى كتابة اسم الدواء أولاً');
+    const newMed = { id: Date.now(), name, time, alarmTime, done: false, stock };
+    meds.push(newMed);
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    if (newMed.alarmTime) scheduleNativeAlarm(newMed);
+    document.getElementById('medName').value = '';
+    document.getElementById('medStock').value = '';
+    document.getElementById('medAlarmEnabled').checked = false;
+    toggleAlarmInput();
+    renderMeds();
+  }
+
+  function toggleMed(id) {
+    meds = meds.map(m => {
+      if (m.id !== id) return m;
+      const newDone = !m.done;
+      const newStock = typeof m.stock === 'number' ? (newDone ? Math.max(0, m.stock - 1) : m.stock + 1) : m.stock;
+      return { ...m, done: newDone, stock: newStock };
+    });
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    renderMeds();
+  }
+
+  function toggleMedAlarm(id) {
+    meds = meds.map(m => {
+      if (m.id !== id) return m;
+      if (m.alarmTime) {
+        cancelNativeAlarm(m.id);
+        return { ...m, alarmTime: null };
+      }
+      const picked = prompt('أدخل ساعة المنبّه (بصيغة 24 ساعة مثل 08:00):', '08:00');
+      if (!picked || !/^\d{1,2}:\d{2}$/.test(picked.trim())) return m;
+      const [h, min] = picked.trim().split(':').map(Number);
+      const updated = { ...m, alarmTime: `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}` };
+      scheduleNativeAlarm(updated);
+      return updated;
+    });
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    renderMeds();
+  }
+
+  function refillMed(id) {
+    const num = parseInt(prompt('كم حبة أضفت للعلبة الجديدة؟', '30'), 10);
+    if (!isNaN(num) && num > 0) {
+      meds = meds.map(m => m.id === id ? { ...m, stock: (m.stock || 0) + num } : m);
+      localStorage.setItem('hc_meds', JSON.stringify(meds));
+      renderMeds();
+    }
+  }
+
+  function deleteMed(id) {
+    if (confirm('هل تريد حذف هذا الدواء؟')) {
+      cancelNativeAlarm(id);
+      meds = meds.filter(m => m.id !== id);
+      localStorage.setItem('hc_meds', JSON.stringify(meds));
+      renderMeds();
+    }
+  }
+
+  function resetMedsToday() {
+    meds = meds.map(m => ({ ...m, done: false }));
+    localStorage.setItem('hc_meds', JSON.stringify(meds));
+    renderMeds();
+  }
+
+  function getCurrentHhMm() {
+    const now = new Date();
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function playGentleBrowserBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+    } catch (_) {}
+  }
+
+  function muteDueAlertForMinute() {
+    mutedDueMinuteKey = `${new Date().toDateString()}-${getCurrentHhMm()}`;
+    const banner = document.getElementById('dueMedBanner');
+    if (banner) banner.style.display = 'none';
+  }
+
+  function checkDueMeds() {
+    const nowHhMm = getCurrentHhMm();
+    const minuteKey = `${new Date().toDateString()}-${nowHhMm}`;
+    const dueMeds = meds.filter(m => !m.done && m.alarmTime === nowHhMm);
+
+    document.querySelectorAll('.med-item').forEach(el => el.classList.remove('due'));
+    document.querySelectorAll('.badge-due').forEach(el => el.remove());
+
+    dueMeds.forEach(m => {
+      const btn = document.querySelector(`button[onclick="toggleMed(${m.id})"]`);
+      const item = btn ? btn.closest('.med-item') : null;
+      if (item) {
+        item.classList.add('due');
+        const badges = item.querySelector('.med-badges');
+        if (badges && !badges.querySelector('.badge-due')) {
+          const span = document.createElement('span');
+          span.className = 'badge badge-due';
+          span.textContent = '🔔 حان الموعد الآن';
+          badges.prepend(span);
+        }
+      }
+    });
+
+    const banner = document.getElementById('dueMedBanner');
+    if (banner) {
+      if (dueMeds.length && mutedDueMinuteKey !== minuteKey) {
+        banner.style.display = 'flex';
+        banner.className = 'due-banner';
+        banner.innerHTML = `<span>⏰ حان الآن موعد: ${dueMeds.map(m => m.name).join('، ')}</span><button type="button" class="btn-small btn-secondary" onclick="muteDueAlertForMinute()">كتم</button>`;
+      } else {
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+      }
+    }
+
+    if (dueMeds.length && minuteKey !== lastNotifiedMinuteKey && mutedDueMinuteKey !== minuteKey) {
+      lastNotifiedMinuteKey = minuteKey;
+      playGentleBrowserBeep();
+    }
+  }
+
+  function renderMeds() {
+    const list = document.getElementById('medList');
+    if (!meds.length) {
+      list.innerHTML = '<div class="empty-msg">لا توجد أدوية مضافة بعد.</div>';
+      checkDueMeds();
+      return;
+    }
+    list.innerHTML = meds.map(m => {
+      const hasStock = typeof m.stock === 'number';
+      const isLow = hasStock && m.stock <= 5;
+      return `
+        <li class="med-item ${m.done ? 'done' : ''}">
+          <div class="med-top">
+            <div style="flex:1;min-width:140px;">
+              <strong>${m.name}</strong>
+              <div class="med-badges">
+                <span class="badge badge-time">🕒 ${m.time}</span>
+                ${m.alarmTime ? `<span class="badge badge-alarm">⏰ ${m.alarmTime}</span>` : ''}
+                ${hasStock ? `<span class="badge ${isLow ? 'badge-low' : 'badge-stock'}">💊 المتبقي: ${m.stock}</span>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+              <button class="btn-small btn-cal" onclick="addMedToIosCalendar(${m.id})">📅 تقويم</button>
+              <button class="btn-small btn-alarm" onclick="toggleMedAlarm(${m.id})">${m.alarmTime ? '🔕 إلغاء المنبّه' : '⏰ ضبط منبّه'}</button>
+              <button class="btn-small btn-check" onclick="toggleMed(${m.id})">${m.done ? 'تراجع' : 'تم ✓'}</button>
+              <button class="btn-small btn-del" onclick="deleteMed(${m.id})">🗑</button>
+            </div>
+          </div>
+          ${isLow ? `<div class="low-alert" style="display:flex;justify-content:space-between;align-items:center;"><span>⚠️ الدواء على وشك النفاد (${m.stock})</span><button class="btn-small btn-refill" onclick="refillMed(${m.id})">+ تعبئة</button></div>` : ''}
+        </li>
+      `;
+    }).join('');
+    checkDueMeds();
+  }
+
+  function addReading() {
+    const sys = parseFloat(document.getElementById('bpSys').value) || null;
+    const dia = parseFloat(document.getElementById('bpDia').value) || null;
+    const sugar = parseFloat(document.getElementById('sugarVal').value) || null;
+    const temp = parseFloat(document.getElementById('tempVal').value) || null;
+    const spo2 = parseFloat(document.getElementById('spo2Val').value) || null;
+    const note = document.getElementById('readingNote').value.trim();
+    if (!sys && !dia && !sugar && !temp && !spo2 && !selectedSyms.length && !note) return alert('أدخل قراءة واحدة على الأقل');
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('ar-SY') + ' - ' + now.toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+    readings.unshift({ id: Date.now(), date: dateStr, sys, dia, sugar, temp, spo2, syms: [...selectedSyms], note });
+    if (readings.length > 50) readings.pop();
+    localStorage.setItem('hc_readings', JSON.stringify(readings));
+    ['bpSys','bpDia','sugarVal','tempVal','spo2Val','readingNote'].forEach(id => document.getElementById(id).value = '');
+    selectedSyms = [];
+    document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('selected'));
+    renderReadings();
+  }
+
+  function deleteReading(id) {
+    readings = readings.filter(r => r.id !== id);
+    localStorage.setItem('hc_readings', JSON.stringify(readings));
+    renderReadings();
+  }
+
+  function renderReadings() {
+    const list = document.getElementById('readingList');
+    if (!readings.length) return list.innerHTML = '<div class="empty-msg">لا توجد قراءات مسجلة بعد.</div>';
+    list.innerHTML = readings.map(r => {
+      const parts = [];
+      if (r.sys && r.dia) parts.push(`<strong>الضغط:</strong> ${r.sys}/${r.dia}`);
+      if (r.sugar) parts.push(`<strong>السكر:</strong> ${r.sugar}`);
+      if (r.temp) parts.push(`<strong>الحرارة:</strong> ${r.temp}°`);
+      if (r.spo2) parts.push(`<strong>الأكسجين:</strong> ${r.spo2}%`);
+      return `<li class="reading-item"><div><div class="reading-date">📅 ${r.date}</div><div>${parts.join(' | ') || 'تسجيل أعراض'}</div></div><button class="btn-small btn-del" onclick="deleteReading(${r.id})">🗑</button></li>`;
+    }).join('');
+  }
+
+  function generateReportText() {
+    const count = parseInt(document.getElementById('reportCount').value, 10) || 10;
+    const subset = readings.slice(0, count);
+    let msg = `*📋 تقرير صحي — مرافقي الصحي*\n👤 ${settings.name || 'غير محدد'}\n`;
+    subset.forEach(r => { msg += `• ${r.date}: الضغط ${r.sys || '-'}/${r.dia || '-'} | السكر ${r.sugar || '-'}\n`; });
+    msg += `\n⚠️ تنبيه: هذا التقرير أداة متابعة مساعدة ولا يُعد بديلاً عن استشارة الطبيب المختص أو الطوارئ.`;
+    return msg;
+  }
+
+  function updateReportPreview() {
+    document.getElementById('reportPreview').textContent = generateReportText();
+  }
+
+  function sendWhatsAppReport() {
+    const phone = settings.phone.replace(/[^0-9]/g, '');
+    if (!phone) return alert('أدخل رقم واتساب الطبيب في قسم البطاقة أولاً.');
+    window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(generateReportText())}`;
+  }
+
+  function copyReport() {
+    navigator.clipboard.writeText(generateReportText()).then(() => alert('تم نسخ التقرير'));
+  }
+
+  if ('serviceWorker' in navigator && (!window.Capacitor || !window.Capacitor.isNativePlatform())) {
+    navigator.serviceWorker.register('./sw.js?v=31');
+  }
+  renderMeds();
+  renderReadings();
+  renderEmergencyCard();
+  updateReportPreview();
+  rebuildAdViews(fallbackCoreAds, false);
+  loadGoogleSheetAds().then(() => {
+    if (!sheetLoadedSuccessfully) loadExternalAds();
+  });
+  setInterval(checkDueMeds, 30000);
+  setInterval(() => { if (!document.hidden) loadGoogleSheetAds(); }, 600000);
+</script>
+</body>
+</html>
