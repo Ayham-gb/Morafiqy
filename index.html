@@ -6,17 +6,19 @@
   <title>مرافقي الصحي</title>
   <style>
     :root {
-      --bg: #f4f7fa;
+      --bg: #eef3f6;
       --card: #ffffff;
-      --ink: #16222b;
-      --muted: #5a6b78;
+      --ink: #0f2027;
+      --muted: #4b616d;
+      --brand: #0d5c63;
       --primary: #0f766e;
       --primary-ink: #ffffff;
-      --accent: #1d4ed8;
-      --warn: #b45309;
-      --ok: #15803d;
-      --line: #dce4ec;
+      --accent: #1e40af;
+      --warn: #92400e;
+      --ok: #166534;
+      --line: #d4dfe6;
       --danger: #b91c1c;
+      --shadow: 0 6px 20px rgba(15, 32, 39, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -24,15 +26,16 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 132px;
+      padding-bottom: 138px;
     }
     header {
       background: var(--card);
       border-bottom: 1px solid var(--line);
-      padding: 12px 16px;
+      padding: 14px 16px 12px;
       position: sticky;
       top: 0;
       z-index: 20;
+      box-shadow: 0 2px 10px rgba(15, 32, 39, 0.04);
     }
     .brand-center {
       text-align: center;
@@ -44,67 +47,64 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 1.25rem;
+      gap: 10px;
+      font-size: 1.55rem;
       font-weight: 900;
-      color: var(--ink);
-    }
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #ccfbf1;
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      border: 1px solid #99f6e4;
+      color: var(--brand);
+      letter-spacing: -0.2px;
     }
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--muted);
+      font-weight: 600;
     }
     .header-actions {
       display: flex;
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     nav {
       display: flex;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       background: var(--card);
       border-bottom: 1px solid var(--line);
       overflow-x: auto;
       justify-content: center;
     }
     nav button {
-      border: 1px solid var(--line);
-      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      background: #f4f8fa;
       color: var(--ink);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
     }
     nav button.active {
-      background: var(--primary);
+      background: var(--brand);
       color: var(--primary-ink);
-      border-color: var(--primary);
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(13, 92, 99, 0.22);
     }
-    main { max-width: 960px; margin: 14px auto; padding: 0 14px; }
+    main { max-width: 980px; margin: 16px auto; padding: 0 14px; }
     section { display: none; }
     section.active { display: block; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
     .top-row {
       display: flex;
@@ -115,10 +115,10 @@
     }
     .gate-banner {
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+      padding: 11px 14px;
+      font-size: 0.92rem;
       font-weight: 700;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .gate-locked { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .gate-open { background: #ecfdf5; color: var(--ok); border: 1px solid #bbf7d0; }
@@ -129,43 +129,43 @@
       margin-top: 10px;
     }
     .symptom-chip {
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       background: #f8fafc;
       color: var(--ink);
-      padding: 8px 12px;
+      padding: 9px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
     .symptom-chip.active {
       background: #fef2f2;
       color: var(--danger);
-      border-color: #fca5a5;
+      border-color: #f87171;
     }
     .symptom-alert {
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
       background: #fffbeb;
-      border: 1px solid #fde68a;
+      border: 1px solid #fcd34d;
       color: var(--warn);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       display: none;
     }
     .checkin-btn {
       width: 100%;
-      padding: 15px;
-      font-size: 1.12rem;
+      padding: 16px;
+      font-size: 1.14rem;
       font-weight: 800;
       border: 0;
-      border-radius: 12px;
-      background: var(--ok);
+      border-radius: 14px;
+      background: #15803d;
       color: #fff;
       cursor: pointer;
     }
-    .checkin-btn.done { background: var(--primary); }
+    .checkin-btn.done { background: var(--brand); }
     .checkin-btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .companion-checkin-grid {
       display: grid;
@@ -178,7 +178,7 @@
       padding: 13px 12px;
       border: 0;
       border-radius: 12px;
-      background: #16a34a;
+      background: #15803d;
       color: #fff;
       font-weight: 800;
       font-size: 0.98rem;
@@ -193,19 +193,19 @@
     }
     .sos-btn {
       width: 100%;
-      padding: 15px 14px;
+      padding: 16px 14px;
       border: 0;
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--danger);
       color: #fff;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       cursor: pointer;
     }
     .sos-btn.companion { background: #991b1b; }
     .patient-card-preview {
-      border: 2px solid #fecaca;
-      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      background: #fff5f5;
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
@@ -230,73 +230,81 @@
       margin-top: 12px;
       text-align: center;
     }
-    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
-    .stat strong { display: block; font-size: 1.15rem; }
+    .stat { background: #f4f8fa; border: 1px solid var(--line); border-radius: 12px; padding: 11px; }
+    .stat strong { display: block; font-size: 1.2rem; color: var(--brand); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-    input, textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 11px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-size: 0.96rem;
       font-family: inherit;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .btn {
-      border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
-      padding: 9px 13px;
-      border-radius: 10px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .portal-toolbar {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 12px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-size: 0.94rem;
     }
-    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn.wa { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn.wa { background: #15803d; color: #fff; border-color: #15803d; }
     .btn.call { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
-    .btn.active-filter { background: var(--accent); color: #fff; border-color: var(--accent); }
     .pill {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      background: #ecfdf5;
-      color: var(--ok);
-      font-weight: 700;
+      font-size: 0.82rem;
+      background: #e6f4f1;
+      color: var(--brand);
+      font-weight: 800;
     }
     .report-box {
-      background: #f8fafc;
+      background: #f4f8fa;
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 12px;
+      padding: 13px;
       white-space: pre-wrap;
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.65;
       margin-top: 10px;
     }
     .cw-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: start; }
     .cw-active-q {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      padding: 10px 12px;
-      border-radius: 10px;
+      background: #e6f4f1;
+      border: 1px solid #b6ddd8;
+      color: var(--brand);
+      padding: 11px 13px;
+      border-radius: 12px;
       margin-bottom: 10px;
-      font-weight: 700;
-      font-size: 0.94rem;
+      font-weight: 800;
+      font-size: 0.96rem;
     }
     .cw-clues {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      line-height: 1.7;
+      background: #f4f8fa;
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.75;
     }
     .cw-grid {
       display: grid;
@@ -319,146 +327,69 @@
       justify-content: center;
       user-select: none;
     }
-    .cw-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-      pointer-events: none;
-    }
-    .cw-cell .num {
-      position: absolute;
-      top: 2px;
-      right: 4px;
-      font-size: 0.64rem;
-      color: var(--muted);
-      font-weight: 700;
-      line-height: 1;
-    }
-    .cw-cell.word-hl { background: #dbeafe; border-color: #60a5fa; }
-    .cw-cell.active { background: #bfdbfe; outline: 3px solid var(--accent); }
+    .cw-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+    .cw-cell .num { position: absolute; top: 2px; right: 4px; font-size: 0.64rem; color: var(--muted); font-weight: 700; line-height: 1; }
+    .cw-cell.word-hl { background: #e0f2fe; border-color: #7dd3fc; }
+    .cw-cell.active { background: #bae6fd; outline: 3px solid var(--brand); }
     .cw-cell.ok { background: #dcfce7; border-color: var(--ok); }
     .cw-cell.wrong { background: #fee2e2; border-color: var(--danger); }
-    .keypad {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
+    .keypad { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 10px; }
     .keypad button {
-      min-width: 38px;
-      height: 38px;
-      padding: 0 7px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #f8fafc;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
+      min-width: 39px; height: 39px; padding: 0 7px; border-radius: 9px;
+      border: 1px solid var(--line); background: #f4f8fa; font-weight: 800; font-size: 0.98rem; cursor: pointer;
     }
     .pairs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .pair-card {
-      padding: 14px 8px;
-      border-radius: 12px;
-      border: 1.5px solid var(--line);
-      background: #f8fafc;
-      font-size: 1.15rem;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 62px;
+      padding: 14px 8px; border-radius: 12px; border: 1.5px solid var(--line);
+      background: #f4f8fa; font-size: 1.15rem; font-weight: 800; cursor: pointer; min-height: 62px;
     }
     .pair-card.open, .pair-card.matched { background: #ecfdf5; border-color: var(--ok); }
     .reading-item {
-      border-top: 1px solid var(--line);
-      padding: 8px 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.92rem;
+      border-top: 1px solid var(--line); padding: 9px 0;
+      display: flex; justify-content: space-between; gap: 8px; font-size: 0.93rem;
     }
     .portal-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
+      background: #fff;
     }
     .footer-wrap {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--card);
-      border-top: 1px solid var(--line);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--line);
+      box-shadow: 0 -4px 16px rgba(15, 32, 39, 0.06);
     }
     .ad-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 14px;
-      background: #0f172a;
-      color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 14px; background: var(--brand); color: #fff;
     }
     .ad-bar[hidden] { display: none; }
-    .ad-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .ad-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .ad-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(255,255,255,0.12);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
     }
     .footer-bottom {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 8px; padding: 8px 14px; font-size: 0.86rem;
     }
-    .footer-copy {
-      grid-column: 2;
-      text-align: center;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .footer-right {
-      grid-column: 3;
-      justify-self: end;
-    }
+    .footer-copy { grid-column: 2; text-align: center; font-weight: 800; color: var(--brand); }
+    .footer-right { grid-column: 3; justify-self: end; }
     dialog {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      max-width: 640px;
-      width: calc(100% - 24px);
-      padding: 16px;
-      max-height: 84vh;
-      overflow: auto;
+      border: 1px solid var(--line); border-radius: 16px; max-width: 600px;
+      width: calc(100% - 24px); padding: 18px; max-height: 84vh; overflow: auto;
+      box-shadow: 0 20px 45px rgba(15, 32, 39, 0.18);
     }
     .detail-box {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      line-height: 1.75;
-      font-size: 0.92rem;
-      margin: 10px 0;
+      background: #f4f8fa; border: 1px solid var(--line);
+      border-radius: 12px; padding: 13px; line-height: 1.8; font-size: 0.94rem; margin: 12px 0;
     }
     @media print {
       header, nav, .footer-wrap, .no-print { display: none !important; }
@@ -466,8 +397,9 @@
       .card { box-shadow: none; border: 1px solid #000; }
     }
     @media (max-width: 720px) {
-      .cw-layout { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .cw-layout, .portal-toolbar, .grid-2 { grid-template-columns: 1fr; }
+      .brand-logo { font-size: 1.35rem; }
+      nav { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -475,27 +407,46 @@
   <header>
     <div class="brand-center">
       <div class="brand-logo">
-        <span class="brand-badge" aria-hidden="true">🩺</span>
+        <span aria-hidden="true">🩺</span>
         <span>مرافقي الصحي</span>
       </div>
       <div class="brand-sub">أداة متابعة وتوعية يومية — ليست بديلاً عن الطبيب أو الطوارئ</div>
     </div>
     <div class="header-actions no-print">
-      <button class="btn" id="refreshAdsBtn" type="button">تحديث</button>
-      <button class="btn" id="portalBtn" type="button">بوابة الإعلانات</button>
-      <button class="btn" id="advertiseBtn" type="button">أعلن معنا</button>
+      <button class="btn" id="refreshAdsBtn" type="button">🔄 تحديث</button>
+      <button class="btn primary" id="portalBtn" type="button">📢 بوابة الإعلانات</button>
+      <button class="btn" id="advertiseBtn" type="button">✨ أعلن معنا</button>
     </div>
   </header>
 
   <nav class="no-print" aria-label="أقسام التطبيق">
-    <button class="active" data-tab="today" type="button">اليوم</button>
-    <button data-tab="report" type="button">تقرير الطبيب</button>
-    <button data-tab="games" type="button">الألعاب</button>
-    <button data-tab="ai" type="button">المساعد الذكي</button>
-    <button data-tab="emergency" type="button">الطوارئ</button>
+    <button class="active" data-tab="today" type="button">📅 اليوم</button>
+    <button data-tab="report" type="button">📋 تقرير الطبيب</button>
+    <button data-tab="games" type="button">🧩 الألعاب</button>
+    <button data-tab="ai" type="button">✨ المساعد الذكي</button>
+    <button data-tab="emergency" type="button">🚨 الطوارئ</button>
   </nav>
 
   <main>
+    <section id="tab-portal">
+      <div class="card">
+        <div class="top-row">
+          <div>
+            <strong style="font-size:1.2rem;color:var(--brand)">📢 بوابة الإعلانات</strong>
+            <div style="font-size:0.88rem;color:var(--muted);margin-top:2px">تصفح المراكز والخدمات الصحية واختر الفئة المطلوبة</div>
+          </div>
+          <button class="btn" id="backFromPortalBtn" type="button">↩ العودة إلى اليوم</button>
+        </div>
+        <div class="portal-toolbar">
+          <input id="portalSearchInput" placeholder="ابحث بالاسم أو العنوان أو التفاصيل..." />
+          <select id="portalCategorySelect" aria-label="فلترة حسب الفئة">
+            <option value="الكل">كل الفئات</option>
+          </select>
+        </div>
+        <div id="portalList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
     <section id="tab-today" class="active">
       <div class="card">
         <div class="top-row">
@@ -507,7 +458,7 @@
           <button class="checkin-btn" id="imFineBtn" type="button" disabled>تسجيل «أنا بخير اليوم» محلياً</button>
           <button class="btn" id="bypassHealthGateBtn" type="button">تجاوز مؤقت (بدون قياس)</button>
         </div>
-        <div style="margin-top:12px">
+        <div style="margin-top:14px">
           <strong style="font-size:0.95rem">أزرار «أنا بخير» الخاصة بالمرافقين:</strong>
           <div class="companion-checkin-grid" id="companionCheckinButtons"></div>
           <div id="autoSendNotice" style="margin-top:8px;font-size:0.84rem;color:var(--muted)"></div>
@@ -665,8 +616,8 @@
   <div class="footer-wrap">
     <div class="ad-bar" id="adBar" hidden>
       <div class="ad-left">
-        <span class="ad-icon" id="adIcon" aria-hidden="true">📢</span>
-        <div id="adContent" style="font-size:0.9rem">مساحة إعلانية</div>
+        <span class="ad-icon" id="adIcon" aria-hidden="true">🏥</span>
+        <div id="adContent" style="font-size:0.94rem;font-weight:700">مساحة إعلانية</div>
       </div>
       <button class="btn wa" id="adLinkBtn" type="button">تواصل</button>
     </div>
@@ -691,16 +642,6 @@
     </div>
   </dialog>
 
-  <dialog id="portalDialog">
-    <div class="top-row">
-      <strong>بوابة الإعلانات</strong>
-      <button class="btn" id="closePortalBtn" type="button">إغلاق</button>
-    </div>
-    <input id="portalSearchInput" placeholder="ابحث في الاسم، الفئة، العنوان، أو التفاصيل..." style="margin-top:10px" />
-    <div class="row" id="portalCategoryFilters"></div>
-    <div id="portalList" style="margin-top:10px"></div>
-  </dialog>
-
   <dialog id="legalDialog">
     <strong>عن التطبيق والخصوصية</strong>
     <ul style="font-size:0.9rem;color:var(--muted);padding-right:18px;line-height:1.75;margin:10px 0">
@@ -720,15 +661,9 @@
     const MAX_BAR_ADS = 10;
 
     const STORAGE = {
-      checkin: "morafiqy_checkin_v1",
-      bypass: "morafiqy_bypass_v1",
-      companions: "morafiqy_companions_v1",
-      readings: "morafiqy_readings_v1",
-      symptoms: "morafiqy_symptoms_v1",
-      emergency: "morafiqy_emergency_v1",
-      playedCw: "morafiqy_played_cw_v3",
-      adsCache: "morafiqy_ads_cache_v2",
-      geminiKey: "morafiqy_gemini_key_v1"
+      checkin: "morafiqy_checkin_v1", bypass: "morafiqy_bypass_v1", companions: "morafiqy_companions_v1",
+      readings: "morafiqy_readings_v1", symptoms: "morafiqy_symptoms_v1", emergency: "morafiqy_emergency_v1",
+      playedCw: "morafiqy_played_cw_v3", adsCache: "morafiqy_ads_cache_v2", geminiKey: "morafiqy_gemini_key_v1"
     };
 
     const SYMPTOMS = [
@@ -740,7 +675,6 @@
       { id: "nausea", label: "غثيان", urgent: false }
     ];
 
-    // شبكات 7x7 متشابكة حقيقية بدون إطارات سوداء محيطة
     const CW_BANK_7 = [
       {
         id: "c7_1",
@@ -773,6 +707,19 @@
     const loadJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
+    function switchSection(tabName) {
+      document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll("main section").forEach(s => s.classList.toggle("active", s.id === "tab-" + tabName));
+      if (tabName === "report") renderDoctorReport();
+      if (tabName === "emergency") renderEmergency();
+      if (tabName === "ai") updateNetBadge();
+      if (tabName === "portal") { populateCategorySelect(); renderPortalList(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => switchSection(btn.dataset.tab)));
+    portalBtn.onclick = () => switchSection("portal");
+    backFromPortalBtn.onclick = () => switchSection("today");
+
     function detectCategory(ad) {
       const raw = String(ad?.category || ad?.tier || "").trim();
       const text = `${raw} ${ad?.title || ""} ${ad?.notes || ""}`.toLowerCase();
@@ -789,39 +736,21 @@
       if (cat === "رعاية منزلية") return "🏡";
       return "🏥";
     }
-    function extractPhone(raw) {
-      const d = String(raw || "").replace(/\D/g, "");
-      return d.length >= 7 ? d : "";
-    }
+    function extractPhone(raw) { const d = String(raw || "").replace(/\D/g, ""); return d.length >= 7 ? d : ""; }
     function buildContactInfo(ad) {
-      const title = ad?.title || "معلن";
-      const cat = detectCategory(ad);
-      const rawUrl = String(ad?.url || "").trim();
+      const title = ad?.title || "معلن", cat = detectCategory(ad), rawUrl = String(ad?.url || "").trim();
       const phone = extractPhone(ad?.phone || rawUrl);
       let waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول: " + title)}`;
       if (phone) waUrl = `https://wa.me/${phone}?text=${encodeURIComponent("استفسار حول: " + title)}`;
-      else {
-        try {
-          const u = new URL(rawUrl);
-          if (u.protocol === "https:" || u.protocol === "http:") waUrl = u.toString();
-        } catch {}
-      }
+      else { try { const u = new URL(rawUrl); if (u.protocol === "https:" || u.protocol === "http:") waUrl = u.toString(); } catch {} }
       return { title, cat, phone, address: ad?.address || "غير محدد", hours: ad?.hours || "غير محددة", notes: ad?.notes || "", waUrl, callUrl: phone ? `tel:+${phone}` : "" };
     }
-
     let activeContact = null;
     function openContactDialog(ad) {
-      const info = buildContactInfo(ad);
-      activeContact = info;
+      const info = buildContactInfo(ad); activeContact = info;
       contactTitle.textContent = `${categoryIcon(info.cat)} ${info.title}`;
       contactCategoryBadge.textContent = info.cat;
-      contactDetailsBox.innerHTML = `
-        <div><strong>الفئة:</strong> ${info.cat}</div>
-        <div><strong>العنوان:</strong> ${info.address}</div>
-        <div><strong>أوقات العمل:</strong> ${info.hours}</div>
-        <div><strong>الهاتف / واتساب:</strong> ${info.phone ? `+${info.phone}` : "متاح عبر الرسائل"}</div>
-        ${info.notes ? `<div><strong>تفاصيل إضافية:</strong> ${info.notes}</div>` : ""}
-      `;
+      contactDetailsBox.innerHTML = `<div><strong>الفئة:</strong> ${info.cat}</div><div><strong>العنوان:</strong> ${info.address}</div><div><strong>أوقات العمل:</strong> ${info.hours}</div><div><strong>الهاتف / واتساب:</strong> ${info.phone ? `+${info.phone}` : "متاح عبر الرسائل"}</div>${info.notes ? `<div><strong>تفاصيل إضافية:</strong> ${info.notes}</div>` : ""}`;
       contactCallBtn.style.display = info.callUrl ? "inline-flex" : "none";
       contactDialog.showModal();
     }
@@ -834,54 +763,25 @@
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
         if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
-        else if (ch === "," && !inQ) { out.push(cur.trim()); cur = ""; }
-        else cur += ch;
+        else if (ch === "," && !inQ) { out.push(cur.trim()); cur = ""; } else cur += ch;
       }
       out.push(cur.trim()); return out;
     }
 
-    // التبويبات
-    document.querySelectorAll("nav button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "report") renderDoctorReport();
-        if (btn.dataset.tab === "emergency") renderEmergency();
-        if (btn.dataset.tab === "ai") updateNetBadge();
-      });
-    });
-
-    // الأعراض اليومية
-    function getTodaySymptoms() {
-      const all = loadJson(STORAGE.symptoms, {});
-      return all[localDateKey(0)] || [];
-    }
+    const getTodaySymptoms = () => (loadJson(STORAGE.symptoms, {})[localDateKey(0)] || []);
     function renderSymptoms() {
       const selected = getTodaySymptoms();
-      symptomGrid.innerHTML = SYMPTOMS.map(s =>
-        `<button class="symptom-chip ${selected.includes(s.id) ? "active" : ""}" type="button" onclick="toggleSymptom('${s.id}')">${s.label}</button>`
-      ).join("");
-      const urgentSelected = SYMPTOMS.filter(s => s.urgent && selected.includes(s.id));
-      if (urgentSelected.length) {
-        symptomAlert.style.display = "block";
-        symptomAlert.textContent = `تنبيه: تم تسجيل (${urgentSelected.map(x => x.label).join("، ")}). يُنصح بالتواصل السريع مع الطبيب أو المرافق من تبويب الطوارئ.`;
-      } else {
-        symptomAlert.style.display = "none";
-      }
+      symptomGrid.innerHTML = SYMPTOMS.map(s => `<button class="symptom-chip ${selected.includes(s.id) ? "active" : ""}" type="button" onclick="toggleSymptom('${s.id}')">${s.label}</button>`).join("");
+      const urgent = SYMPTOMS.filter(s => s.urgent && selected.includes(s.id));
+      symptomAlert.style.display = urgent.length ? "block" : "none";
+      if (urgent.length) symptomAlert.textContent = `تنبيه: تم تسجيل (${urgent.map(x => x.label).join("، ")}). يُنصح بالتواصل السريع مع الطبيب أو المرافق.`;
     }
     window.toggleSymptom = (id) => {
-      const all = loadJson(STORAGE.symptoms, {});
-      const key = localDateKey(0);
-      const cur = new Set(all[key] || []);
-      if (cur.has(id)) cur.delete(id); else cur.add(id);
-      all[key] = [...cur];
-      saveJson(STORAGE.symptoms, all);
+      const all = loadJson(STORAGE.symptoms, {}), key = localDateKey(0), cur = new Set(all[key] || []);
+      cur.has(id) ? cur.delete(id) : cur.add(id); all[key] = [...cur]; saveJson(STORAGE.symptoms, all);
       renderSymptoms(); renderDoctorReport();
     };
 
-    // الاطمئنان
     const hasHealthReadingToday = () => loadJson(STORAGE.readings, []).some(r => r.date === localDateKey(0));
     const isBypassedToday = () => localStorage.getItem(STORAGE.bypass) === localDateKey(0);
     const isBaseCheckinDoneToday = () => loadJson(STORAGE.checkin, null)?.lastDate === localDateKey(0);
@@ -895,8 +795,8 @@
     }
     function buildCheckinMessage() {
       const ch = loadJson(STORAGE.checkin, null), r = loadJson(STORAGE.readings, []).find(x => x.date === localDateKey(0));
-      const symLabels = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
-      return `أنا بخير اليوم (${localDateKey(0)}) — السلسلة: ${ch?.streak || 0} يوم.${r ? ` ضغط: ${r.sys}/${r.dia}${r.sugar ? `، سكر: ${r.sugar}` : ""}` : ""}${symLabels.length ? ` | أعراض: ${symLabels.join("، ")}` : ""}`;
+      const sym = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
+      return `أنا بخير اليوم (${localDateKey(0)}) — السلسلة: ${ch?.streak || 0} يوم.${r ? ` ضغط: ${r.sys}/${r.dia}${r.sugar ? `، سكر: ${r.sugar}` : ""}` : ""}${sym.length ? ` | أعراض: ${sym.join("، ")}` : ""}`;
     }
     function renderCheckin() {
       const ch = loadJson(STORAGE.checkin, null), readings = loadJson(STORAGE.readings, []);
@@ -926,7 +826,7 @@
     copyCheckinBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildCheckinMessage()); alert("تم نسخ رسالة الاطمئنان."); } catch {} };
     exportDataBtn.onclick = async () => {
       const bundle = JSON.stringify({ readings: loadJson(STORAGE.readings, []), symptoms: loadJson(STORAGE.symptoms, {}), emergency: loadJson(STORAGE.emergency, {}), companions: loadJson(STORAGE.companions, []) }, null, 2);
-      try { await navigator.clipboard.writeText(bundle); alert("تم نسخ نسخة احتياطية من بياناتك."); } catch { alert(bundle); }
+      try { await navigator.clipboard.writeText(bundle); alert("تم نسخ نسخة احتياطية."); } catch { alert(bundle); }
     };
 
     function renderCompanions() {
@@ -958,9 +858,9 @@
 
     function buildDoctorReport() {
       const em = loadJson(STORAGE.emergency, {}), ch = loadJson(STORAGE.checkin, null), list = loadJson(STORAGE.readings, []), last7 = list.slice(0, 7);
-      const symLabels = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
+      const sym = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
       const avg = last7.length ? `${Math.round(last7.reduce((a,b)=>a+Number(b.sys||0),0)/last7.length)}/${Math.round(last7.reduce((a,b)=>a+Number(b.dia||0),0)/last7.length)}` : "لا توجد قراءات";
-      return ["تقرير الطبيب — مرافقي الصحي", `التاريخ: ${localDateKey(0)}`, `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`, `الطبيب: ${em.doctorName || "—"}`, `الحالة/الأدوية: ${em.conditions || "—"}`, `العنوان: ${em.location || "—"}`, `أعراض اليوم: ${symLabels.length ? symLabels.join("، ") : "لا يوجد"}`, `السلسلة: ${ch?.streak || 0} يوم`, `متوسط آخر 7 قراءات: ${avg}`, ...last7.map(r => `- ${r.date}: ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`)].join("\n");
+      return ["تقرير الطبيب — مرافقي الصحي", `التاريخ: ${localDateKey(0)}`, `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`, `الطبيب: ${em.doctorName || "—"}`, `الحالة/الأدوية: ${em.conditions || "—"}`, `العنوان: ${em.location || "—"}`, `أعراض اليوم: ${sym.length ? sym.join("، ") : "لا يوجد"}`, `السلسلة: ${ch?.streak || 0} يوم`, `متوسط آخر 7 قراءات: ${avg}`, ...last7.map(r => `- ${r.date}: ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`)].join("\n");
     }
     function renderDoctorReport() {
       const em = loadJson(STORAGE.emergency, {});
@@ -989,99 +889,54 @@
     window.sendSosToCompanionIndex = (i) => { const c = loadJson(STORAGE.companions, [])[i]; if (c) sendSosToPhone(c.phone, c.name); };
     saveEmergencyBtn.onclick = () => { saveJson(STORAGE.emergency, { name: emName.value.trim(), age: emAge.value.trim(), blood: emBlood.value.trim(), doctorName: emDoctorName.value.trim(), doctorPhone: extractPhone(emDoctorPhone.value), conditions: emConditions.value.trim(), location: emLocation.value.trim() }); renderEmergency(); renderDoctorReport(); alert("تم حفظ بطاقة المريض."); };
 
-    // كلمات متقاطعة 7x7 حقيقية متشابكة
     const CLEAN_KEYS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
     const normAr = (ch) => ["أ","إ","آ"].includes(ch) ? "ا" : ch === "ى" ? "ي" : ch === "ة" ? "ه" : ch;
     let cwPuzzle = null, cwSolution = [], cwUser = [], cwMarks = {}, cwSel = null, cwDir = "across", cwWordCells = [];
-
     function buildPuzzleMatrix(p) {
-      const mat = Array.from({ length: 7 }, () => Array(7).fill(""));
-      const nums = {};
-      const cellWords = {};
+      const mat = Array.from({ length: 7 }, () => Array(7).fill("")), nums = {}, cellWords = {};
       p.words.forEach(w => {
         nums[`${w.r},${w.c}`] = w.n;
         for (let i = 0; i < w.word.length; i++) {
-          const r = w.dir === "down" ? w.r + i : w.r;
-          const c = w.dir === "across" ? w.c + i : w.c;
-          mat[r][c] = normAr(w.word[i]);
-          const key = `${r},${c}`;
-          cellWords[key] = cellWords[key] || {};
-          cellWords[key][w.dir] = w;
+          const r = w.dir === "down" ? w.r + i : w.r, c = w.dir === "across" ? w.c + i : w.c;
+          mat[r][c] = normAr(w.word[i]); const k = `${r},${c}`; cellWords[k] = cellWords[k] || {}; cellWords[k][w.dir] = w;
         }
       });
       return { mat, nums, cellWords };
     }
-
     function pickCrossword7() {
       let played = loadJson(STORAGE.playedCw, []), pool = CW_BANK_7.filter(p => !played.includes(p.id));
       if (!pool.length) { played = []; pool = CW_BANK_7; }
-      const p = pool[Math.floor(Math.random() * pool.length)];
-      played.push(p.id); saveJson(STORAGE.playedCw, played);
-      cwPuzzle = p;
-      const built = buildPuzzleMatrix(p);
-      cwSolution = built.mat;
-      cwUser = cwSolution.map(r => r.map(c => c ? "" : null));
-      cwMarks = {}; cwDir = "across";
-      const first = p.words[0];
-      cwSel = { r: first.r, c: first.c };
-      cwDirBtn.textContent = "الاتجاه: أفقي";
-      cwMeta.textContent = "كل كلمة تتقاطع مع أخرى؛ حل كلمة يفتح حروفاً مساعدة لباقي الكلمات.";
-      renderCw7();
+      const p = pool[Math.floor(Math.random() * pool.length)]; played.push(p.id); saveJson(STORAGE.playedCw, played);
+      cwPuzzle = p; const built = buildPuzzleMatrix(p); cwSolution = built.mat; cwUser = cwSolution.map(r => r.map(c => c ? "" : null));
+      cwMarks = {}; cwDir = "across"; cwSel = { r: p.words[0].r, c: p.words[0].c };
+      cwMeta.textContent = "كل كلمة تتقاطع مع أخرى؛ حل كلمة يفتح حروفاً مساعدة لباقي الكلمات."; renderCw7();
     }
-
     function getActiveWordObj() {
       if (!cwPuzzle || !cwSel) return null;
-      const built = buildPuzzleMatrix(cwPuzzle);
-      const entry = built.cellWords[`${cwSel.r},${cwSel.c}`];
-      if (!entry) return null;
-      return entry[cwDir] || entry.across || entry.down || null;
+      const entry = buildPuzzleMatrix(cwPuzzle).cellWords[`${cwSel.r},${cwSel.c}`];
+      return entry ? (entry[cwDir] || entry.across || entry.down || null) : null;
     }
-
     function setLetter7(ch) {
-      if (!cwPuzzle || !cwSel) return;
-      const { r, c } = cwSel;
-      if (cwUser[r][c] === null) return;
-      cwUser[r][c] = ch ? normAr(ch) : "";
-      delete cwMarks[`${r},${c}`];
-      renderCw7();
-      if (ch) {
-        const w = getActiveWordObj();
-        if (w) {
-          const idx = cwWordCells.findIndex(x => x.r === r && x.c === c);
-          if (idx >= 0 && idx + 1 < cwWordCells.length) {
-            cwSel = cwWordCells[idx + 1];
-            renderCw7();
-          }
-        }
+      if (!cwPuzzle || !cwSel) return; const { r, c } = cwSel; if (cwUser[r][c] === null) return;
+      cwUser[r][c] = ch ? normAr(ch) : ""; delete cwMarks[`${r},${c}`]; renderCw7();
+      if (ch && getActiveWordObj()) {
+        const idx = cwWordCells.findIndex(x => x.r === r && x.c === c);
+        if (idx >= 0 && idx + 1 < cwWordCells.length) { cwSel = cwWordCells[idx + 1]; renderCw7(); }
       }
     }
-
     function renderCw7() {
-      if (!cwPuzzle) return;
-      const built = buildPuzzleMatrix(cwPuzzle);
-      const activeWord = getActiveWordObj();
-      if (activeWord) cwDir = activeWord.dir;
-      cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي";
-
+      if (!cwPuzzle) return; const built = buildPuzzleMatrix(cwPuzzle), activeWord = getActiveWordObj();
+      if (activeWord) cwDir = activeWord.dir; cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي";
       cwWordCells = [];
       if (activeWord) {
-        for (let i = 0; i < activeWord.word.length; i++) {
-          cwWordCells.push({
-            r: activeWord.dir === "down" ? activeWord.r + i : activeWord.r,
-            c: activeWord.dir === "across" ? activeWord.c + i : activeWord.c
-          });
-        }
+        for (let i = 0; i < activeWord.word.length; i++) cwWordCells.push({ r: activeWord.dir === "down" ? activeWord.r + i : activeWord.r, c: activeWord.dir === "across" ? activeWord.c + i : activeWord.c });
         cwActiveQ.textContent = `${activeWord.dir === "across" ? "أفقي" : "عمودي"} (${activeWord.n}): ${activeWord.clue}`;
       }
-
-      const hlSet = new Set(cwWordCells.map(x => `${x.r},${x.c}`));
-      cwGrid.innerHTML = "";
+      const hlSet = new Set(cwWordCells.map(x => `${x.r},${x.c}`)); cwGrid.innerHTML = "";
       for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-        const el = document.createElement("div");
-        el.className = "cw-cell";
-        if (cwUser[r][c] === null) {
-          el.classList.add("empty");
-        } else {
+        const el = document.createElement("div"); el.className = "cw-cell";
+        if (cwUser[r][c] === null) el.classList.add("empty");
+        else {
           const n = built.nums[`${r},${c}`];
           el.innerHTML = n ? `<span class="num">${n}</span><span>${cwUser[r][c] || ""}</span>` : (cwUser[r][c] || "");
           if (hlSet.has(`${r},${c}`)) el.classList.add("word-hl");
@@ -1089,60 +944,35 @@
           const m = cwMarks[`${r},${c}`]; if (m) el.classList.add(m);
           el.onclick = () => {
             const entry = built.cellWords[`${r},${c}`];
-            if (cwSel?.r === r && cwSel?.c === c && entry?.across && entry?.down) {
-              cwDir = cwDir === "across" ? "down" : "across";
-            } else {
-              cwSel = { r, c };
-              if (entry && !entry[cwDir]) cwDir = entry.across ? "across" : "down";
-            }
+            if (cwSel?.r === r && cwSel?.c === c && entry?.across && entry?.down) cwDir = cwDir === "across" ? "down" : "across";
+            else { cwSel = { r, c }; if (entry && !entry[cwDir]) cwDir = entry.across ? "across" : "down"; }
             renderCw7();
           };
         }
         cwGrid.appendChild(el);
       }
-
-      const acrossList = cwPuzzle.words.filter(w => w.dir === "across").map(w => `<div><strong>${w.n}.</strong> ${w.clue}</div>`).join("");
-      const downList = cwPuzzle.words.filter(w => w.dir === "down").map(w => `<div><strong>${w.n}.</strong> ${w.clue}</div>`).join("");
-      cwClues.innerHTML = `<strong>أفقي:</strong>${acrossList}<strong style="display:block;margin-top:8px">عمودي:</strong>${downList}`;
+      cwClues.innerHTML = `<strong>أفقي:</strong>` + cwPuzzle.words.filter(w => w.dir === "across").map(w => `<div><strong>${w.n}.</strong> ${w.clue}</div>`).join("")
+        + `<strong style="display:block;margin-top:8px">عمودي:</strong>` + cwPuzzle.words.filter(w => w.dir === "down").map(w => `<div><strong>${w.n}.</strong> ${w.clue}</div>`).join("");
     }
-
     cwKeypad.innerHTML = CLEAN_KEYS.map(ch => `<button type="button">${ch}</button>`).join("") + `<button type="button" id="cwDel7">مسح</button>`;
     cwKeypad.querySelectorAll("button").forEach(b => b.onclick = () => setLetter7(b.id === "cwDel7" ? "" : b.textContent));
-    cwDirBtn.onclick = () => {
-      const entry = buildPuzzleMatrix(cwPuzzle).cellWords[`${cwSel.r},${cwSel.c}`];
-      if (entry?.across && entry?.down) cwDir = cwDir === "across" ? "down" : "across";
-      renderCw7();
-    };
+    cwDirBtn.onclick = () => { const entry = buildPuzzleMatrix(cwPuzzle).cellWords[`${cwSel.r},${cwSel.c}`]; if (entry?.across && entry?.down) cwDir = cwDir === "across" ? "down" : "across"; renderCw7(); };
     newCrosswordBtn.onclick = pickCrossword7;
     cwResetHistoryBtn.onclick = () => { localStorage.removeItem(STORAGE.playedCw); pickCrossword7(); };
-    cwHintBtn.onclick = () => {
-      if (!cwSel) return;
-      const { r, c } = cwSel;
-      if (cwUser[r][c] !== null) { cwUser[r][c] = cwSolution[r][c]; cwMarks[`${r},${c}`] = "ok"; renderCw7(); }
-    };
+    cwHintBtn.onclick = () => { if (!cwSel) return; const { r, c } = cwSel; if (cwUser[r][c] !== null) { cwUser[r][c] = cwSolution[r][c]; cwMarks[`${r},${c}`] = "ok"; renderCw7(); } };
     cwCheckBtn.onclick = () => {
       let total = 0, ok = 0; cwMarks = {};
-      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-        if (cwUser[r][c] === null) continue;
-        total++;
-        if (cwUser[r][c] === cwSolution[r][c]) { ok++; cwMarks[`${r},${c}`] = "ok"; }
-        else if (cwUser[r][c]) cwMarks[`${r},${c}`] = "wrong";
-      }
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { if (cwUser[r][c] === null) continue; total++; if (cwUser[r][c] === cwSolution[r][c]) { ok++; cwMarks[`${r},${c}`] = "ok"; } else if (cwUser[r][c]) cwMarks[`${r},${c}`] = "wrong"; }
       renderCw7(); cwMeta.textContent = `التحقق: ${ok} من ${total} خانة صحيحة.`;
     };
 
-    // المنطق + الأزواج
     const LOGIC_QS = [
       { q: "أكمل المتتالية: 110 ، 115 ، 120 ، 125 ، ؟", opts: ["128","130","135"], ans: "130", hint: "الزيادة ثابتة بمقدار 5." },
       { q: "أكمل المتتالية: 2 ، 4 ، 8 ، 16 ، ؟", opts: ["24","32","30"], ans: "32", hint: "مضاعفة كل رقم × 2." },
       { q: "أكمل المتتالية: 100 ، 92 ، 84 ، 76 ، ؟", opts: ["70","68","66"], ans: "68", hint: "طرح 8 في كل خطوة." }
     ];
     let curLogic = null;
-    function renderLogic() {
-      curLogic = LOGIC_QS[Math.floor(Math.random() * LOGIC_QS.length)];
-      logicQuestion.textContent = curLogic.q; logicFeedback.textContent = "";
-      logicOptions.innerHTML = curLogic.opts.map(o => `<button class="btn" type="button" onclick="ansLogic('${o}')">${o}</button>`).join("");
-    }
+    function renderLogic() { curLogic = LOGIC_QS[Math.floor(Math.random() * LOGIC_QS.length)]; logicQuestion.textContent = curLogic.q; logicFeedback.textContent = ""; logicOptions.innerHTML = curLogic.opts.map(o => `<button class="btn" type="button" onclick="ansLogic('${o}')">${o}</button>`).join(""); }
     window.ansLogic = (o) => { logicFeedback.textContent = o === curLogic.ans ? "إجابة صحيحة وممتازة." : `غير دقيقة — ${curLogic.hint}`; };
     nextLogicBtn.onclick = renderLogic;
 
@@ -1151,23 +981,15 @@
     function initPairs() { pairDeck = [...PAIR_ITEMS, ...PAIR_ITEMS].sort(() => Math.random() - 0.5); pairOpen = []; pairMatched = new Set(); pairMoves = 0; renderPairs(); }
     function renderPairs() {
       pairsMeta.textContent = `المحاولات: ${pairMoves} | المطابق: ${pairMatched.size / 2}/${PAIR_ITEMS.length}`;
-      pairsGrid.innerHTML = pairDeck.map((sym, i) => {
-        const show = pairOpen.includes(i) || pairMatched.has(i);
-        return `<button class="pair-card ${pairMatched.has(i) ? "matched" : show ? "open" : ""}" type="button" onclick="flipPair(${i})">${show ? sym : "؟"}</button>`;
-      }).join("");
+      pairsGrid.innerHTML = pairDeck.map((sym, i) => { const show = pairOpen.includes(i) || pairMatched.has(i); return `<button class="pair-card ${pairMatched.has(i) ? "matched" : show ? "open" : ""}" type="button" onclick="flipPair(${i})">${show ? sym : "؟"}</button>`; }).join("");
     }
     window.flipPair = (i) => {
       if (pairOpen.length === 2 || pairOpen.includes(i) || pairMatched.has(i)) return;
       pairOpen.push(i); renderPairs();
-      if (pairOpen.length === 2) {
-        pairMoves++; const [a, b] = pairOpen;
-        if (pairDeck[a] === pairDeck[b]) { pairMatched.add(a); pairMatched.add(b); pairOpen = []; renderPairs(); }
-        else setTimeout(() => { pairOpen = []; renderPairs(); }, 650);
-      }
+      if (pairOpen.length === 2) { pairMoves++; const [a, b] = pairOpen; if (pairDeck[a] === pairDeck[b]) { pairMatched.add(a); pairMatched.add(b); pairOpen = []; renderPairs(); } else setTimeout(() => { pairOpen = []; renderPairs(); }, 650); }
     };
     resetPairsBtn.onclick = initPairs;
 
-    // المساعد الذكي
     function updateNetBadge() { const on = navigator.onLine; netBadge.textContent = on ? "متصل بالإنترنت" : "وضع أوفلاين"; askAiBtn.disabled = !on; }
     window.addEventListener("online", updateNetBadge); window.addEventListener("offline", updateNetBadge);
     geminiKeyInput.value = localStorage.getItem(STORAGE.geminiKey) || "";
@@ -1187,86 +1009,53 @@
       } catch (e) { aiResponseBox.textContent = "تعذر الاتصال: " + e.message; }
     };
 
-    // الإعلانات + الفئات + أيقونة المعلن
-    let allActiveAds = [], currentAdObj = null, barTimer = null, barIdx = 0, portalCat = "الكل";
-
-    function renderPortalFilters() {
+    let allActiveAds = [], currentAdObj = null, barTimer = null, barIdx = 0;
+    function populateCategorySelect() {
+      const prev = portalCategorySelect.value || "الكل";
       const cats = ["الكل", ...new Set(allActiveAds.map(r => detectCategory(r)))];
-      portalCategoryFilters.innerHTML = cats.map(c =>
-        `<button class="btn ${portalCat === c ? "active-filter" : ""}" type="button" onclick="setPortalCat('${c.replace(/'/g, "\\'")}')">${c}</button>`
-      ).join("");
+      portalCategorySelect.innerHTML = cats.map(c => `<option value="${c}">${c === "الكل" ? "كل الفئات" : c}</option>`).join("");
+      portalCategorySelect.value = cats.includes(prev) ? prev : "الكل";
     }
-    window.setPortalCat = (c) => { portalCat = c; renderPortalFilters(); renderPortalList(); };
-
     function renderPortalList() {
-      const q = (portalSearchInput.value || "").trim().toLowerCase();
+      const q = (portalSearchInput.value || "").trim().toLowerCase(), cat = portalCategorySelect.value || "الكل";
       const items = allActiveAds.map((r, i) => ({ ...r, idx: i, cat: detectCategory(r) })).filter(item => {
-        if (portalCat !== "الكل" && item.cat !== portalCat) return false;
-        if (q) {
-          const hay = `${item.title} ${item.cat} ${item.address} ${item.hours} ${item.notes} ${item.url}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (cat !== "الكل" && item.cat !== cat) return false;
+        if (q && !`${item.title} ${item.cat} ${item.address} ${item.hours} ${item.notes} ${item.url}`.toLowerCase().includes(q)) return false;
         return true;
       });
       portalList.innerHTML = items.length
-        ? items.map(r => `<div class="portal-item"><div><strong>${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.8rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تواصل</button></div>`).join("")
-        : `<div style="color:var(--muted);font-size:0.9rem">لا توجد نتائج مطابقة.</div>`;
+        ? items.map(r => `<div class="portal-item"><div><strong>${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تواصل</button></div>`).join("")
+        : `<div style="color:var(--muted);font-size:0.94rem">لا توجد نتائج مطابقة.</div>`;
     }
     window.openPortalAd = (idx) => { if (allActiveAds[idx]) openContactDialog(allActiveAds[idx]); };
-
     function applyAds(rows) {
       allActiveAds = rows.filter(r => String(r.tier || "").trim().toLowerCase() !== "hidden" && String(r.title || "").trim());
       const barAds = allActiveAds.slice(0, MAX_BAR_ADS), bar = document.getElementById("adBar");
-      if (!barAds.length) { bar.hidden = true; renderPortalFilters(); renderPortalList(); return; }
+      if (!barAds.length) { bar.hidden = true; populateCategorySelect(); renderPortalList(); return; }
       bar.hidden = false; barIdx = 0;
-      const show = () => {
-        currentAdObj = barAds[barIdx % barAds.length];
-        const cat = detectCategory(currentAdObj);
-        adIcon.textContent = categoryIcon(cat);
-        adContent.textContent = currentAdObj.title;
-        barIdx++;
-      };
+      const show = () => { currentAdObj = barAds[barIdx % barAds.length]; adIcon.textContent = categoryIcon(detectCategory(currentAdObj)); adContent.textContent = currentAdObj.title; barIdx++; };
       show(); clearInterval(barTimer); barTimer = setInterval(show, 15000);
-      renderPortalFilters(); renderPortalList();
+      populateCategorySelect(); renderPortalList();
     }
     adLinkBtn.onclick = () => { if (currentAdObj) openContactDialog(currentAdObj); };
     portalSearchInput.oninput = renderPortalList;
+    portalCategorySelect.onchange = renderPortalList;
 
     function parseAdsCsv(txt) {
       const clean = txt.replace(/^\uFEFF/, "").trim(), lines = clean ? clean.split(/\r?\n/).filter(Boolean) : [];
       if (lines.length < 2) return [];
       const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
       const idx = (names, fb) => { const i = h.findIndex(x => names.includes(x)); return i >= 0 ? i : fb; };
-      const ti = idx(["title","text","ad","name","العنوان","الإعلان"], 0);
-      const si = idx(["tier","status","visibility","الحالة"], 1);
-      const ui = idx(["url","link","wa","whatsapp","phone","الرابط"], 2);
-      const ci = idx(["category","type","الفئة","النوع"], -1);
-      const ai = idx(["address","location","المكان","العنوان_التفصيلي"], -1);
-      const hi = idx(["hours","time","الدوام","المواعيد"], -1);
-      const ni = idx(["notes","desc","description","التفاصيل"], -1);
-      return lines.slice(1).map(l => {
-        const c = parseCsvLine(l);
-        return {
-          title: c[ti] || "", tier: c[si] || "", url: c[ui] || "",
-          category: ci >= 0 ? (c[ci] || "") : "",
-          address: ai >= 0 ? (c[ai] || "") : "",
-          hours: hi >= 0 ? (c[hi] || "") : "",
-          notes: ni >= 0 ? (c[ni] || "") : ""
-        };
-      });
+      const ti = idx(["title","text","ad","name","العنوان","الإعلان"], 0), si = idx(["tier","status","visibility","الحالة"], 1), ui = idx(["url","link","wa","whatsapp","phone","الرابط"], 2);
+      const ci = idx(["category","type","الفئة","النوع"], -1), ai = idx(["address","location","المكان","العنوان_التفصيلي"], -1), hi = idx(["hours","time","الدوام","المواعيد"], -1), ni = idx(["notes","desc","description","التفاصيل"], -1);
+      return lines.slice(1).map(l => { const c = parseCsvLine(l); return { title: c[ti]||"", tier: c[si]||"", url: c[ui]||"", category: ci>=0?(c[ci]||""):"", address: ai>=0?(c[ai]||""):"", hours: hi>=0?(c[hi]||""):"", notes: ni>=0?(c[ni]||""):"" }; });
     }
     async function loadAds() {
       const cached = loadJson(STORAGE.adsCache, null);
       if (Array.isArray(cached) && cached.length) applyAds(cached);
-      try {
-        const res = await fetch(ADS_CSV_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = parseAdsCsv(await res.text()); saveJson(STORAGE.adsCache, rows); applyAds(rows);
-      } catch {}
+      try { const res = await fetch(ADS_CSV_URL, { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); const rows = parseAdsCsv(await res.text()); saveJson(STORAGE.adsCache, rows); applyAds(rows); } catch {}
     }
     refreshAdsBtn.onclick = loadAds;
-    portalBtn.onclick = () => { renderPortalFilters(); renderPortalList(); portalDialog.showModal(); };
-    closePortalBtn.onclick = () => portalDialog.close();
     advertiseBtn.onclick = () => openContactDialog({ title: "إدارة مرافقي الصحي", category: "الدعم", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     supportWaBtn.onclick = () => openContactDialog({ title: "دعم مرافقي الصحي", category: "الدعم", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     legalBtn.onclick = () => legalDialog.showModal();
