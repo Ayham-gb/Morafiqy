@@ -1,3 +1,11 @@
+إليك ملف `index.html` الكامل بعد تطبيق كل التعديلات والاقتراحات التي اعتمدناها:
+
+* **رأس التطبيق:** اسم **مرافقي الصحي** داخل كتلة لونية بارزة (`--brand`) مع نص أبيض واضح، وأزرار علوية متوازنة في صف واحد.
+* **الشريط الإعلاني السفلي:** زر **«تفاصيل»** بدلاً من «تواصل» لفتح بطاقة المعلن الكاملة أولاً.
+* **نافذة «أعلن معنا»:** الفئة مثبتة كـ **«إدارة التطبيق»** دون أي تسرب لكلمة «رعاية منزلية».
+* **نافذة «عن التطبيق»:** مضغوطة ومتناسقة على الهاتف مع زر إغلاق واضح وتذييل متوازن يحافظ على `© 2026 مرافقي الصحي` في المنتصف.
+
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -31,39 +39,46 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--line);
-      padding: 14px 16px 12px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
       box-shadow: 0 2px 10px rgba(15, 32, 39, 0.04);
     }
-    .brand-center {
+    .brand-banner {
+      background: var(--brand);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 16px;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      box-shadow: 0 6px 16px rgba(13, 92, 99, 0.2);
     }
     .brand-logo {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       font-weight: 900;
-      color: var(--brand);
       letter-spacing: -0.2px;
     }
     .brand-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
       font-weight: 600;
+      margin-top: 3px;
     }
     .header-actions {
       display: flex;
       justify-content: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       margin-top: 10px;
+      padding-bottom: 2px;
+    }
+    .header-actions .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     nav {
       display: flex;
@@ -380,12 +395,18 @@
       display: grid; grid-template-columns: 1fr auto 1fr;
       align-items: center; gap: 8px; padding: 8px 14px; font-size: 0.86rem;
     }
-    .footer-copy { grid-column: 2; text-align: center; font-weight: 800; color: var(--brand); }
+    .footer-copy { grid-column: 2; text-align: center; font-weight: 800; color: var(--brand); white-space: nowrap; }
     .footer-right { grid-column: 3; justify-self: end; }
+    .footer-right .btn { padding: 6px 10px; font-size: 0.82rem; border-radius: 9px; white-space: nowrap; }
     dialog {
-      border: 1px solid var(--line); border-radius: 16px; max-width: 600px;
-      width: calc(100% - 24px); padding: 18px; max-height: 84vh; overflow: auto;
+      border: 1px solid var(--line); border-radius: 16px; max-width: 560px;
+      width: calc(100% - 28px); padding: 16px; max-height: 82vh; overflow: auto;
       box-shadow: 0 20px 45px rgba(15, 32, 39, 0.18);
+    }
+    dialog.compact-dialog {
+      max-width: 380px;
+      padding: 15px 16px;
+      border-radius: 16px;
     }
     .detail-box {
       background: #f4f8fa; border: 1px solid var(--line);
@@ -398,14 +419,15 @@
     }
     @media (max-width: 720px) {
       .cw-layout, .portal-toolbar, .grid-2 { grid-template-columns: 1fr; }
-      .brand-logo { font-size: 1.35rem; }
+      .brand-logo { font-size: 1.28rem; }
       nav { justify-content: flex-start; }
+      .header-actions { justify-content: flex-start; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand-center">
+    <div class="brand-banner">
       <div class="brand-logo">
         <span aria-hidden="true">🩺</span>
         <span>مرافقي الصحي</span>
@@ -619,7 +641,7 @@
         <span class="ad-icon" id="adIcon" aria-hidden="true">🏥</span>
         <div id="adContent" style="font-size:0.94rem;font-weight:700">مساحة إعلانية</div>
       </div>
-      <button class="btn wa" id="adLinkBtn" type="button">تواصل</button>
+      <button class="btn wa" id="adLinkBtn" type="button">تفاصيل</button>
     </div>
     <div class="footer-bottom">
       <span class="footer-copy">© 2026 مرافقي الصحي</span>
@@ -642,16 +664,18 @@
     </div>
   </dialog>
 
-  <dialog id="legalDialog">
-    <strong>عن التطبيق والخصوصية</strong>
-    <ul style="font-size:0.9rem;color:var(--muted);padding-right:18px;line-height:1.75;margin:10px 0">
-      <li><strong>خصوصية بياناتك:</strong> القراءات والأعراض وبطاقة المريض وأرقام المرافقين تُحفظ على جهازك فقط.</li>
-      <li><strong>الإعلانات:</strong> تظهر عروض الداعمين في الشريط السفلي، ويمكنك تصفحها وفلترتها حسب الفئة من البوابة.</li>
-      <li><strong>تنبيه طبي:</strong> التطبيق أداة متابعة وتوعية ولا يغني عن الطبيب أو الإسعاف.</li>
-    </ul>
-    <div class="row" style="justify-content:space-between">
+  <dialog id="legalDialog" class="compact-dialog">
+    <div class="top-row">
+      <strong style="color:var(--brand)">عن التطبيق</strong>
+      <button class="btn" id="closeLegalBtn" type="button">✕</button>
+    </div>
+    <div class="detail-box" style="margin:10px 0;font-size:0.88rem;line-height:1.7">
+      <div>• بياناتك محفوظة محلياً على جهازك.</div>
+      <div>• الإعلانات تُحدّث من جدول خارجي.</div>
+      <div>• أداة متابعة ولا تغني عن الطبيب أو الطوارئ.</div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:6px">
       <button class="btn wa" id="supportWaBtn" type="button">تواصل مع الإدارة</button>
-      <button class="btn primary" id="closeLegalBtn" type="button">إغلاق</button>
     </div>
   </dialog>
 
@@ -721,7 +745,9 @@
     backFromPortalBtn.onclick = () => switchSection("today");
 
     function detectCategory(ad) {
-      const raw = String(ad?.category || ad?.tier || "").trim();
+      const explicit = String(ad?.category || "").trim();
+      if (explicit === "إدارة التطبيق") return "إدارة التطبيق";
+      const raw = String(explicit || ad?.tier || "").trim();
       const text = `${raw} ${ad?.title || ""} ${ad?.notes || ""}`.toLowerCase();
       if (/صيدل|دواء|pharm/.test(text)) return "صيدليات";
       if (/عياد|طبيب|دكتور|مستشف|clinic|dr/.test(text)) return "عيادات";
@@ -730,6 +756,7 @@
       return raw || "خدمات صحية";
     }
     function categoryIcon(cat) {
+      if (cat === "إدارة التطبيق") return "⚙️";
       if (cat === "صيدليات") return "💊";
       if (cat === "عيادات") return "🩺";
       if (cat === "مختبرات") return "🧪";
@@ -1024,7 +1051,7 @@
         return true;
       });
       portalList.innerHTML = items.length
-        ? items.map(r => `<div class="portal-item"><div><strong>${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تواصل</button></div>`).join("")
+        ? items.map(r => `<div class="portal-item"><div><strong>${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تفاصيل</button></div>`).join("")
         : `<div style="color:var(--muted);font-size:0.94rem">لا توجد نتائج مطابقة.</div>`;
     }
     window.openPortalAd = (idx) => { if (allActiveAds[idx]) openContactDialog(allActiveAds[idx]); };
@@ -1056,8 +1083,8 @@
       try { const res = await fetch(ADS_CSV_URL, { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); const rows = parseAdsCsv(await res.text()); saveJson(STORAGE.adsCache, rows); applyAds(rows); } catch {}
     }
     refreshAdsBtn.onclick = loadAds;
-    advertiseBtn.onclick = () => openContactDialog({ title: "إدارة مرافقي الصحي", category: "الدعم", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
-    supportWaBtn.onclick = () => openContactDialog({ title: "دعم مرافقي الصحي", category: "الدعم", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
+    advertiseBtn.onclick = () => openContactDialog({ title: "إدارة مرافقي الصحي", category: "إدارة التطبيق", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
+    supportWaBtn.onclick = () => openContactDialog({ title: "دعم مرافقي الصحي", category: "إدارة التطبيق", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     legalBtn.onclick = () => legalDialog.showModal();
     closeLegalBtn.onclick = () => legalDialog.close();
 
@@ -1065,3 +1092,4 @@
   </script>
 </body>
 </html>
+```
