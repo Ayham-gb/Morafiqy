@@ -198,6 +198,7 @@
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn.wa { background: #16a34a; color: #fff; border-color: #16a34a; }
     .btn.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn.active-filter { background: var(--accent); color: #fff; border-color: var(--accent); }
     .pill {
       display: inline-block;
       padding: 3px 9px;
@@ -356,9 +357,11 @@
     dialog {
       border: 1px solid var(--line);
       border-radius: 14px;
-      max-width: 560px;
+      max-width: 600px;
       width: calc(100% - 24px);
       padding: 16px;
+      max-height: 82vh;
+      overflow: auto;
     }
     @media print {
       header, nav, .footer-wrap, .no-print { display: none !important; }
@@ -567,7 +570,7 @@
   <div class="footer-wrap">
     <div class="ad-bar" id="adBar" hidden>
       <div id="adContent" style="font-size:0.9rem">مساحة إعلانية</div>
-      <a class="btn wa" id="adLink" href="#" target="_blank" rel="noopener">تواصل</a>
+      <button class="btn wa" id="adLinkBtn" type="button">تواصل</button>
     </div>
     <div class="legal-bar">
       <span>© 2026 مرافقي الصحي</span>
@@ -582,9 +585,16 @@
       <button class="btn" id="closePortalBtn" type="button">إغلاق</button>
     </div>
     <p style="font-size:0.85rem;color:var(--muted);margin:6px 0 10px">
-      الشريط السفلي يعرض حتى 10 إعلانات للداعمين؛ هنا تجد جميع الإعلانات المتاحة من الشيت.
+      الشريط السفلي يعرض حتى 10 إعلانات للداعمين؛ هنا يمكنك البحث والفلترة بين جميع الإعلانات المتاحة.
     </p>
-    <div id="portalList"></div>
+    <input id="portalSearchInput" placeholder="ابحث باسم الإعلان أو الفئة..." />
+    <div class="row">
+      <button class="btn active-filter" data-filter="all" type="button">الكل</button>
+      <button class="btn" data-filter="bar" type="button">في الشريط (1–10)</button>
+      <button class="btn" data-filter="portal" type="button">البوابة فقط</button>
+      <span id="portalCountBadge" class="pill">0</span>
+    </div>
+    <div id="portalList" style="margin-top:10px"></div>
   </dialog>
 
   <dialog id="legalDialog">
@@ -612,11 +622,12 @@
       geminiKey: "morafiqy_gemini_key_v1"
     };
 
+    // تلميحات بدون الحلول داخل الأقواس
     const CW_BANK = [
-      { id: "c1", across: "1. عضو يضخ الدم (قلب)", down: "1. فاكهة صفراء (موز) — 5. ضوء (نور)", nums: { "0,0": "1", "0,4": "1", "4,0": "5" }, words: [["ق","ل","ب",".","م"],["و",".",".",".","و"],["ز",".",".",".","ز"],[".",".",".",".","."],["ن","و","ر",".","."]] },
-      { id: "c2", across: "1. مشروب صباحي دافئ (قهوة)", down: "2. نور الصباح (نور) — 1. شمس (شمس)", nums: { "0,0": "1", "2,0": "2", "0,4": "1" }, words: [["ق","ه","و","ة","."],[".",".",".",".","ش"],["ن","و","ر",".","م"],[".",".",".",".","س"],[".",".",".",".","."]] },
-      { id: "c3", across: "1. سائل الحياة (ماء) — 3. عافية (صحة)", down: "1. مشي يومي (مشي)", nums: { "0,0": "1", "2,0": "3", "0,4": "1" }, words: [["م","ا","ء",".","م"],[".",".",".",".","ش"],["ص","ح","ة",".","ي"],[".",".",".",".","."],["ن","و","م",".","."]] },
-      { id: "c4", across: "1. عكس المرض (شفاء) — 3. فاكهة الشتاء (تمر)", down: "1. خضار (خضار)", nums: { "0,0": "1", "2,0": "3", "0,4": "1" }, words: [["ش","ف","ا","ء","."],[".",".",".",".","خ"],["ت","م","ر",".","س"],[".",".",".",".","."],["ب","ي","ت",".","."]] }
+      { id: "c1", across: "1. عضو عضلي يضخ الدم في الجسم", down: "1. فاكهة صفراء غنية بالبوتاسيوم — 5. ضوء وإشراق", nums: { "0,0": "1", "0,4": "1", "4,0": "5" }, words: [["ق","ل","ب",".","م"],["و",".",".",".","و"],["ز",".",".",".","ز"],[".",".",".",".","."],["ن","و","ر",".","."]] },
+      { id: "c2", across: "1. مشروب صباحي ساخن شائع", down: "2. ضياء الصباح — 1. نجم النهار", nums: { "0,0": "1", "2,0": "2", "0,4": "1" }, words: [["ق","ه","و","ة","."],[".",".",".",".","ش"],["ن","و","ر",".","م"],[".",".",".",".","س"],[".",".",".",".","."]] },
+      { id: "c3", across: "1. عنصر أساسي للترطيب — 3. سلامة الجسم", down: "1. حركة يومية مفيدة للقلب", nums: { "0,0": "1", "2,0": "3", "0,4": "1" }, words: [["م","ا","ء",".","م"],[".",".",".",".","ش"],["ص","ح","ة",".","ي"],[".",".",".",".","."],["ن","و","م",".","."]] },
+      { id: "c4", across: "1. تعافٍ وزوال للألم — 3. ثمرة مجففة مغذية", down: "1. نباتات ورقية مفيدة", nums: { "0,0": "1", "2,0": "3", "0,4": "1" }, words: [["ش","ف","ا","ء","."],[".",".",".",".","خ"],["ت","م","ر",".","س"],[".",".",".",".","."],["ب","ي","ت",".","."]] }
     ];
 
     const localDateKey = (offsetDays = 0) => {
@@ -626,6 +637,30 @@
     };
     const loadJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    function sanitizeAdUrl(rawUrl, title = "") {
+      const val = String(rawUrl || "").trim();
+      const digits = val.replace(/\D/g, "");
+      if (!val) {
+        return `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+      }
+      if (/^\+?\d{7,15}$/.test(val.replace(/[\s-]/g, "")) && digits.length >= 7) {
+        return `https://wa.me/${digits}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+      }
+      try {
+        const u = new URL(val);
+        if (u.protocol === "https:" || u.protocol === "http:") return u.toString();
+      } catch {}
+      return `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+    }
+
+    function openExternalSafe(url) {
+      const safe = sanitizeAdUrl(url);
+      const win = window.open(safe, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.assign(safe);
+      }
+    }
 
     function parseCsvLine(line) {
       const out = [];
@@ -655,16 +690,10 @@
       });
     });
 
-    // بوابة الاطمئنان المتسلسلة
-    function hasHealthReadingToday() {
-      return loadJson(STORAGE.readings, []).some(r => r.date === localDateKey(0));
-    }
-    function isBypassedToday() {
-      return localStorage.getItem(STORAGE.bypass) === localDateKey(0);
-    }
-    function isBaseCheckinDoneToday() {
-      return loadJson(STORAGE.checkin, null)?.lastDate === localDateKey(0);
-    }
+    // بوابة الاطمئنان
+    const hasHealthReadingToday = () => loadJson(STORAGE.readings, []).some(r => r.date === localDateKey(0));
+    const isBypassedToday = () => localStorage.getItem(STORAGE.bypass) === localDateKey(0);
+    const isBaseCheckinDoneToday = () => loadJson(STORAGE.checkin, null)?.lastDate === localDateKey(0);
 
     function recordCheckinLocally() {
       const prev = loadJson(STORAGE.checkin, null);
@@ -675,8 +704,7 @@
       const nowTime = new Date().toTimeString().slice(0, 5);
       const data = { lastDate: today, lastTime: nowTime, streak };
       saveJson(STORAGE.checkin, data);
-      renderCheckin();
-      renderDoctorReport();
+      renderCheckin(); renderDoctorReport();
       return data;
     }
 
@@ -697,95 +725,68 @@
       const healthOk = hasHealthReadingToday() || isBypassedToday();
       const baseDone = isBaseCheckinDoneToday();
 
-      const banner = document.getElementById("healthGateBanner");
-      const imFineBtn = document.getElementById("imFineBtn");
       imFineBtn.disabled = !healthOk;
       imFineBtn.classList.toggle("done", baseDone);
       imFineBtn.textContent = baseDone ? "تم تسجيل «أنا بخير اليوم» ✓" : "تسجيل «أنا بخير اليوم» محلياً";
 
       if (!healthOk) {
-        banner.className = "gate-banner gate-locked";
-        banner.textContent = "الخطوة 1: سجّل قراءة صحية لليوم (أو اضغط تجاوز مؤقت) لتفعيل «أنا بخير» الأساسية.";
+        healthGateBanner.className = "gate-banner gate-locked";
+        healthGateBanner.textContent = "الخطوة 1: سجّل قراءة صحية لليوم (أو اضغط تجاوز مؤقت) لتفعيل «أنا بخير» الأساسية.";
       } else if (!baseDone) {
-        banner.className = "gate-banner gate-open";
-        banner.textContent = "الخطوة 2: القراءة جاهزة — اضغط «أنا بخير» الأساسية لتفعيل أزرار المرافقين.";
+        healthGateBanner.className = "gate-banner gate-open";
+        healthGateBanner.textContent = "الخطوة 2: القراءة جاهزة — اضغط «أنا بخير» الأساسية لتفعيل أزرار المرافقين.";
       } else {
-        banner.className = "gate-banner gate-open";
-        banner.textContent = "مكتمل: تم تفعيل «أنا بخير» الأساسية وأزرار المرافقين لليوم.";
+        healthGateBanner.className = "gate-banner gate-open";
+        healthGateBanner.textContent = "مكتمل: تم تفعيل «أنا بخير» الأساسية وأزرار المرافقين لليوم.";
       }
 
-      document.getElementById("checkinStatus").textContent = baseDone ? "مؤكّد اليوم" : "بانتظار التفعيل";
-      document.getElementById("streakVal").textContent = ch?.streak || 0;
-      document.getElementById("lastTimeVal").textContent = ch?.lastTime || "—";
+      checkinStatus.textContent = baseDone ? "مؤكّد اليوم" : "بانتظار التفعيل";
+      streakVal.textContent = ch?.streak || 0;
+      lastTimeVal.textContent = ch?.lastTime || "—";
 
       const last7 = readings.slice(0, 7);
-      document.getElementById("avgBpVal").textContent = last7.length
+      avgBpVal.textContent = last7.length
         ? `${Math.round(last7.reduce((a, b) => a + Number(b.sys || 0), 0) / last7.length)}/${Math.round(last7.reduce((a, b) => a + Number(b.dia || 0), 0) / last7.length)}`
         : "—";
 
       const companions = loadJson(STORAGE.companions, []);
-      const wrap = document.getElementById("companionCheckinButtons");
-      wrap.innerHTML = companions.length
-        ? companions.map((c, idx) =>
-            `<button class="comp-fine-btn" type="button" ${baseDone ? "" : "disabled"} onclick="sendCheckinToCompanion(${idx})">أنا بخير ← ${c.name}</button>`
-          ).join("")
+      companionCheckinButtons.innerHTML = companions.length
+        ? companions.map((c, idx) => `<button class="comp-fine-btn" type="button" ${baseDone ? "" : "disabled"} onclick="sendCheckinToCompanion(${idx})">أنا بخير ← ${c.name}</button>`).join("")
         : `<div style="font-size:0.86rem;color:var(--muted)">لا توجد أرقام مضافة بعد.</div>`;
     }
 
-    document.getElementById("bypassHealthGateBtn").addEventListener("click", () => {
-      localStorage.setItem(STORAGE.bypass, localDateKey(0));
-      renderCheckin();
-    });
-
-    window.sendCheckinToCompanion = async (idx) => {
+    bypassHealthGateBtn.onclick = () => { localStorage.setItem(STORAGE.bypass, localDateKey(0)); renderCheckin(); };
+    window.sendCheckinToCompanion = (idx) => {
       if (!isBaseCheckinDoneToday()) return alert("فعّل «أنا بخير» الأساسية أولاً.");
       const c = loadJson(STORAGE.companions, [])[idx];
       if (!c) return;
-      const text = buildCheckinMessage();
-      const win = window.open(`https://wa.me/${c.phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      document.getElementById("autoSendNotice").textContent = win
-        ? `تم فتح واتساب لـ ${c.name} (${c.phone}).`
-        : "تعذر فتح النافذة تلقائياً؛ استخدم زر النسخ أو أعد المحاولة.";
+      openExternalSafe(`https://wa.me/${c.phone}?text=${encodeURIComponent(buildCheckinMessage())}`);
     };
-
-    document.getElementById("imFineBtn").addEventListener("click", () => {
-      recordCheckinLocally();
-      document.getElementById("autoSendNotice").textContent = "تم تفعيل أزرار المرافقين لليوم.";
-    });
-
-    document.getElementById("copyCheckinBtn").addEventListener("click", async () => {
-      const text = buildCheckinMessage();
-      try { await navigator.clipboard.writeText(text); alert("تم نسخ رسالة الاطمئنان."); }
-      catch { alert(text); }
-    });
+    imFineBtn.onclick = () => { recordCheckinLocally(); autoSendNotice.textContent = "تم تفعيل أزرار المرافقين لليوم."; };
+    copyCheckinBtn.onclick = async () => { const t = buildCheckinMessage(); try { await navigator.clipboard.writeText(t); alert("تم نسخ رسالة الاطمئنان."); } catch { alert(t); } };
 
     // المرافقون والقراءات
     function renderCompanions() {
       const list = loadJson(STORAGE.companions, []);
-      document.getElementById("companionList").innerHTML = list.map((c, i) =>
-        `<div class="reading-item"><span><strong>${c.name}</strong> — ${c.phone}</span><button class="btn danger" type="button" onclick="removeCompanion(${i})">حذف</button></div>`
-      ).join("");
+      companionList.innerHTML = list.map((c, i) => `<div class="reading-item"><span><strong>${c.name}</strong> — ${c.phone}</span><button class="btn danger" type="button" onclick="removeCompanion(${i})">حذف</button></div>`).join("");
       renderCheckin(); renderEmergency();
     }
     window.removeCompanion = (i) => { const list = loadJson(STORAGE.companions, []); list.splice(i, 1); saveJson(STORAGE.companions, list); renderCompanions(); };
-    document.getElementById("addCompanionBtn").addEventListener("click", () => {
-      const name = document.getElementById("compName").value.trim();
-      const phone = document.getElementById("compPhone").value.replace(/\D/g, "");
+    addCompanionBtn.onclick = () => {
+      const name = compName.value.trim(), phone = compPhone.value.replace(/\D/g, "");
       if (!name || phone.length < 7) return alert("أدخل اسماً ورقماً دولياً صحيحاً.");
       const list = loadJson(STORAGE.companions, []);
       if (list.length >= 5) return alert("الحد الأقصى 5 مرافقين.");
       list.push({ name, phone }); saveJson(STORAGE.companions, list);
-      compName.value = ""; compPhone.value = ""; renderCompanions();
-    });
+      compName.value = compPhone.value = ""; renderCompanions();
+    };
 
     function renderReadings() {
       const list = loadJson(STORAGE.readings, []);
-      document.getElementById("readingsList").innerHTML = list.slice(0, 10).map(r =>
-        `<div class="reading-item"><span><strong>${r.sys}/${r.dia}</strong> ${r.sugar ? `| سكر ${r.sugar}` : ""} ${r.note ? `— ${r.note}` : ""}</span><span>${r.date}</span></div>`
-      ).join("");
+      readingsList.innerHTML = list.slice(0, 10).map(r => `<div class="reading-item"><span><strong>${r.sys}/${r.dia}</strong> ${r.sugar ? `| سكر ${r.sugar}` : ""} ${r.note ? `— ${r.note}` : ""}</span><span>${r.date}</span></div>`).join("");
       renderCheckin(); renderDoctorReport();
     }
-    document.getElementById("saveReadingBtn").addEventListener("click", () => {
+    saveReadingBtn.onclick = () => {
       const sys = sysInput.value.trim(), dia = diaInput.value.trim();
       if (!sys || !dia) return alert("أدخل الضغط الانقباضي والانبساطي.");
       const list = loadJson(STORAGE.readings, []);
@@ -793,14 +794,11 @@
       saveJson(STORAGE.readings, list);
       sysInput.value = diaInput.value = sugarInput.value = noteInput.value = "";
       renderReadings();
-    });
+    };
 
     // تقرير الطبيب والطوارئ
     function buildDoctorReport() {
-      const em = loadJson(STORAGE.emergency, {});
-      const ch = loadJson(STORAGE.checkin, null);
-      const list = loadJson(STORAGE.readings, []);
-      const last7 = list.slice(0, 7);
+      const em = loadJson(STORAGE.emergency, {}), ch = loadJson(STORAGE.checkin, null), list = loadJson(STORAGE.readings, []), last7 = list.slice(0, 7);
       const avg = last7.length ? `${Math.round(last7.reduce((a, b) => a + Number(b.sys || 0), 0) / last7.length)}/${Math.round(last7.reduce((a, b) => a + Number(b.dia || 0), 0) / last7.length)}` : "لا توجد قراءات";
       return [
         "تقرير الطبيب — مرافقي الصحي",
@@ -819,31 +817,26 @@
       doctorReportBox.textContent = buildDoctorReport();
       doctorStatusNote.textContent = em.doctorPhone ? `الطبيب المسجل: ${em.doctorName || "الطبيب"} (${em.doctorPhone})` : "أضف رقم واتساب الطبيب في «الطوارئ».";
     }
-    sendReportToDoctorBtn.addEventListener("click", () => {
+    sendReportToDoctorBtn.onclick = () => {
       const phone = (loadJson(STORAGE.emergency, {}).doctorPhone || "").replace(/\D/g, "");
       if (!phone) return alert("أضف رقم واتساب الطبيب أولاً.");
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener");
-    });
-    copyReportBtn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(buildDoctorReport()); alert("تم نسخ التقرير."); } catch {} });
-    waReportBtn.addEventListener("click", () => {
+      openExternalSafe(`https://wa.me/${phone}?text=${encodeURIComponent(buildDoctorReport())}`);
+    };
+    copyReportBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildDoctorReport()); alert("تم نسخ التقرير."); } catch {} };
+    waReportBtn.onclick = () => {
       const phone = loadJson(STORAGE.companions, [])[0]?.phone || "";
-      window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(buildDoctorReport())}` : `https://wa.me/?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener");
-    });
-    printReportBtn.addEventListener("click", () => window.print());
+      openExternalSafe(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(buildDoctorReport())}` : `https://wa.me/?text=${encodeURIComponent(buildDoctorReport())}`);
+    };
+    printReportBtn.onclick = () => window.print();
 
     function sendSosToPhone(phone, label) {
       const clean = (phone || "").replace(/\D/g, "");
       if (!clean) return alert(`لا يوجد رقم محفوظ لـ ${label}.`);
       const em = loadJson(STORAGE.emergency, {});
-      const msg = `🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}`;
-      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      openExternalSafe(`https://wa.me/${clean}?text=${encodeURIComponent(`🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}`)}`);
     }
-    sosDoctorBtn.addEventListener("click", () => sendSosToPhone(loadJson(STORAGE.emergency, {}).doctorPhone, "الطبيب"));
-    sosCompanionBtn.addEventListener("click", () => {
-      const c = loadJson(STORAGE.companions, [])[0];
-      if (!c) return alert("أضف مرافقاً أولاً.");
-      sendSosToPhone(c.phone, c.name);
-    });
+    sosDoctorBtn.onclick = () => sendSosToPhone(loadJson(STORAGE.emergency, {}).doctorPhone, "الطبيب");
+    sosCompanionBtn.onclick = () => { const c = loadJson(STORAGE.companions, [])[0]; if (!c) return alert("أضف مرافقاً أولاً."); sendSosToPhone(c.phone, c.name); };
     function renderEmergency() {
       const em = loadJson(STORAGE.emergency, {});
       emName.value = em.name || ""; emAge.value = em.age || ""; emBlood.value = em.blood || "";
@@ -853,48 +846,36 @@
       const docClean = (em.doctorPhone || "").replace(/\D/g, "");
       callDoctorLink.href = docClean ? `tel:+${docClean}` : "#";
       callDoctorLink.style.display = docClean ? "inline-flex" : "none";
-      const companions = loadJson(STORAGE.companions, []);
-      sosExtraCompanions.innerHTML = companions.slice(1).map((c, idx) => `<button class="btn danger" type="button" onclick="sendSosToCompanionIndex(${idx + 1})">🚨 طوارئ ← ${c.name}</button>`).join("");
+      sosExtraCompanions.innerHTML = loadJson(STORAGE.companions, []).slice(1).map((c, idx) => `<button class="btn danger" type="button" onclick="sendSosToCompanionIndex(${idx + 1})">🚨 طوارئ ← ${c.name}</button>`).join("");
     }
     window.sendSosToCompanionIndex = (idx) => { const c = loadJson(STORAGE.companions, [])[idx]; if (c) sendSosToPhone(c.phone, c.name); };
-    saveEmergencyBtn.addEventListener("click", () => {
+    saveEmergencyBtn.onclick = () => {
       saveJson(STORAGE.emergency, { name: emName.value.trim(), age: emAge.value.trim(), blood: emBlood.value.trim(), doctorName: emDoctorName.value.trim(), doctorPhone: emDoctorPhone.value.replace(/\D/g, ""), conditions: emConditions.value.trim(), location: emLocation.value.trim() });
       renderEmergency(); renderDoctorReport(); alert("تم حفظ بطاقة المريض.");
-    });
+    };
 
-    // الكلمات المتقاطعة (بدون همزات منفصلة في لوحة الأزرار)
+    // الكلمات المتقاطعة (بدون همزات منفصلة ولا حلول في التلميح)
     const CLEAN_KEYS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
     const normalizeArabic = (ch) => ["أ","إ","آ"].includes(ch) ? "ا" : ch === "ى" ? "ي" : ch === "ة" ? "ه" : ch;
     let currentCw = null, cwBoard = [], cwMarks = {}, selectedCell = null, cwDir = "across";
-
     function pickNextCrossword() {
-      let played = loadJson(STORAGE.playedCw, []);
-      let pool = CW_BANK.filter(p => !played.includes(p.id));
+      let played = loadJson(STORAGE.playedCw, []), pool = CW_BANK.filter(p => !played.includes(p.id));
       if (!pool.length) { played = []; pool = CW_BANK; }
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       played.push(chosen.id); saveJson(STORAGE.playedCw, played);
       currentCw = chosen; cwBoard = chosen.words.map(r => r.map(ch => ch === "." ? "." : "")); cwMarks = {}; selectedCell = { r: 0, c: 0 }; cwDir = "across";
-      cwDirBtn.textContent = "الاتجاه: أفقي";
-      cwMeta.textContent = `شبكة (${played.length}/${CW_BANK.length}) — اضغط حرفاً من اللوحة أو لوحة المفاتيح.`;
+      cwDirBtn.textContent = "الاتجاه: أفقي"; cwMeta.textContent = `شبكة (${played.length}/${CW_BANK.length}) — اضغط حرفاً من اللوحة أو لوحة المفاتيح.`;
       renderCrossword();
     }
     function stepCell(delta) {
       if (!currentCw || !selectedCell) return;
       let { r, c } = selectedCell;
-      for (let i = 0; i < 4; i++) {
-        if (cwDir === "across") c += delta; else r += delta;
-        if (r < 0 || r >= 5 || c < 0 || c >= 5) break;
-        if (currentCw.words[r][c] !== ".") { selectedCell = { r, c }; renderCrossword(); return; }
-      }
+      for (let i = 0; i < 4; i++) { if (cwDir === "across") c += delta; else r += delta; if (r < 0 || r >= 5 || c < 0 || c >= 5) break; if (currentCw.words[r][c] !== ".") { selectedCell = { r, c }; renderCrossword(); return; } }
     }
     function applyLetter(ch) {
       if (!currentCw || !selectedCell) return;
-      const { r, c } = selectedCell;
-      if (currentCw.words[r][c] === ".") return;
-      cwBoard[r][c] = ch ? normalizeArabic(ch) : "";
-      delete cwMarks[`${r},${c}`];
-      renderCrossword();
-      if (ch) stepCell(1);
+      const { r, c } = selectedCell; if (currentCw.words[r][c] === ".") return;
+      cwBoard[r][c] = ch ? normalizeArabic(ch) : ""; delete cwMarks[`${r},${c}`]; renderCrossword(); if (ch) stepCell(1);
     }
     function renderCrossword() {
       if (!currentCw) return;
@@ -919,8 +900,7 @@
     cwKeypad.querySelectorAll("button").forEach(b => b.onclick = () => applyLetter(b.id === "cwDelBtn" ? "" : b.textContent));
     document.addEventListener("keydown", (e) => {
       if (!tabGames.classList.contains("active") || ["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) return;
-      if (e.key === "Backspace") { e.preventDefault(); applyLetter(""); stepCell(-1); }
-      else if (/^[\u0621-\u064A]$/.test(e.key)) applyLetter(e.key);
+      if (e.key === "Backspace") { e.preventDefault(); applyLetter(""); stepCell(-1); } else if (/^[\u0621-\u064A]$/.test(e.key)) applyLetter(e.key);
     });
     cwDirBtn.onclick = () => { cwDir = cwDir === "across" ? "down" : "across"; cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي"; renderCrossword(); };
     newCrosswordBtn.onclick = pickNextCrossword;
@@ -928,10 +908,7 @@
     cwHintBtn.onclick = () => { if (!selectedCell) return; const { r, c } = selectedCell; if (currentCw.words[r][c] !== ".") { cwBoard[r][c] = normalizeArabic(currentCw.words[r][c]); cwMarks[`${r},${c}`] = "ok"; renderCrossword(); stepCell(1); } };
     cwCheckBtn.onclick = () => {
       let total = 0, ok = 0; cwMarks = {};
-      for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
-        const t = currentCw.words[r][c]; if (t === ".") continue; total++;
-        if (cwBoard[r][c] === normalizeArabic(t)) { ok++; cwMarks[`${r},${c}`] = "ok"; } else if (cwBoard[r][c]) cwMarks[`${r},${c}`] = "wrong";
-      }
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const t = currentCw.words[r][c]; if (t === ".") continue; total++; if (cwBoard[r][c] === normalizeArabic(t)) { ok++; cwMarks[`${r},${c}`] = "ok"; } else if (cwBoard[r][c]) cwMarks[`${r},${c}`] = "wrong"; }
       renderCrossword(); cwMeta.textContent = `التحقق: ${ok} من ${total} حروف صحيحة.`;
     };
 
@@ -941,11 +918,10 @@
     const updateMemBest = () => memScore.textContent = "أفضل نتيجة: " + (localStorage.getItem(STORAGE.memBest) || 0);
     startMemBtn.onclick = () => {
       clearInterval(memTimer); memSeq = [...MEM_SYMBOLS].sort(() => Math.random() - 0.5).slice(0, 3);
-      memIdx = 0; memAccept = false; let left = 4; memCountdown.textContent = `الوقت: ${left}ث`; memSeqEl = document.getElementById("memSeq");
-      memPrompt.textContent = "احفظ الترتيب:"; memSeqEl.textContent = memSeq.join("  "); memGrid.innerHTML = "";
+      memIdx = 0; memAccept = false; let left = 4; memCountdown.textContent = `الوقت: ${left}ث`;
+      memPrompt.textContent = "احفظ الترتيب:"; memSeq.length && (memSeqEl.textContent = memSeq.join("  ")); memGrid.innerHTML = "";
       memTimer = setInterval(() => {
-        left--;
-        if (left > 0) memCountdown.textContent = `الوقت: ${left}ث`;
+        left--; if (left > 0) memCountdown.textContent = `الوقت: ${left}ث`;
         else { clearInterval(memTimer); memCountdown.textContent = "الخطوة 1/3"; memSeqEl.textContent = "• • •"; memAccept = true; memPrompt.textContent = "اختر بنفس الترتيب:";
           memGrid.innerHTML = [...memSeq].sort(() => Math.random() - 0.5).map(s => `<button class="mem-card" type="button" onclick="pickMem(this,'${s}')">${s}</button>`).join(""); }
       }, 1000);
@@ -957,67 +933,77 @@
         else memCountdown.textContent = `الخطوة ${memIdx + 1}/3`;
       } else { el.classList.add("picked-bad"); memAccept = false; memPrompt.textContent = `الصحيح: ${memSeq.join(" ")}`; }
     };
-
     let nextNum = 1;
-    function startNumGame() {
-      nextNum = 1;
-      numGameStatus.textContent = "اضغط الرقم 1 ثم 2 حتى 6.";
-      const nums = [1,2,3,4,5,6].sort(() => Math.random() - 0.5);
-      numGameGrid.innerHTML = nums.map(n => `<button class="mem-card" type="button" onclick="pickNum(this,${n})">${n}</button>`).join("");
-    }
-    window.pickNum = (el, n) => {
-      if (n === nextNum) { el.classList.add("picked-ok"); el.disabled = true; nextNum++;
-        if (nextNum > 6) numGameStatus.textContent = "أحسنت! أكملت الترتيب من 1 إلى 6.";
-        else numGameStatus.textContent = `التالي: ${nextNum}`;
-      } else el.classList.add("picked-bad");
-    };
+    function startNumGame() { nextNum = 1; numGameStatus.textContent = "اضغط الرقم 1 ثم 2 حتى 6."; numGameGrid.innerHTML = [1,2,3,4,5,6].sort(() => Math.random() - 0.5).map(n => `<button class="mem-card" type="button" onclick="pickNum(this,${n})">${n}</button>`).join(""); }
+    window.pickNum = (el, n) => { if (n === nextNum) { el.classList.add("picked-ok"); el.disabled = true; nextNum++; numGameStatus.textContent = nextNum > 6 ? "أحسنت! أكملت الترتيب." : `التالي: ${nextNum}`; } else el.classList.add("picked-bad"); };
     startNumGameBtn.onclick = startNumGame;
 
-    // المساعد الذكي (Gemini عند الاتصال)
-    function updateNetBadge() {
-      const online = navigator.onLine;
-      netBadge.textContent = online ? "متصل بالإنترنت" : "وضع أوفلاين (معطّل)";
-      askAiBtn.disabled = !online;
-    }
-    window.addEventListener("online", updateNetBadge);
-    window.addEventListener("offline", updateNetBadge);
+    // المساعد الذكي
+    function updateNetBadge() { const on = navigator.onLine; netBadge.textContent = on ? "متصل بالإنترنت" : "وضع أوفلاين (معطّل)"; askAiBtn.disabled = !on; }
+    window.addEventListener("online", updateNetBadge); window.addEventListener("offline", updateNetBadge);
     geminiKeyInput.value = localStorage.getItem(STORAGE.geminiKey) || "";
     saveAiKeyBtn.onclick = () => { localStorage.setItem(STORAGE.geminiKey, geminiKeyInput.value.trim()); alert("تم حفظ المفتاح محلياً."); };
     askAiBtn.onclick = async () => {
       if (!navigator.onLine) return alert("لا يوجد اتصال بالإنترنت.");
       const key = (geminiKeyInput.value || localStorage.getItem(STORAGE.geminiKey) || "").trim();
       if (!key) return alert("أدخل مفتاح Gemini API أولاً.");
-      const q = aiPromptInput.value.trim() || "لخّص حالتي الصحية باختصار للطبيب.";
       aiResponseBox.textContent = "جاري الاتصال بالمساعد الذكي...";
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: `${buildDoctorReport()}\n\nسؤال: ${q}` }] }] })
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `${buildDoctorReport()}\n\nسؤال: ${aiPromptInput.value.trim() || "لخّص حالتي الصحية باختصار للطبيب."}` }] }] })
         });
         const data = await res.json();
         aiResponseBox.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "لم يرد نص.";
       } catch (e) { aiResponseBox.textContent = "تعذر الاتصال: " + e.message; }
     };
 
-    // الإعلانات (حد أقصى 10 في الشريط + بوابة للباقي)
-    let allActiveAds = [], barTimer = null, barIdx = 0;
+    // الإعلانات + بوابة مفلترة + فتح آمن
+    let allActiveAds = [], currentAdUrl = "", barTimer = null, barIdx = 0, portalFilter = "all";
+    function renderPortalList() {
+      const q = (portalSearchInput.value || "").trim().toLowerCase();
+      const items = allActiveAds.map((r, i) => ({ ...r, idx: i, inBar: i < MAX_BAR_ADS })).filter(item => {
+        if (portalFilter === "bar" && !item.inBar) return false;
+        if (portalFilter === "portal" && item.inBar) return false;
+        if (q && !String(item.title).toLowerCase().includes(q) && !String(item.tier).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      portalCountBadge.textContent = `${items.length} نتيجة`;
+      portalList.innerHTML = items.length
+        ? items.map(r => `<div class="portal-item"><div><strong>${r.idx + 1}. ${r.title}</strong><div style="font-size:0.78rem;color:var(--muted)">${r.inBar ? "في الشريط (1–10)" : "البوابة فقط"}</div></div><button class="btn wa" type="button" onclick="openAdByIndex(${r.idx})">تواصل</button></div>`).join("")
+        : `<div style="color:var(--muted);font-size:0.9rem">لا توجد إعلانات مطابقة للفلتر.</div>`;
+    }
+    window.openAdByIndex = (idx) => {
+      const r = allActiveAds[idx];
+      if (!r) return;
+      openExternalSafe(sanitizeAdUrl(r.url, r.title));
+    };
     function applyAds(rows) {
       allActiveAds = rows.filter(r => String(r.tier || "").trim().toLowerCase() !== "hidden" && String(r.title || "").trim());
       const barAds = allActiveAds.slice(0, MAX_BAR_ADS);
       const bar = document.getElementById("adBar");
-      if (!barAds.length) { bar.hidden = true; adStatus.textContent = "لا توجد إعلانات نشطة"; return; }
+      if (!barAds.length) { bar.hidden = true; adStatus.textContent = "لا توجد إعلانات نشطة"; renderPortalList(); return; }
       bar.hidden = false; barIdx = 0;
       const show = () => {
         const cur = barAds[barIdx % barAds.length];
         adContent.textContent = cur.title;
-        adLink.href = cur.url || `https://wa.me/${ADMIN_WHATSAPP}`;
+        currentAdUrl = sanitizeAdUrl(cur.url, cur.title);
         barIdx++;
       };
       show(); clearInterval(barTimer); barTimer = setInterval(show, 15000);
       adStatus.textContent = `الشريط: ${barAds.length}/10 | البوابة: ${allActiveAds.length}`;
-      portalList.innerHTML = allActiveAds.map((r, i) => `<div class="portal-item"><div><strong>${i + 1}. ${r.title}</strong><div style="font-size:0.78rem;color:var(--muted)">${i < MAX_BAR_ADS ? "معروض في الشريط" : "ضمن البوابة"}</div></div><a class="btn wa" target="_blank" rel="noopener" href="${r.url || `https://wa.me/${ADMIN_WHATSAPP}`}">تواصل</a></div>`).join("");
+      renderPortalList();
     }
+    adLinkBtn.onclick = () => openExternalSafe(currentAdUrl);
+    portalSearchInput.oninput = renderPortalList;
+    document.querySelectorAll("#portalDialog [data-filter]").forEach(btn => {
+      btn.onclick = () => {
+        portalFilter = btn.dataset.filter;
+        document.querySelectorAll("#portalDialog [data-filter]").forEach(b => b.classList.remove("active-filter"));
+        btn.classList.add("active-filter");
+        renderPortalList();
+      };
+    });
     function parseAdsCsv(txt) {
       const clean = txt.replace(/^\uFEFF/, "").trim();
       const lines = clean ? clean.split(/\r?\n/).filter(Boolean) : [];
@@ -1039,9 +1025,9 @@
       } catch { adStatus.textContent = cached?.length ? "وضع محلي (كاش)" : "تعذر جلب الشيت"; }
     }
     refreshAdsBtn.onclick = loadAds;
-    portalBtn.onclick = () => portalDialog.showModal();
+    portalBtn.onclick = () => { renderPortalList(); portalDialog.showModal(); };
     closePortalBtn.onclick = () => portalDialog.close();
-    advertiseBtn.onclick = () => window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("مرحباً، أرغب بالإعلان في تطبيق مرافقي الصحي")}`, "_blank", "noopener");
+    advertiseBtn.onclick = () => openExternalSafe(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("مرحباً، أرغب بالإعلان في تطبيق مرافقي الصحي")}`);
     legalBtn.onclick = () => legalDialog.showModal();
     closeLegalBtn.onclick = () => legalDialog.close();
 
