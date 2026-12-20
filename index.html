@@ -19,6 +19,7 @@
       --line: #d4dfe6;
       --danger: #b91c1c;
       --shadow: 0 6px 20px rgba(15, 32, 39, 0.06);
+      --font-scale: 1;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -31,7 +32,8 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 138px;
+      padding-bottom: 144px;
+      font-size: calc(16px * var(--font-scale));
     }
     .top-sticky {
       position: fixed;
@@ -156,6 +158,26 @@
     }
     .gate-locked { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .gate-open { background: #ecfdf5; color: var(--ok); border: 1px solid #bbf7d0; }
+    .week-progress-wrap {
+      margin-top: 12px;
+      background: #f4f8fa;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .week-progress-bar {
+      height: 9px;
+      background: #dce7ed;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .week-progress-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
     .symptom-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .symptom-chip {
       border: 1.5px solid var(--line);
@@ -276,7 +298,30 @@
       background: #fff;
       color: var(--ink);
     }
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .stepper-box input { border: 0; background: transparent; padding: 7px 8px; min-width: 0; }
+    .step-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--brand);
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .portal-toolbar { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 10px; margin-top: 12px; }
     .btn {
       border: 1.5px solid var(--line);
@@ -296,6 +341,7 @@
     .btn.wa { background: #15803d; color: #fff; border-color: #15803d; }
     .btn.call { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn.fav-on { background: #fef3c7; color: var(--warn); border-color: #fcd34d; }
     .pill {
       display: inline-block;
       padding: 4px 11px;
@@ -305,6 +351,8 @@
       color: var(--brand);
       font-weight: 800;
     }
+    .pill.warn { background: #fffbeb; color: var(--warn); border: 1px solid #fcd34d; }
+    .pill.ok { background: #ecfdf5; color: var(--ok); border: 1px solid #bbf7d0; }
     .report-box {
       background: #f4f8fa;
       border: 1px solid var(--line);
@@ -314,6 +362,18 @@
       font-size: 0.92rem;
       line-height: 1.65;
       margin-top: 10px;
+    }
+    .med-item, .task-item {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f9fbfc;
     }
     .scramble-slots, .scramble-pool {
       display: flex;
@@ -391,6 +451,8 @@
       flex-wrap: wrap;
       background: #fff;
     }
+    .portal-item.fav { border-color: #f59e0b; background: #fffdf5; }
+    .masked { filter: blur(6px); user-select: none; }
     .footer-wrap {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: var(--card); border-top: 1px solid var(--line);
@@ -425,7 +487,7 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-    dialog.compact-dialog { max-width: 440px; padding: 16px 18px; border-radius: 16px; }
+    dialog.compact-dialog { max-width: 460px; padding: 16px 18px; border-radius: 16px; }
     .detail-box {
       background: #f4f8fa; border: 1px solid var(--line);
       border-radius: 12px; padding: 13px; line-height: 1.8; font-size: 0.94rem; margin: 12px 0;
@@ -443,7 +505,7 @@
       .card { box-shadow: none; border: 1px solid #000; }
     }
     @media (max-width: 720px) {
-      .portal-toolbar, .grid-2 { grid-template-columns: 1fr; }
+      .portal-toolbar, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .brand-logo { font-size: 1.24rem; }
       nav { justify-content: center; }
       .header-actions { justify-content: center; }
@@ -458,9 +520,10 @@
           <span class="brand-icon-wrap" aria-hidden="true">🩺</span>
           <span>مرافقي الصحي</span>
         </div>
-        <div class="brand-sub">أداة متابعة وتوعية يومية — ليست بديلاً عن الطبيب أو الطوارئ</div>
+        <div class="brand-sub">أداة متابعة وتنظيم يومية — ليست بديلاً عن الطبيب أو الطوارئ</div>
       </div>
       <div class="header-actions no-print">
+        <button class="btn" id="fontSizeBtn" type="button" title="تبديل حجم الخط">أ+</button>
         <button class="btn" id="refreshAdsBtn" type="button">🔄 تحديث</button>
         <button class="btn primary" id="portalBtn" type="button">📢 بوابة الإعلانات</button>
         <button class="btn" id="advertiseBtn" type="button">✨ أعلن معنا</button>
@@ -481,7 +544,7 @@
         <div class="top-row">
           <div>
             <strong style="font-size:1.2rem;color:var(--brand)">📢 بوابة الإعلانات</strong>
-            <div style="font-size:0.88rem;color:var(--muted);margin-top:2px">تصفح المراكز والخدمات الصحية واختر الفئة المطلوبة</div>
+            <div style="font-size:0.88rem;color:var(--muted);margin-top:2px">تصفح المراكز والخدمات الصحية وثبّت المفضلة في الأعلى</div>
           </div>
           <button class="btn" id="backFromPortalBtn" type="button">↩ العودة إلى اليوم</button>
         </div>
@@ -502,6 +565,13 @@
           <span class="pill" id="checkinStatus">لم يُسجّل اليوم</span>
         </div>
         <div class="gate-banner gate-locked" id="healthGateBanner">الخطوة 1: سجّل قراءة صحية لليوم لتفعيل «أنا بخير» الأساسية.</div>
+        <div class="week-progress-wrap">
+          <div class="top-row" style="font-size:0.86rem;font-weight:700;color:var(--brand)">
+            <span id="weekProgressLabel">التزام آخر 7 أيام: 0 / 7</span>
+            <span id="weekProgressPct">0%</span>
+          </div>
+          <div class="week-progress-bar"><div class="week-progress-fill" id="weekProgressFill" style="width:0%"></div></div>
+        </div>
         <div class="row">
           <button class="checkin-btn" id="imFineBtn" type="button" disabled>تسجيل «أنا بخير اليوم» محلياً</button>
           <button class="btn" id="bypassHealthGateBtn" type="button">تجاوز مؤقت (بدون قياس)</button>
@@ -518,11 +588,15 @@
         </div>
         <div class="row">
           <button class="btn" id="copyCheckinBtn" type="button">نسخ رسالة الاطمئنان</button>
+          <button class="btn wa" id="groupUpdateBtn" type="button">تحديث واحد لمجموعة العائلة</button>
         </div>
       </div>
 
       <div class="card">
-        <strong>أعراض أو ملاحظات قد تظهر اليوم</strong>
+        <div class="top-row">
+          <strong>أعراض أو ملاحظات قد تظهر اليوم</strong>
+          <button class="btn" id="togglePrivacyTodayBtn" type="button">👁 إخفاء/إظهار</button>
+        </div>
         <div class="symptom-grid" id="symptomGrid"></div>
         <div class="symptom-alert" id="symptomAlert"></div>
       </div>
@@ -530,15 +604,55 @@
       <div class="card">
         <strong>قياس الضغط والسكر (مطلوب لليوم)</strong>
         <div class="grid-2" style="margin-top:8px">
-          <input id="sysInput" type="number" placeholder="الضغط الانقباضي (مثال 125)" />
-          <input id="diaInput" type="number" placeholder="الضغط الانبساطي (مثال 80)" />
+          <div class="stepper-box">
+            <button class="step-btn" type="button" onclick="stepField('sysInput', -1)">-</button>
+            <input id="sysInput" type="number" placeholder="الضغط الانقباضي (125)" />
+            <button class="step-btn" type="button" onclick="stepField('sysInput', 1)">+</button>
+          </div>
+          <div class="stepper-box">
+            <button class="step-btn" type="button" onclick="stepField('diaInput', -1)">-</button>
+            <input id="diaInput" type="number" placeholder="الضغط الانبساطي (80)" />
+            <button class="step-btn" type="button" onclick="stepField('diaInput', 1)">+</button>
+          </div>
         </div>
         <div class="grid-2" style="margin-top:8px">
-          <input id="sugarInput" type="number" placeholder="السكر (اختياري)" />
+          <div class="stepper-box">
+            <button class="step-btn" type="button" onclick="stepField('sugarInput', -5)">-</button>
+            <input id="sugarInput" type="number" placeholder="السكر (اختياري)" />
+            <button class="step-btn" type="button" onclick="stepField('sugarInput', 5)">+</button>
+          </div>
           <input id="noteInput" placeholder="ملاحظة قصيرة (اختياري)" />
         </div>
         <div class="row"><button class="btn primary" id="saveReadingBtn" type="button">حفظ القراءة وتفعيل اليوم</button></div>
         <div id="readingsList" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <div class="top-row">
+          <strong>جدول الأدوية والمخزون التنظيمي</strong>
+          <span class="pill" id="medsCountPill">0 دواء</span>
+        </div>
+        <div class="grid-3" style="margin-top:8px">
+          <input id="medName" placeholder="اسم الدواء (مثال: دواء الضغط)" />
+          <input id="medTime" placeholder="الوقت (مثال: صباحاً 8:00)" />
+          <input id="medShape" placeholder="وصف الشكل (مثال: حبة بيضاء)" />
+        </div>
+        <div class="grid-2" style="margin-top:8px">
+          <input id="medStock" type="number" placeholder="عدد الحبات في العلبة (مثال: 30)" />
+          <button class="btn primary" id="addMedBtn" type="button">إضافة دواء للجدول</button>
+        </div>
+        <div id="medsList"></div>
+      </div>
+
+      <div class="card">
+        <strong>المواعيد والمهام غير الطبية للعائلة</strong>
+        <div class="grid-3" style="margin-top:8px">
+          <input id="taskTitle" placeholder="المهمة أو الموعد (مثال: مراجعة العيادة)" />
+          <input id="taskOwner" placeholder="المسؤول (مثال: الأخ / المرافق)" />
+          <input id="taskNote" placeholder="ملاحظة (مثال: إحضار البطاقة)" />
+        </div>
+        <div class="row"><button class="btn primary" id="addTaskBtn" type="button">إضافة مهمة/موعد</button></div>
+        <div id="tasksList"></div>
       </div>
 
       <div class="card">
@@ -555,7 +669,7 @@
     <section id="tab-report">
       <div class="card">
         <div class="top-row">
-          <strong>تقرير الطبيب (آخر القراءات والأعراض والاطمئنان)</strong>
+          <strong>تقرير الطبيب (آخر القراءات والأدوية والمواعيد والاطمئنان)</strong>
           <div class="row no-print" style="margin:0">
             <button class="btn wa" id="sendReportToDoctorBtn" type="button">إرسال التقرير للطبيب (واتساب)</button>
             <button class="btn primary" id="copyReportBtn" type="button">نسخ التقرير</button>
@@ -615,7 +729,13 @@
 
     <section id="tab-emergency">
       <div class="card">
-        <strong>أزرار الطوارئ الفورية</strong>
+        <div class="top-row">
+          <strong>أزرار الطوارئ الفورية</strong>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;font-weight:700;cursor:pointer">
+            <input type="checkbox" id="attachGpsCheck" style="width:auto" />
+            <span>إرفاق الموقع (GPS) إن أمكن</span>
+          </label>
+        </div>
         <div class="sos-grid">
           <button class="sos-btn" id="sosDoctorBtn" type="button">🚨 طوارئ ← الطبيب (واتساب)</button>
           <button class="sos-btn companion" id="sosCompanionBtn" type="button">🚨 طوارئ ← المرافق (واتساب)</button>
@@ -623,7 +743,10 @@
         <div class="row" id="sosExtraCompanions"></div>
       </div>
       <div class="card">
-        <strong>بطاقة معلومات المريض</strong>
+        <div class="top-row">
+          <strong>بطاقة معلومات المريض</strong>
+          <button class="btn" id="togglePrivacyEmBtn" type="button">👁 إخفاء/إظهار</button>
+        </div>
         <div class="patient-card-preview" id="patientCardPreview"></div>
         <div class="grid-2">
           <input id="emName" placeholder="الاسم الكامل للمريض" />
@@ -680,14 +803,16 @@
     </div>
     <div class="detail-box" style="margin:10px 0">
       <ul class="about-list">
-        <li><strong>التخزين والخصوصية:</strong> تُحفظ القراءات والأعراض وبيانات المريض والمرافقين محلياً في ذاكرة جهازك فقط، ولا تُرفع إلى خادم خاص بالتطبيق.</li>
-        <li><strong>الاطمئنان وتقرير الطبيب:</strong> يتيح التطبيق تسجيل «أنا بخير» وتحضير تقرير ملخص للضغط والسكر والأعراض لمشاركته يدوياً عبر واتساب أو الطباعة.</li>
-        <li><strong>الإعلانات وبوابة الخدمات:</strong> تُحدّث قائمة المراكز والخدمات من جدول بيانات خارجي (CSV) مع حفظ نسخة مؤقتة محلياً لتقليل الانتظار.</li>
+        <li><strong>التخزين والخصوصية:</strong> تُحفظ القراءات والأدوية والمواعيد وبيانات المريض والمرافقين محلياً في ذاكرة جهازك فقط، ولا تُرفع إلى خادم خاص بالتطبيق.</li>
+        <li><strong>الاطمئنان وتقرير الطبيب:</strong> يتيح التطبيق تسجيل «أنا بخير» وتحضير تقرير ملخص للضغط والسكر والأدوية والمواعيد لمشاركته يدوياً عبر واتساب أو الطباعة.</li>
+        <li><strong>الإعلانات وبوابة الخدمات:</strong> تُحدّث قائمة المراكز والخدمات من جدول بيانات خارجي (CSV) مع دعم تثبيت المفضلة وحفظ نسخة مؤقتة محلياً.</li>
         <li><strong>الألعاب والتمارين الذهنية:</strong> تعمل جميع الألعاب محلياً دون اتصال إلزامي لدعم التركيز والذاكرة اليومية.</li>
-        <li><strong>تنبيه طبي مهم:</strong> التطبيق أداة متابعة وتوعية ولا يغني عن الطبيب أو الاتصال بالطوارئ عند ظهور أعراض خطيرة.</li>
+        <li><strong>تنبيه طبي مهم:</strong> التطبيق أداة متابعة وتنظيم ولا يغني عن الطبيب أو الاتصال بالطوارئ عند ظهور أعراض خطيرة.</li>
       </ul>
     </div>
-    <div class="row" style="justify-content:flex-end;margin-top:6px">
+    <div class="row">
+      <button class="btn" id="exportJsonBtn" type="button">نسخ JSON احتياطي</button>
+      <button class="btn" id="importJsonBtn" type="button">استعادة JSON</button>
       <button class="btn wa" id="supportWaBtn" type="button">تواصل مع الإدارة</button>
     </div>
   </dialog>
@@ -700,7 +825,8 @@
     const STORAGE = {
       checkin: "morafiqy_checkin_v1", bypass: "morafiqy_bypass_v1", companions: "morafiqy_companions_v1",
       readings: "morafiqy_readings_v1", symptoms: "morafiqy_symptoms_v1", emergency: "morafiqy_emergency_v1",
-      adsCache: "morafiqy_ads_cache_v2"
+      adsCache: "morafiqy_ads_cache_v2", meds: "morafiqy_meds_v1", tasks: "morafiqy_tasks_v1",
+      favAds: "morafiqy_fav_ads_v1", fontLarge: "morafiqy_font_large_v1", privacy: "morafiqy_privacy_v1"
     };
 
     const syncTopOffset = () => {
@@ -726,6 +852,23 @@
     };
     const loadJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    /* حجم الخط والخصوصية */
+    let fontLarge = localStorage.getItem(STORAGE.fontLarge) === "1";
+    let privacyHidden = localStorage.getItem(STORAGE.privacy) === "1";
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--font-scale", fontLarge ? "1.14" : "1");
+      fontSizeBtn.textContent = fontLarge ? "أ-" : "أ+";
+      syncTopOffset();
+    }
+    fontSizeBtn.onclick = () => { fontLarge = !fontLarge; localStorage.setItem(STORAGE.fontLarge, fontLarge ? "1" : "0"); applyFontScale(); };
+    function togglePrivacy() {
+      privacyHidden = !privacyHidden;
+      localStorage.setItem(STORAGE.privacy, privacyHidden ? "1" : "0");
+      renderSymptoms(); renderEmergency();
+    }
+    togglePrivacyTodayBtn.onclick = togglePrivacy;
+    togglePrivacyEmBtn.onclick = togglePrivacy;
 
     function switchSection(tabName) {
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
@@ -794,7 +937,7 @@
     const getTodaySymptoms = () => (loadJson(STORAGE.symptoms, {})[localDateKey(0)] || []);
     function renderSymptoms() {
       const selected = getTodaySymptoms();
-      symptomGrid.innerHTML = SYMPTOMS.map(s => `<button class="symptom-chip ${selected.includes(s.id) ? "active" : ""}" type="button" onclick="toggleSymptom('${s.id}')">${s.label}</button>`).join("");
+      symptomGrid.innerHTML = SYMPTOMS.map(s => `<button class="symptom-chip ${selected.includes(s.id) ? "active" : ""} ${privacyHidden ? "masked" : ""}" type="button" onclick="toggleSymptom('${s.id}')">${s.label}</button>`).join("");
       const urgent = SYMPTOMS.filter(s => s.urgent && selected.includes(s.id));
       symptomAlert.style.display = urgent.length ? "block" : "none";
       if (urgent.length) symptomAlert.textContent = `تنبيه: تم تسجيل (${urgent.map(x => x.label).join("، ")}). يُنصح بالتواصل السريع مع الطبيب أو المرافق.`;
@@ -803,6 +946,20 @@
       const all = loadJson(STORAGE.symptoms, {}), key = localDateKey(0), cur = new Set(all[key] || []);
       cur.has(id) ? cur.delete(id) : cur.add(id); all[key] = [...cur]; saveJson(STORAGE.symptoms, all);
       renderSymptoms(); renderDoctorReport();
+    };
+
+    /* أزرار + و - الكبيرة */
+    window.stepField = (id, delta) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const last = loadJson(STORAGE.readings, [])[0];
+      let val = Number(el.value);
+      if (!el.value) {
+        if (id === "sysInput") val = Number(last?.sys || 120);
+        else if (id === "diaInput") val = Number(last?.dia || 80);
+        else val = Number(last?.sugar || 100);
+      }
+      el.value = Math.max(0, val + delta);
     };
 
     const hasHealthReadingToday = () => loadJson(STORAGE.readings, []).some(r => r.date === localDateKey(0));
@@ -821,6 +978,18 @@
       const sym = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
       return `أنا بخير اليوم (${localDateKey(0)}) — السلسلة: ${ch?.streak || 0} يوم.${r ? ` ضغط: ${r.sys}/${r.dia}${r.sugar ? `، سكر: ${r.sugar}` : ""}` : ""}${sym.length ? ` | أعراض: ${sym.join("، ")}` : ""}`;
     }
+    function renderWeekProgress() {
+      const readings = loadJson(STORAGE.readings, []);
+      const dates = new Set(readings.map(r => r.date));
+      const ch = loadJson(STORAGE.checkin, null);
+      if (ch?.lastDate) dates.add(ch.lastDate);
+      let count = 0;
+      for (let i = 0; i < 7; i++) if (dates.has(localDateKey(-i))) count++;
+      const pct = Math.round((count / 7) * 100);
+      weekProgressLabel.textContent = `التزام آخر 7 أيام: ${count} / 7`;
+      weekProgressPct.textContent = `${pct}%`;
+      weekProgressFill.style.width = `${pct}%`;
+    }
     function renderCheckin() {
       const ch = loadJson(STORAGE.checkin, null), readings = loadJson(STORAGE.readings, []);
       const healthOk = hasHealthReadingToday() || isBypassedToday(), baseDone = isBaseCheckinDoneToday();
@@ -838,6 +1007,7 @@
       companionCheckinButtons.innerHTML = companions.length
         ? companions.map((c, i) => `<button class="comp-fine-btn" type="button" ${baseDone ? "" : "disabled"} onclick="sendCheckinToCompanion(${i})">أنا بخير ← ${c.name}</button>`).join("")
         : `<div style="font-size:0.86rem;color:var(--muted)">لا توجد أرقام مضافة بعد.</div>`;
+      renderWeekProgress();
     }
     bypassHealthGateBtn.onclick = () => { localStorage.setItem(STORAGE.bypass, localDateKey(0)); renderCheckin(); };
     window.sendCheckinToCompanion = (i) => {
@@ -847,6 +1017,70 @@
     };
     imFineBtn.onclick = () => { recordCheckinLocally(); autoSendNotice.textContent = "تم تفعيل أزرار المرافقين لليوم."; };
     copyCheckinBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildCheckinMessage()); alert("تم نسخ رسالة الاطمئنان."); } catch {} };
+    groupUpdateBtn.onclick = () => {
+      const tasks = loadJson(STORAGE.tasks, []).slice(0, 3).map(t => `${t.title} (${t.owner || "مرافق"})`).join("، ");
+      const msg = `${buildCheckinMessage()}${tasks ? `\nمواعيد/مهام: ${tasks}` : ""}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
+
+    /* جدول الأدوية والمخزون التنظيمي */
+    function renderMeds() {
+      const meds = loadJson(STORAGE.meds, []);
+      const today = localDateKey(0);
+      medsCountPill.textContent = `${meds.length} دواء`;
+      medsList.innerHTML = meds.length ? meds.map((m, i) => {
+        const takenToday = m.lastTaken === today;
+        const low = typeof m.stock === "number" && m.stock <= 5;
+        return `<div class="med-item">
+          <div>
+            <strong>${m.name}</strong> <span class="pill ${takenToday ? "ok" : ""}">${takenToday ? "أُخذ اليوم ✓" : (m.time || "وقت محدد")}</span>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:3px">${m.shape ? `الشكل: ${m.shape} | ` : ""}${typeof m.stock === "number" ? `المتبقي: ${m.stock} حبة` : "بدون عداد"}</div>
+          </div>
+          <div class="row" style="margin:0">
+            ${low ? `<span class="pill warn">مخزون منخفض</span>` : ""}
+            <button class="btn primary" type="button" onclick="takeMed(${i})">تم الأخذ</button>
+            <button class="btn danger" type="button" onclick="deleteMed(${i})">حذف</button>
+          </div>
+        </div>`;
+      }).join("") : `<div style="font-size:0.86rem;color:var(--muted);margin-top:8px">لم تُضف أدوية بعد.</div>`;
+    }
+    addMedBtn.onclick = () => {
+      const name = medName.value.trim();
+      if (!name) return alert("أدخل اسم الدواء.");
+      const stockRaw = medStock.value.trim();
+      const meds = loadJson(STORAGE.meds, []);
+      meds.push({ name, time: medTime.value.trim(), shape: medShape.value.trim(), stock: stockRaw ? Math.max(0, Number(stockRaw)) : null, lastTaken: "" });
+      saveJson(STORAGE.meds, meds);
+      medName.value = medTime.value = medShape.value = medStock.value = "";
+      renderMeds(); renderDoctorReport();
+    };
+    window.takeMed = (i) => {
+      const meds = loadJson(STORAGE.meds, []);
+      if (!meds[i]) return;
+      meds[i].lastTaken = localDateKey(0);
+      if (typeof meds[i].stock === "number") meds[i].stock = Math.max(0, meds[i].stock - 1);
+      saveJson(STORAGE.meds, meds); renderMeds(); renderDoctorReport();
+    };
+    window.deleteMed = (i) => { const meds = loadJson(STORAGE.meds, []); meds.splice(i, 1); saveJson(STORAGE.meds, meds); renderMeds(); renderDoctorReport(); };
+
+    /* المواعيد والمهام غير الطبية */
+    function renderTasks() {
+      const tasks = loadJson(STORAGE.tasks, []);
+      tasksList.innerHTML = tasks.length ? tasks.map((t, i) => `<div class="task-item">
+        <div><strong>${t.title}</strong> ${t.owner ? `<span class="pill">${t.owner}</span>` : ""}<div style="font-size:0.84rem;color:var(--muted)">${t.note || ""}</div></div>
+        <button class="btn danger" type="button" onclick="deleteTask(${i})">حذف</button>
+      </div>`).join("") : `<div style="font-size:0.86rem;color:var(--muted);margin-top:8px">لا توجد مواعيد أو مهام مسجلة.</div>`;
+    }
+    addTaskBtn.onclick = () => {
+      const title = taskTitle.value.trim();
+      if (!title) return alert("أدخل عنوان المهمة أو الموعد.");
+      const tasks = loadJson(STORAGE.tasks, []);
+      tasks.unshift({ title, owner: taskOwner.value.trim(), note: taskNote.value.trim() });
+      saveJson(STORAGE.tasks, tasks);
+      taskTitle.value = taskOwner.value = taskNote.value = "";
+      renderTasks(); renderDoctorReport();
+    };
+    window.deleteTask = (i) => { const tasks = loadJson(STORAGE.tasks, []); tasks.splice(i, 1); saveJson(STORAGE.tasks, tasks); renderTasks(); renderDoctorReport(); };
 
     function renderCompanions() {
       const list = loadJson(STORAGE.companions, []);
@@ -877,9 +1111,22 @@
 
     function buildDoctorReport() {
       const em = loadJson(STORAGE.emergency, {}), ch = loadJson(STORAGE.checkin, null), list = loadJson(STORAGE.readings, []), last7 = list.slice(0, 7);
+      const meds = loadJson(STORAGE.meds, []), tasks = loadJson(STORAGE.tasks, []);
       const sym = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
       const avg = last7.length ? `${Math.round(last7.reduce((a,b)=>a+Number(b.sys||0),0)/last7.length)}/${Math.round(last7.reduce((a,b)=>a+Number(b.dia||0),0)/last7.length)}` : "لا توجد قراءات";
-      return ["تقرير الطبيب — مرافقي الصحي", `التاريخ: ${localDateKey(0)}`, `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`, `الطبيب: ${em.doctorName || "—"}`, `الحالة/الأدوية: ${em.conditions || "—"}`, `العنوان: ${em.location || "—"}`, `أعراض اليوم: ${sym.length ? sym.join("، ") : "لا يوجد"}`, `السلسلة: ${ch?.streak || 0} يوم`, `متوسط آخر 7 قراءات: ${avg}`, ...last7.map(r => `- ${r.date}: ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`)].join("\n");
+      return [
+        "تقرير الطبيب — مرافقي الصحي",
+        `التاريخ: ${localDateKey(0)}`,
+        `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`,
+        `الطبيب: ${em.doctorName || "—"}`,
+        `الحالة/الأدوية: ${em.conditions || "—"}`,
+        `العنوان: ${em.location || "—"}`,
+        `أعراض اليوم: ${sym.length ? sym.join("، ") : "لا يوجد"}`,
+        `السلسلة: ${ch?.streak || 0} يوم | متوسط آخر 7 قراءات: ${avg}`,
+        meds.length ? "الأدوية المسجلة: " + meds.map(m => `${m.name}${typeof m.stock === "number" ? ` (${m.stock} حبة)` : ""}`).join("، ") : "الأدوية المسجلة: لا يوجد",
+        tasks.length ? "المواعيد/المهام: " + tasks.map(t => `${t.title}${t.owner ? ` [${t.owner}]` : ""}`).join("، ") : "المواعيد/المهام: لا يوجد",
+        ...last7.map(r => `- ${r.date}: ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`)
+      ].join("\n");
     }
     function renderDoctorReport() {
       const em = loadJson(STORAGE.emergency, {});
@@ -891,17 +1138,29 @@
     waReportBtn.onclick = () => { const p = loadJson(STORAGE.companions, [])[0]?.phone || ""; window.open(p ? `https://wa.me/${p}?text=${encodeURIComponent(buildDoctorReport())}` : `https://wa.me/?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener"); };
     printReportBtn.onclick = () => window.print();
 
-    function sendSosToPhone(raw, label) {
+    function getGeoTextIfEnabled() {
+      return new Promise((resolve) => {
+        if (!attachGpsCheck.checked || !navigator.geolocation) return resolve("");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve(` | الموقع: https://maps.google.com/?q=${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`),
+          () => resolve(""),
+          { timeout: 4000 }
+        );
+      });
+    }
+    async function sendSosToPhone(raw, label) {
       const p = extractPhone(raw); if (!p) return alert(`لا يوجد رقم لـ ${label}.`);
       const em = loadJson(STORAGE.emergency, {});
-      window.open(`https://wa.me/${p}?text=${encodeURIComponent(`🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}`)}`, "_blank", "noopener");
+      const geo = await getGeoTextIfEnabled();
+      window.open(`https://wa.me/${p}?text=${encodeURIComponent(`🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}${geo}`)}`, "_blank", "noopener");
     }
     sosDoctorBtn.onclick = () => sendSosToPhone(loadJson(STORAGE.emergency, {}).doctorPhone, "الطبيب");
     sosCompanionBtn.onclick = () => { const c = loadJson(STORAGE.companions, [])[0]; if (!c) return alert("أضف مرافقاً أولاً."); sendSosToPhone(c.phone, c.name); };
     function renderEmergency() {
       const em = loadJson(STORAGE.emergency, {});
       emName.value = em.name || ""; emAge.value = em.age || ""; emBlood.value = em.blood || ""; emDoctorName.value = em.doctorName || ""; emDoctorPhone.value = em.doctorPhone || ""; emConditions.value = em.conditions || ""; emLocation.value = em.location || "";
-      patientCardPreview.innerHTML = `<strong>${em.name || "لم يُحدَّد اسم المريض"}</strong><div class="patient-meta"><div><strong>العمر:</strong> ${em.age || "—"}</div><div><strong>فصيلة الدم:</strong> ${em.blood || "—"}</div><div><strong>الطبيب:</strong> ${em.doctorName || "—"} (${em.doctorPhone || "—"})</div><div><strong>العنوان:</strong> ${em.location || "—"}</div></div><div style="margin-top:8px;font-size:0.9rem"><strong>الحالة/الأدوية:</strong> ${em.conditions || "—"}</div>`;
+      const cls = privacyHidden ? "masked" : "";
+      patientCardPreview.innerHTML = `<strong class="${cls}">${em.name || "لم يُحدَّد اسم المريض"}</strong><div class="patient-meta ${cls}"><div><strong>العمر:</strong> ${em.age || "—"}</div><div><strong>فصيلة الدم:</strong> ${em.blood || "—"}</div><div><strong>الطبيب:</strong> ${em.doctorName || "—"} (${em.doctorPhone || "—"})</div><div><strong>العنوان:</strong> ${em.location || "—"}</div></div><div class="${cls}" style="margin-top:8px;font-size:0.9rem"><strong>الحالة/الأدوية:</strong> ${em.conditions || "—"}</div>`;
       const p = extractPhone(em.doctorPhone); callDoctorLink.href = p ? `tel:+${p}` : "#"; callDoctorLink.style.display = p ? "inline-flex" : "none";
       sosExtraCompanions.innerHTML = loadJson(STORAGE.companions, []).slice(1).map((c, i) => `<button class="btn danger" type="button" onclick="sendSosToCompanionIndex(${i+1})">🚨 طوارئ ← ${c.name}</button>`).join("");
     }
@@ -941,17 +1200,14 @@
       if (scrPicked.length >= scrItem.word.length) return;
       const tile = scrTiles.find(t => t.id === id);
       if (!tile || tile.used) return;
-      tile.used = true;
-      scrPicked.push(id);
-      renderScramble();
+      tile.used = true; scrPicked.push(id); renderScramble();
     };
     window.unpickTile = (slotIdx) => {
       const tileId = scrPicked[slotIdx];
       if (tileId === undefined) return;
       const tile = scrTiles.find(t => t.id === tileId);
       if (tile) tile.used = false;
-      scrPicked.splice(slotIdx, 1);
-      renderScramble();
+      scrPicked.splice(slotIdx, 1); renderScramble();
     };
     clearScrambleBtn.onclick = () => { scrTiles.forEach(t => t.used = false); scrPicked = []; scrambleFeedback.textContent = ""; renderScramble(); };
     checkScrambleBtn.onclick = () => {
@@ -979,42 +1235,26 @@
       setTimeout(() => el.classList.remove("lit"), ms);
     }
     function playSimonSequence() {
-      simonPlaying = true;
-      simonStep = 0;
+      simonPlaying = true; simonStep = 0;
       simonStatus.textContent = `راقب التسلسل (المستوى ${simonSeq.length})...`;
       simonSeq.forEach((padId, i) => {
         setTimeout(() => {
           flashPad(padId, 380);
-          if (i === simonSeq.length - 1) {
-            setTimeout(() => {
-              simonPlaying = false;
-              simonStatus.textContent = "دورك الآن: أعد الضغط على الألوان بنفس الترتيب.";
-            }, 460);
-          }
+          if (i === simonSeq.length - 1) setTimeout(() => { simonPlaying = false; simonStatus.textContent = "دورك الآن: أعد الضغط على الألوان بنفس الترتيب."; }, 460);
         }, (i + 1) * 620);
       });
     }
     window.pressSimon = (id) => {
       if (simonPlaying || !simonSeq.length) return;
       flashPad(id, 220);
-      if (simonSeq[simonStep] !== id) {
-        simonStatus.textContent = `انتهت الجولة عند المستوى ${simonSeq.length}. اضغط «بدء جولة جديدة».`;
-        simonSeq = [];
-        return;
-      }
+      if (simonSeq[simonStep] !== id) { simonStatus.textContent = `انتهت الجولة عند المستوى ${simonSeq.length}. اضغط «بدء جولة جديدة».`; simonSeq = []; return; }
       simonStep++;
       if (simonStep === simonSeq.length) {
         simonStatus.textContent = `أحسنت! اجتزت المستوى ${simonSeq.length}...`;
-        setTimeout(() => {
-          simonSeq.push(Math.floor(Math.random() * SIMON_PADS.length));
-          playSimonSequence();
-        }, 700);
+        setTimeout(() => { simonSeq.push(Math.floor(Math.random() * SIMON_PADS.length)); playSimonSequence(); }, 700);
       }
     };
-    startSimonBtn.onclick = () => {
-      simonSeq = [Math.floor(Math.random() * SIMON_PADS.length), Math.floor(Math.random() * SIMON_PADS.length)];
-      playSimonSequence();
-    };
+    startSimonBtn.onclick = () => { simonSeq = [Math.floor(Math.random() * SIMON_PADS.length), Math.floor(Math.random() * SIMON_PADS.length)]; playSimonSequence(); };
 
     const LOGIC_QS = [
       { q: "أكمل المتتالية: 110 ، 115 ، 120 ، 125 ، ؟", opts: ["128","130","135"], ans: "130", hint: "الزيادة ثابتة بمقدار 5." },
@@ -1040,7 +1280,15 @@
     };
     resetPairsBtn.onclick = initPairs;
 
+    /* بوابة الإعلانات مع تثبيت المفضلة */
     let allActiveAds = [], currentAdObj = null, barTimer = null, barIdx = 0;
+    function getFavAds() { return new Set(loadJson(STORAGE.favAds, [])); }
+    window.toggleFavAd = (title) => {
+      const s = getFavAds();
+      s.has(title) ? s.delete(title) : s.add(title);
+      saveJson(STORAGE.favAds, [...s]);
+      renderPortalList();
+    };
     function populateCategorySelect() {
       const prev = portalCategorySelect.value || "الكل";
       const cats = ["الكل", ...new Set(allActiveAds.map(r => detectCategory(r)))];
@@ -1049,13 +1297,22 @@
     }
     function renderPortalList() {
       const q = (portalSearchInput.value || "").trim().toLowerCase(), cat = portalCategorySelect.value || "الكل";
-      const items = allActiveAds.map((r, i) => ({ ...r, idx: i, cat: detectCategory(r) })).filter(item => {
-        if (cat !== "الكل" && item.cat !== cat) return false;
-        if (q && !`${item.title} ${item.cat} ${item.address} ${item.hours} ${item.notes} ${item.url}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const favs = getFavAds();
+      const items = allActiveAds.map((r, i) => ({ ...r, idx: i, cat: detectCategory(r), isFav: favs.has(r.title) }))
+        .filter(item => {
+          if (cat !== "الكل" && item.cat !== cat) return false;
+          if (q && !`${item.title} ${item.cat} ${item.address} ${item.hours} ${item.notes} ${item.url}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => Number(b.isFav) - Number(a.isFav));
       portalList.innerHTML = items.length
-        ? items.map(r => `<div class="portal-item"><div><strong>${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تفاصيل</button></div>`).join("")
+        ? items.map(r => `<div class="portal-item ${r.isFav ? "fav" : ""}">
+            <div><strong>${r.isFav ? "⭐ " : ""}${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div>
+            <div class="row" style="margin:0">
+              <button class="btn ${r.isFav ? "fav-on" : ""}" type="button" onclick="toggleFavAd('${r.title.replace(/'/g, "\\'")}')">${r.isFav ? "مثبّت" : "تثبيت"}</button>
+              <button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تفاصيل</button>
+            </div>
+          </div>`).join("")
         : `<div style="color:var(--muted);font-size:0.94rem">لا توجد نتائج مطابقة.</div>`;
     }
     window.openPortalAd = (idx) => { if (allActiveAds[idx]) openContactDialog(allActiveAds[idx]); };
@@ -1086,13 +1343,40 @@
       if (Array.isArray(cached) && cached.length) applyAds(cached);
       try { const res = await fetch(ADS_CSV_URL, { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); const rows = parseAdsCsv(await res.text()); saveJson(STORAGE.adsCache, rows); applyAds(rows); } catch {}
     }
+
+    /* نسخ واستعادة JSON محلياً داخل عن التطبيق */
+    exportJsonBtn.onclick = async () => {
+      const bundle = JSON.stringify({
+        readings: loadJson(STORAGE.readings, []), symptoms: loadJson(STORAGE.symptoms, {}),
+        emergency: loadJson(STORAGE.emergency, {}), companions: loadJson(STORAGE.companions, []),
+        meds: loadJson(STORAGE.meds, []), tasks: loadJson(STORAGE.tasks, [])
+      }, null, 2);
+      try { await navigator.clipboard.writeText(bundle); alert("تم نسخ النسخة الاحتياطية (JSON)."); } catch { prompt("انسخ JSON:", bundle); }
+    };
+    importJsonBtn.onclick = () => {
+      const raw = prompt("الصق نص JSON الاحتياطي هنا:");
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        if (d.readings) saveJson(STORAGE.readings, d.readings);
+        if (d.symptoms) saveJson(STORAGE.symptoms, d.symptoms);
+        if (d.emergency) saveJson(STORAGE.emergency, d.emergency);
+        if (d.companions) saveJson(STORAGE.companions, d.companions);
+        if (d.meds) saveJson(STORAGE.meds, d.meds);
+        if (d.tasks) saveJson(STORAGE.tasks, d.tasks);
+        renderSymptoms(); renderMeds(); renderTasks(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport();
+        alert("تمت الاستعادة بنجاح.");
+      } catch { alert("صيغة JSON غير صحيحة."); }
+    };
+
     refreshAdsBtn.onclick = loadAds;
     advertiseBtn.onclick = () => openContactDialog({ title: "إدارة مرافقي الصحي", category: "إدارة التطبيق", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     supportWaBtn.onclick = () => openContactDialog({ title: "دعم مرافقي الصحي", category: "إدارة التطبيق", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     legalBtn.onclick = () => legalDialog.showModal();
     closeLegalBtn.onclick = () => legalDialog.close();
 
-    renderSymptoms(); initScramble(); renderSimonPads(); renderLogic(); initPairs(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); loadAds(); syncTopOffset();
+    applyFontScale();
+    renderSymptoms(); renderMeds(); renderTasks(); initScramble(); renderSimonPads(); renderLogic(); initPairs(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); loadAds(); syncTopOffset();
   </script>
 </body>
 </html>
