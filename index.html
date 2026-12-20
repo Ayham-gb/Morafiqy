@@ -34,9 +34,11 @@
       padding-bottom: 138px;
     }
     .top-sticky {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 25;
+      left: 0;
+      right: 0;
+      z-index: 40;
       background: var(--card);
       box-shadow: 0 4px 16px rgba(15, 32, 39, 0.08);
       width: 100%;
@@ -127,7 +129,7 @@
       border-color: var(--brand);
       box-shadow: 0 3px 10px rgba(13, 92, 99, 0.22);
     }
-    main { max-width: 980px; margin: 16px auto; padding: 0 14px; width: 100%; }
+    main { max-width: 980px; margin: 0 auto; padding: 195px 14px 16px; width: 100%; }
     section { display: none; }
     section.active { display: block; }
     .card {
@@ -313,57 +315,59 @@
       line-height: 1.65;
       margin-top: 10px;
     }
-    .cw-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: start; }
-    .cw-active-q {
-      background: #e6f4f1;
-      border: 1px solid #b6ddd8;
-      color: var(--brand);
-      padding: 11px 13px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      font-weight: 800;
-      font-size: 0.96rem;
-    }
-    .cw-clues {
-      background: #f4f8fa;
-      border: 1px solid var(--line);
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.75;
-    }
-    .cw-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      max-width: 420px;
-      margin: 0 auto 10px;
-      direction: rtl;
-    }
-    .cw-cell {
-      position: relative;
-      aspect-ratio: 1;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      background: #fff;
-      cursor: pointer;
+    .scramble-slots, .scramble-pool {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .letter-slot, .letter-tile {
+      min-width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      user-select: none;
+      cursor: pointer;
     }
-    .cw-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
-    .cw-cell .num { position: absolute; top: 2px; right: 4px; font-size: 0.64rem; color: var(--muted); font-weight: 700; line-height: 1; }
-    .cw-cell.word-hl { background: #e0f2fe; border-color: #7dd3fc; }
-    .cw-cell.active { background: #bae6fd; outline: 3px solid var(--brand); }
-    .cw-cell.ok { background: #dcfce7; border-color: var(--ok); }
-    .cw-cell.wrong { background: #fee2e2; border-color: var(--danger); }
-    .keypad { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 10px; }
-    .keypad button {
-      min-width: 39px; height: 39px; padding: 0 7px; border-radius: 9px;
-      border: 1px solid var(--line); background: #f4f8fa; font-weight: 800; font-size: 0.98rem; cursor: pointer;
+    .letter-slot {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      color: var(--brand);
+    }
+    .letter-slot.filled { border-style: solid; border-color: var(--brand); background: #e6f4f1; }
+    .letter-tile {
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15, 32, 39, 0.06);
+    }
+    .letter-tile:disabled { opacity: 0.35; cursor: not-allowed; }
+    .simon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 12px auto 0;
+    }
+    .simon-pad {
+      height: 86px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+    }
+    .simon-pad.lit {
+      opacity: 1;
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px rgba(15, 32, 39, 0.22);
     }
     .pairs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .pair-card {
@@ -421,18 +425,25 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-    dialog.compact-dialog { max-width: 380px; padding: 15px 16px; border-radius: 16px; }
+    dialog.compact-dialog { max-width: 440px; padding: 16px 18px; border-radius: 16px; }
     .detail-box {
       background: #f4f8fa; border: 1px solid var(--line);
       border-radius: 12px; padding: 13px; line-height: 1.8; font-size: 0.94rem; margin: 12px 0;
     }
+    .about-list {
+      margin: 0;
+      padding-right: 18px;
+      line-height: 1.85;
+      font-size: 0.9rem;
+    }
+    .about-list li { margin-bottom: 6px; }
     @media print {
       .top-sticky, .footer-wrap, .no-print { display: none !important; }
       section { display: block !important; }
       .card { box-shadow: none; border: 1px solid #000; }
     }
     @media (max-width: 720px) {
-      .cw-layout, .portal-toolbar, .grid-2 { grid-template-columns: 1fr; }
+      .portal-toolbar, .grid-2 { grid-template-columns: 1fr; }
       .brand-logo { font-size: 1.24rem; }
       nav { justify-content: center; }
       .header-actions { justify-content: center; }
@@ -507,7 +518,6 @@
         </div>
         <div class="row">
           <button class="btn" id="copyCheckinBtn" type="button">نسخ رسالة الاطمئنان</button>
-          <button class="btn" id="exportDataBtn" type="button">نسخ بياناتي الاحتياطية</button>
         </div>
       </div>
 
@@ -561,28 +571,26 @@
     <section id="tab-games">
       <div class="card">
         <div class="top-row">
-          <strong>كلمات متقاطعة متشابكة (7×7)</strong>
-          <div class="row" style="margin:0">
-            <button class="btn" id="cwDirBtn" type="button">الاتجاه: أفقي</button>
-            <button class="btn primary" id="newCrosswordBtn" type="button">شبكة جديدة</button>
-          </div>
+          <strong>لعبة ترتيب الحروف الصحية</strong>
+          <button class="btn primary" id="nextScrambleBtn" type="button">كلمة جديدة</button>
         </div>
-        <p style="color:var(--muted);margin:6px 0 10px;font-size:0.88rem" id="cwMeta"></p>
-        <div class="cw-active-q" id="cwActiveQ">اختر خانة لبدء الحل.</div>
-        <div class="cw-layout">
-          <div>
-            <div class="cw-grid" id="cwGrid"></div>
-            <div class="keypad" id="cwKeypad"></div>
-            <div class="row">
-              <button class="btn" id="cwHintBtn" type="button">تلميح للخانة</button>
-              <button class="btn primary" id="cwCheckBtn" type="button">تحقق من الشبكة</button>
-              <button class="btn" id="cwClearBtn" type="button">مسح الشبكة</button>
-              <button class="btn" id="cwRevealBtn" type="button">إظهار الحل</button>
-              <button class="btn danger" id="cwResetHistoryBtn" type="button">تصفير السجل</button>
-            </div>
-          </div>
-          <div class="cw-clues" id="cwClues"></div>
+        <div id="scrambleHint" style="margin-top:10px;color:var(--muted);font-size:0.94rem;font-weight:700"></div>
+        <div class="scramble-slots" id="scrambleSlots"></div>
+        <div class="scramble-pool" id="scramblePool"></div>
+        <div class="row">
+          <button class="btn" id="clearScrambleBtn" type="button">مسح المحاولة</button>
+          <button class="btn primary" id="checkScrambleBtn" type="button">تحقق</button>
         </div>
+        <div id="scrambleFeedback" style="margin-top:8px;font-size:0.92rem;font-weight:700;color:var(--brand)"></div>
+      </div>
+
+      <div class="card">
+        <div class="top-row">
+          <strong>لعبة الذاكرة البصرية بالألوان</strong>
+          <button class="btn primary" id="startSimonBtn" type="button">بدء جولة جديدة</button>
+        </div>
+        <div id="simonStatus" style="margin-top:10px;font-size:0.94rem;font-weight:700;color:var(--muted)">اضغط «بدء جولة جديدة» لمشاهدة التسلسل ثم إعادته.</div>
+        <div class="simon-grid" id="simonGrid"></div>
       </div>
 
       <div class="card">
@@ -670,10 +678,14 @@
       <strong style="color:var(--brand)">عن التطبيق</strong>
       <button class="btn" id="closeLegalBtn" type="button">✕</button>
     </div>
-    <div class="detail-box" style="margin:10px 0;font-size:0.88rem;line-height:1.7">
-      <div>• بياناتك محفوظة محلياً على جهازك.</div>
-      <div>• الإعلانات تُحدّث من جدول خارجي.</div>
-      <div>• أداة متابعة ولا تغني عن الطبيب أو الطوارئ.</div>
+    <div class="detail-box" style="margin:10px 0">
+      <ul class="about-list">
+        <li><strong>التخزين والخصوصية:</strong> تُحفظ القراءات والأعراض وبيانات المريض والمرافقين محلياً في ذاكرة جهازك فقط، ولا تُرفع إلى خادم خاص بالتطبيق.</li>
+        <li><strong>الاطمئنان وتقرير الطبيب:</strong> يتيح التطبيق تسجيل «أنا بخير» وتحضير تقرير ملخص للضغط والسكر والأعراض لمشاركته يدوياً عبر واتساب أو الطباعة.</li>
+        <li><strong>الإعلانات وبوابة الخدمات:</strong> تُحدّث قائمة المراكز والخدمات من جدول بيانات خارجي (CSV) مع حفظ نسخة مؤقتة محلياً لتقليل الانتظار.</li>
+        <li><strong>الألعاب والتمارين الذهنية:</strong> تعمل جميع الألعاب محلياً دون اتصال إلزامي لدعم التركيز والذاكرة اليومية.</li>
+        <li><strong>تنبيه طبي مهم:</strong> التطبيق أداة متابعة وتوعية ولا يغني عن الطبيب أو الاتصال بالطوارئ عند ظهور أعراض خطيرة.</li>
+      </ul>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:6px">
       <button class="btn wa" id="supportWaBtn" type="button">تواصل مع الإدارة</button>
@@ -688,8 +700,16 @@
     const STORAGE = {
       checkin: "morafiqy_checkin_v1", bypass: "morafiqy_bypass_v1", companions: "morafiqy_companions_v1",
       readings: "morafiqy_readings_v1", symptoms: "morafiqy_symptoms_v1", emergency: "morafiqy_emergency_v1",
-      playedCw: "morafiqy_played_cw_v5", adsCache: "morafiqy_ads_cache_v2"
+      adsCache: "morafiqy_ads_cache_v2"
     };
+
+    const syncTopOffset = () => {
+      const top = document.querySelector(".top-sticky");
+      const main = document.querySelector("main");
+      if (top && main) main.style.paddingTop = (top.offsetHeight + 16) + "px";
+    };
+    window.addEventListener("load", syncTopOffset);
+    window.addEventListener("resize", syncTopOffset);
 
     const SYMPTOMS = [
       { id: "dizziness", label: "دوخة", urgent: true },
@@ -698,37 +718,6 @@
       { id: "headache", label: "صداع", urgent: false },
       { id: "fatigue", label: "إرهاق عام", urgent: false },
       { id: "nausea", label: "غثيان", urgent: false }
-    ];
-
-    // شبكات 7x7 متقاطعة ومختبرة حرفاً بحرف (بدون أي تعارض)
-    // الشبكة 1:
-    // (1,1) ق (1,2) ل (1,3) ب   [قلب]
-    // (1,1) ق (2,1) ط (3,1) ر   [قطر]
-    // (3,1) ر (3,2) ا (3,3) س   [راس] -> تقاطع (3,1) مع قطر
-    // (1,3) ب (2,3) ر (3,3) س (4,3) م ... لا، نستخدم:
-    const CW_BANK_7 = [
-      {
-        id: "c7_v1",
-        words: [
-          { n: 1, dir: "across", r: 1, c: 1, word: "قلب", clue: "عضو يضخ الدم إلى أنحاء الجسم" },
-          { n: 1, dir: "down",   r: 1, c: 1, word: "قمر", clue: "يظهر ليلاً في السماء" },
-          { n: 2, dir: "down",   r: 1, c: 3, word: "برر", clue: "وفاء بالعهد أو إحسان" },
-          { n: 3, dir: "across", r: 3, c: 1, word: "رمل", clue: "حبيبات ناعمة في الصحراء والشاطئ" },
-          { n: 4, dir: "down",   r: 3, c: 2, word: "ماء", clue: "سائل ضروري لترطيب الجسم" },
-          { n: 5, dir: "across", r: 5, c: 2, word: "أمل", clue: "تفاؤل وثقة بالشفاء" }
-        ]
-      },
-      {
-        id: "c7_v2",
-        words: [
-          { n: 1, dir: "across", r: 1, c: 2, word: "نور", clue: "ضوء يبدد الظلام" },
-          { n: 1, dir: "down",   r: 1, c: 2, word: "ندى", clue: "قطرات ماء تظهر صباحاً" },
-          { n: 2, dir: "down",   r: 1, c: 4, word: "رطب", clue: "مبلل أو طري" },
-          { n: 3, dir: "across", r: 3, c: 2, word: "دواء", clue: "علاج يُؤخذ بإشراف الطبيب" },
-          { n: 4, dir: "down",   r: 3, c: 3, word: "ودد", clue: "محبة ومودة بين الناس" },
-          { n: 5, dir: "across", r: 5, c: 1, word: "صحة", clue: "سلامة الجسم والعافية" }
-        ]
-      }
     ];
 
     const localDateKey = (offsetDays = 0) => {
@@ -744,6 +733,7 @@
       if (tabName === "report") renderDoctorReport();
       if (tabName === "emergency") renderEmergency();
       if (tabName === "portal") { populateCategorySelect(); renderPortalList(); }
+      syncTopOffset();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => switchSection(btn.dataset.tab)));
@@ -857,10 +847,6 @@
     };
     imFineBtn.onclick = () => { recordCheckinLocally(); autoSendNotice.textContent = "تم تفعيل أزرار المرافقين لليوم."; };
     copyCheckinBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildCheckinMessage()); alert("تم نسخ رسالة الاطمئنان."); } catch {} };
-    exportDataBtn.onclick = async () => {
-      const bundle = JSON.stringify({ readings: loadJson(STORAGE.readings, []), symptoms: loadJson(STORAGE.symptoms, {}), emergency: loadJson(STORAGE.emergency, {}), companions: loadJson(STORAGE.companions, []) }, null, 2);
-      try { await navigator.clipboard.writeText(bundle); alert("تم نسخ نسخة احتياطية."); } catch { alert(bundle); }
-    };
 
     function renderCompanions() {
       const list = loadJson(STORAGE.companions, []);
@@ -922,109 +908,112 @@
     window.sendSosToCompanionIndex = (i) => { const c = loadJson(STORAGE.companions, [])[i]; if (c) sendSosToPhone(c.phone, c.name); };
     saveEmergencyBtn.onclick = () => { saveJson(STORAGE.emergency, { name: emName.value.trim(), age: emAge.value.trim(), blood: emBlood.value.trim(), doctorName: emDoctorName.value.trim(), doctorPhone: extractPhone(emDoctorPhone.value), conditions: emConditions.value.trim(), location: emLocation.value.trim() }); renderEmergency(); renderDoctorReport(); alert("تم حفظ بطاقة المريض."); };
 
-    const CLEAN_KEYS = "ابتثجحخدذرزسشصضطظعغفقكلمنهويء".split("");
-    const normAr = (ch) => ["أ","إ","آ"].includes(ch) ? "ا" : ch === "ى" ? "ي" : ch === "ة" ? "ه" : ch;
-    let cwPuzzle = null, cwSolution = [], cwUser = [], cwMarks = {}, cwSel = null, cwDir = "across", cwWordCells = [], cwBuilt = null;
+    /* لعبة ترتيب الحروف الصحية */
+    const SCRAMBLE_WORDS = [
+      { word: "صحة", hint: "تلميح: سلامة الجسم والعافية" },
+      { word: "دواء", hint: "تلميح: يُؤخذ بوصفة أو إشراف الطبيب" },
+      { word: "راحة", hint: "تلميح: يحتاجها الجسم بعد الجهد" },
+      { word: "قلب", hint: "تلميح: عضو يضخ الدم في الجسم" },
+      { word: "نوم", hint: "تلميح: ضروري لتجديد النشاط ليلاً" },
+      { word: "ماء", hint: "تلميح: أساس ترطيب الجسم يومياً" }
+    ];
+    let scrItem = null, scrTiles = [], scrPicked = [];
+    function initScramble() {
+      scrItem = SCRAMBLE_WORDS[Math.floor(Math.random() * SCRAMBLE_WORDS.length)];
+      const chars = scrItem.word.split("");
+      let shuffled = [...chars].sort(() => Math.random() - 0.5);
+      if (shuffled.join("") === scrItem.word && chars.length > 1) shuffled.reverse();
+      scrTiles = shuffled.map((ch, idx) => ({ id: idx, ch, used: false }));
+      scrPicked = [];
+      scrambleFeedback.textContent = "";
+      renderScramble();
+    }
+    function renderScramble() {
+      scrambleHint.textContent = `${scrItem.hint} (${scrItem.word.length} أحرف)`;
+      scrambleSlots.innerHTML = Array.from({ length: scrItem.word.length }, (_, i) => {
+        const tileId = scrPicked[i];
+        const tile = scrTiles.find(t => t.id === tileId);
+        return `<button class="letter-slot ${tile ? "filled" : ""}" type="button" onclick="unpickTile(${i})">${tile ? tile.ch : ""}</button>`;
+      }).join("");
+      scramblePool.innerHTML = scrTiles.map(t => `<button class="letter-tile" type="button" ${t.used ? "disabled" : ""} onclick="pickTile(${t.id})">${t.ch}</button>`).join("");
+    }
+    window.pickTile = (id) => {
+      if (scrPicked.length >= scrItem.word.length) return;
+      const tile = scrTiles.find(t => t.id === id);
+      if (!tile || tile.used) return;
+      tile.used = true;
+      scrPicked.push(id);
+      renderScramble();
+    };
+    window.unpickTile = (slotIdx) => {
+      const tileId = scrPicked[slotIdx];
+      if (tileId === undefined) return;
+      const tile = scrTiles.find(t => t.id === tileId);
+      if (tile) tile.used = false;
+      scrPicked.splice(slotIdx, 1);
+      renderScramble();
+    };
+    clearScrambleBtn.onclick = () => { scrTiles.forEach(t => t.used = false); scrPicked = []; scrambleFeedback.textContent = ""; renderScramble(); };
+    checkScrambleBtn.onclick = () => {
+      const guess = scrPicked.map(id => scrTiles.find(t => t.id === id)?.ch || "").join("");
+      if (guess.length < scrItem.word.length) return scrambleFeedback.textContent = "أكمل جميع الحروف أولاً.";
+      scrambleFeedback.textContent = guess === scrItem.word ? `ممتاز! الكلمة الصحيحة هي «${scrItem.word}».` : "ليست مطابقة — جرّب إعادة الترتيب.";
+    };
+    nextScrambleBtn.onclick = initScramble;
 
-    function buildPuzzleMatrix(p) {
-      const mat = Array.from({ length: 7 }, () => Array(7).fill("")), nums = {}, cellWords = {}, conflicts = [];
-      p.words.forEach(w => {
-        nums[`${w.r},${w.c}`] = w.n;
-        for (let i = 0; i < w.word.length; i++) {
-          const r = w.dir === "down" ? w.r + i : w.r, c = w.dir === "across" ? w.c + i : w.c;
-          const ch = normAr(w.word[i]);
-          if (mat[r][c] && mat[r][c] !== ch) {
-            conflicts.push(`(${r},${c}): ${mat[r][c]} ≠ ${ch}`);
-          } else {
-            mat[r][c] = ch;
+    /* لعبة الذاكرة البصرية بالألوان */
+    const SIMON_PADS = [
+      { id: 0, label: "أخضر", color: "#15803d" },
+      { id: 1, label: "أزرق", color: "#1d4ed8" },
+      { id: 2, label: "عنابي", color: "#b91c1c" },
+      { id: 3, label: "برتقالي", color: "#d97706" }
+    ];
+    let simonSeq = [], simonStep = 0, simonPlaying = false;
+    function renderSimonPads() {
+      simonGrid.innerHTML = SIMON_PADS.map(p => `<button class="simon-pad" id="simonPad${p.id}" style="background:${p.color}" type="button" onclick="pressSimon(${p.id})">${p.label}</button>`).join("");
+    }
+    function flashPad(id, ms = 420) {
+      const el = document.getElementById("simonPad" + id);
+      if (!el) return;
+      el.classList.add("lit");
+      setTimeout(() => el.classList.remove("lit"), ms);
+    }
+    function playSimonSequence() {
+      simonPlaying = true;
+      simonStep = 0;
+      simonStatus.textContent = `راقب التسلسل (المستوى ${simonSeq.length})...`;
+      simonSeq.forEach((padId, i) => {
+        setTimeout(() => {
+          flashPad(padId, 380);
+          if (i === simonSeq.length - 1) {
+            setTimeout(() => {
+              simonPlaying = false;
+              simonStatus.textContent = "دورك الآن: أعد الضغط على الألوان بنفس الترتيب.";
+            }, 460);
           }
-          const k = `${r},${c}`;
-          cellWords[k] = cellWords[k] || {};
-          cellWords[k][w.dir] = w;
-        }
+        }, (i + 1) * 620);
       });
-      return { mat, nums, cellWords, conflicts };
     }
-    function pickCrossword7() {
-      let played = loadJson(STORAGE.playedCw, []), pool = CW_BANK_7.filter(p => !played.includes(p.id));
-      if (!pool.length) { played = []; pool = CW_BANK_7; }
-      const p = pool[Math.floor(Math.random() * pool.length)]; played.push(p.id); saveJson(STORAGE.playedCw, played);
-      cwPuzzle = p; cwBuilt = buildPuzzleMatrix(p); cwSolution = cwBuilt.mat;
-      cwUser = cwSolution.map(r => r.map(c => c ? "" : null));
-      cwMarks = {}; cwDir = "across"; cwSel = { r: p.words[0].r, c: p.words[0].c };
-      renderCw7();
-    }
-    function getActiveWordObj() {
-      if (!cwPuzzle || !cwSel || !cwBuilt) return null;
-      const entry = cwBuilt.cellWords[`${cwSel.r},${cwSel.c}`];
-      return entry ? (entry[cwDir] || entry.across || entry.down || null) : null;
-    }
-    function setLetter7(ch) {
-      if (!cwPuzzle || !cwSel) return; const { r, c } = cwSel; if (cwUser[r][c] === null) return;
-      cwUser[r][c] = ch ? normAr(ch) : ""; delete cwMarks[`${r},${c}`]; renderCw7();
-      if (ch && getActiveWordObj()) {
-        const idx = cwWordCells.findIndex(x => x.r === r && x.c === c);
-        if (idx >= 0 && idx + 1 < cwWordCells.length) { cwSel = cwWordCells[idx + 1]; renderCw7(); }
+    window.pressSimon = (id) => {
+      if (simonPlaying || !simonSeq.length) return;
+      flashPad(id, 220);
+      if (simonSeq[simonStep] !== id) {
+        simonStatus.textContent = `انتهت الجولة عند المستوى ${simonSeq.length}. اضغط «بدء جولة جديدة».`;
+        simonSeq = [];
+        return;
       }
-    }
-    function getSolvedWordsCount() {
-      if (!cwPuzzle) return 0;
-      return cwPuzzle.words.filter(w => {
-        for (let i = 0; i < w.word.length; i++) {
-          const r = w.dir === "down" ? w.r + i : w.r, c = w.dir === "across" ? w.c + i : w.c;
-          if (cwUser[r][c] !== cwSolution[r][c]) return false;
-        }
-        return true;
-      }).length;
-    }
-    function renderCw7() {
-      if (!cwPuzzle || !cwBuilt) return;
-      const activeWord = getActiveWordObj();
-      if (activeWord) cwDir = activeWord.dir;
-      cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي";
-      cwWordCells = [];
-      if (activeWord) {
-        for (let i = 0; i < activeWord.word.length; i++) {
-          cwWordCells.push({ r: activeWord.dir === "down" ? activeWord.r + i : activeWord.r, c: activeWord.dir === "across" ? activeWord.c + i : activeWord.c });
-        }
-        cwActiveQ.textContent = `${activeWord.dir === "across" ? "أفقي" : "عمودي"} (${activeWord.n}): ${activeWord.clue}`;
+      simonStep++;
+      if (simonStep === simonSeq.length) {
+        simonStatus.textContent = `أحسنت! اجتزت المستوى ${simonSeq.length}...`;
+        setTimeout(() => {
+          simonSeq.push(Math.floor(Math.random() * SIMON_PADS.length));
+          playSimonSequence();
+        }, 700);
       }
-      const conflictNote = cwBuilt.conflicts.length ? ` | تحذير تقاطع: ${cwBuilt.conflicts.join("، ")}` : "";
-      cwMeta.textContent = `الكلمات المكتملة: ${getSolvedWordsCount()} من ${cwPuzzle.words.length}${conflictNote}`;
-      const hlSet = new Set(cwWordCells.map(x => `${x.r},${x.c}`)); cwGrid.innerHTML = "";
-      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
-        const el = document.createElement("div"); el.className = "cw-cell";
-        if (cwUser[r][c] === null) el.classList.add("empty");
-        else {
-          const n = cwBuilt.nums[`${r},${c}`];
-          el.innerHTML = n ? `<span class="num">${n}</span><span>${cwUser[r][c] || ""}</span>` : (cwUser[r][c] || "");
-          if (hlSet.has(`${r},${c}`)) el.classList.add("word-hl");
-          if (cwSel?.r === r && cwSel?.c === c) el.classList.add("active");
-          const m = cwMarks[`${r},${c}`]; if (m) el.classList.add(m);
-          el.onclick = () => {
-            const entry = cwBuilt.cellWords[`${r},${c}`];
-            if (cwSel?.r === r && cwSel?.c === c && entry?.across && entry?.down) cwDir = cwDir === "across" ? "down" : "across";
-            else { cwSel = { r, c }; if (entry && !entry[cwDir]) cwDir = entry.across ? "across" : "down"; }
-            renderCw7();
-          };
-        }
-        cwGrid.appendChild(el);
-      }
-      cwClues.innerHTML = `<strong>أفقي:</strong>` + cwPuzzle.words.filter(w => w.dir === "across").map(w => `<div><strong>${w.n}.</strong> ${w.clue} (${w.word.length} أحرف)</div>`).join("")
-        + `<strong style="display:block;margin-top:8px">عمودي:</strong>` + cwPuzzle.words.filter(w => w.dir === "down").map(w => `<div><strong>${w.n}.</strong> ${w.clue} (${w.word.length} أحرف)</div>`).join("");
-    }
-    cwKeypad.innerHTML = CLEAN_KEYS.map(ch => `<button type="button">${ch}</button>`).join("") + `<button type="button" id="cwDel7">مسح</button>`;
-    cwKeypad.querySelectorAll("button").forEach(b => b.onclick = () => setLetter7(b.id === "cwDel7" ? "" : b.textContent));
-    cwDirBtn.onclick = () => { const entry = cwBuilt?.cellWords[`${cwSel.r},${cwSel.c}`]; if (entry?.across && entry?.down) cwDir = cwDir === "across" ? "down" : "across"; renderCw7(); };
-    newCrosswordBtn.onclick = pickCrossword7;
-    cwResetHistoryBtn.onclick = () => { localStorage.removeItem(STORAGE.playedCw); pickCrossword7(); };
-    cwClearBtn.onclick = () => { cwUser = cwSolution.map(r => r.map(c => c ? "" : null)); cwMarks = {}; renderCw7(); };
-    cwRevealBtn.onclick = () => { cwUser = cwSolution.map(r => r.map(c => c || null)); cwMarks = {}; renderCw7(); };
-    cwHintBtn.onclick = () => { if (!cwSel) return; const { r, c } = cwSel; if (cwUser[r][c] !== null) { cwUser[r][c] = cwSolution[r][c]; cwMarks[`${r},${c}`] = "ok"; renderCw7(); } };
-    cwCheckBtn.onclick = () => {
-      let total = 0, ok = 0; cwMarks = {};
-      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { if (cwUser[r][c] === null) continue; total++; if (cwUser[r][c] === cwSolution[r][c]) { ok++; cwMarks[`${r},${c}`] = "ok"; } else if (cwUser[r][c]) cwMarks[`${r},${c}`] = "wrong"; }
-      renderCw7(); cwMeta.textContent = `التحقق: ${ok} من ${total} خانة صحيحة | الكلمات المكتملة: ${getSolvedWordsCount()}/${cwPuzzle.words.length}.`;
+    };
+    startSimonBtn.onclick = () => {
+      simonSeq = [Math.floor(Math.random() * SIMON_PADS.length), Math.floor(Math.random() * SIMON_PADS.length)];
+      playSimonSequence();
     };
 
     const LOGIC_QS = [
@@ -1073,11 +1062,11 @@
     function applyAds(rows) {
       allActiveAds = rows.filter(r => String(r.tier || "").trim().toLowerCase() !== "hidden" && String(r.title || "").trim());
       const barAds = allActiveAds.slice(0, MAX_BAR_ADS), bar = document.getElementById("adBar");
-      if (!barAds.length) { bar.hidden = true; populateCategorySelect(); renderPortalList(); return; }
+      if (!barAds.length) { bar.hidden = true; populateCategorySelect(); renderPortalList(); syncTopOffset(); return; }
       bar.hidden = false; barIdx = 0;
       const show = () => { currentAdObj = barAds[barIdx % barAds.length]; adIcon.textContent = categoryIcon(detectCategory(currentAdObj)); adContent.textContent = currentAdObj.title; barIdx++; };
       show(); clearInterval(barTimer); barTimer = setInterval(show, 15000);
-      populateCategorySelect(); renderPortalList();
+      populateCategorySelect(); renderPortalList(); syncTopOffset();
     }
     adLinkBtn.onclick = () => { if (currentAdObj) openContactDialog(currentAdObj); };
     portalSearchInput.oninput = renderPortalList;
@@ -1103,7 +1092,7 @@
     legalBtn.onclick = () => legalDialog.showModal();
     closeLegalBtn.onclick = () => legalDialog.close();
 
-    renderSymptoms(); pickCrossword7(); renderLogic(); initPairs(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); loadAds();
+    renderSymptoms(); initScramble(); renderSimonPads(); renderLogic(); initPairs(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); loadAds(); syncTopOffset();
   </script>
 </body>
 </html>
