@@ -337,10 +337,12 @@
       gap: 6px;
       font-size: 0.94rem;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
     .btn.wa { background: #15803d; color: #fff; border-color: #15803d; }
     .btn.call { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
+    .btn.warn-btn { background: #fffbeb; color: var(--warn); border-color: #fcd34d; }
     .btn.fav-on { background: #fef3c7; color: var(--warn); border-color: #fcd34d; }
     .pill {
       display: inline-block;
@@ -363,6 +365,35 @@
       line-height: 1.65;
       margin-top: 10px;
     }
+    details.fold-box {
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      background: #f9fbfc;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    details.fold-box > summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--brand);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .next-banner {
+      border: 1.5px solid #bae6fd;
+      background: #f0f9ff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .med-item, .task-item {
       border: 1.5px solid var(--line);
       border-radius: 14px;
@@ -373,68 +404,8 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      background: #f9fbfc;
-    }
-    .scramble-slots, .scramble-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 12px;
-    }
-    .letter-slot, .letter-tile {
-      min-width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      font-size: 1.25rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .letter-slot {
-      border: 2px dashed #94a3b8;
-      background: #f8fafc;
-      color: var(--brand);
-    }
-    .letter-slot.filled { border-style: solid; border-color: var(--brand); background: #e6f4f1; }
-    .letter-tile {
-      border: 1.5px solid var(--line);
       background: #ffffff;
-      color: var(--ink);
-      box-shadow: 0 2px 6px rgba(15, 32, 39, 0.06);
     }
-    .letter-tile:disabled { opacity: 0.35; cursor: not-allowed; }
-    .simon-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      max-width: 360px;
-      margin: 12px auto 0;
-    }
-    .simon-pad {
-      height: 86px;
-      border: 0;
-      border-radius: 16px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #fff;
-      cursor: pointer;
-      opacity: 0.78;
-      transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
-    }
-    .simon-pad.lit {
-      opacity: 1;
-      transform: scale(1.03);
-      box-shadow: 0 0 0 4px rgba(15, 32, 39, 0.22);
-    }
-    .pairs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .pair-card {
-      padding: 14px 8px; border-radius: 12px; border: 1.5px solid var(--line);
-      background: #f4f8fa; font-size: 1.15rem; font-weight: 800; cursor: pointer; min-height: 62px;
-    }
-    .pair-card.open, .pair-card.matched { background: #ecfdf5; border-color: var(--ok); }
     .reading-item {
       border-top: 1px solid var(--line); padding: 9px 0;
       display: flex; justify-content: space-between; gap: 8px; font-size: 0.93rem;
@@ -453,6 +424,91 @@
     }
     .portal-item.fav { border-color: #f59e0b; background: #fffdf5; }
     .masked { filter: blur(6px); user-select: none; }
+
+    .game-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      max-width: 420px;
+      margin: 12px auto 0;
+    }
+    .ws-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .ws-cell.picked { background: #dbeafe; border-color: var(--accent); color: var(--accent); }
+    .ws-cell.hinted { outline: 3px solid #f59e0b; background: #fef3c7; color: var(--warn); }
+    .ws-cell.found { background: #dcfce7; border-color: var(--ok); color: var(--ok); }
+    .ws-words { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .sudoku-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      max-width: 280px;
+      margin: 12px auto 0;
+    }
+    .sudoku-cell {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--brand);
+      cursor: pointer;
+    }
+    .sudoku-cell.fixed { background: #eef3f6; color: var(--ink); cursor: default; }
+    .sudoku-cell.hinted { background: #fef3c7; border-color: #d97706; color: var(--warn); }
+    .sudoku-cell.wrong { background: #fef2f2; border-color: var(--danger); color: var(--danger); }
+    .sudoku-cell.selected { outline: 3px solid var(--brand); }
+    .sudoku-palette { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 300px;
+      margin: 12px auto 0;
+    }
+    .slide-tile {
+      height: 82px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #e6f4f1;
+      color: var(--brand);
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .slide-tile.empty { background: #f1f5f9; border-style: dashed; color: transparent; cursor: default; }
+    .math-box {
+      background: #f4f8fa;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .math-q { font-size: 1.45rem; font-weight: 900; color: var(--brand); }
+    .math-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 440px; margin: 12px auto 0; }
+    .math-opt { padding: 14px; font-size: 1.15rem; font-weight: 900; border-radius: 14px; justify-content: center; }
+
     .footer-wrap {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: var(--card); border-top: 1px solid var(--line);
@@ -492,12 +548,7 @@
       background: #f4f8fa; border: 1px solid var(--line);
       border-radius: 12px; padding: 13px; line-height: 1.8; font-size: 0.94rem; margin: 12px 0;
     }
-    .about-list {
-      margin: 0;
-      padding-right: 18px;
-      line-height: 1.85;
-      font-size: 0.9rem;
-    }
+    .about-list { margin: 0; padding-right: 18px; line-height: 1.85; font-size: 0.9rem; }
     .about-list li { margin-bottom: 6px; }
     @media print {
       .top-sticky, .footer-wrap, .no-print { display: none !important; }
@@ -523,7 +574,7 @@
         <div class="brand-sub">أداة متابعة وتنظيم يومية — ليست بديلاً عن الطبيب أو الطوارئ</div>
       </div>
       <div class="header-actions no-print">
-        <button class="btn" id="fontSizeBtn" type="button" title="تبديل حجم الخط">أ+</button>
+        <button class="btn" id="fontSizeBtn" type="button" title="تبديل حجم الخط" aria-label="تبديل حجم الخط">🔍</button>
         <button class="btn" id="refreshAdsBtn" type="button">🔄 تحديث</button>
         <button class="btn primary" id="portalBtn" type="button">📢 بوابة الإعلانات</button>
         <button class="btn" id="advertiseBtn" type="button">✨ أعلن معنا</button>
@@ -561,7 +612,7 @@
     <section id="tab-today" class="active">
       <div class="card">
         <div class="top-row">
-          <strong>الاطمئنان اليومي</strong>
+          <strong>نبض اليوم والاطمئنان</strong>
           <span class="pill" id="checkinStatus">لم يُسجّل اليوم</span>
         </div>
         <div class="gate-banner gate-locked" id="healthGateBanner">الخطوة 1: سجّل قراءة صحية لليوم لتفعيل «أنا بخير» الأساسية.</div>
@@ -572,38 +623,8 @@
           </div>
           <div class="week-progress-bar"><div class="week-progress-fill" id="weekProgressFill" style="width:0%"></div></div>
         </div>
-        <div class="row">
-          <button class="checkin-btn" id="imFineBtn" type="button" disabled>تسجيل «أنا بخير اليوم» محلياً</button>
-          <button class="btn" id="bypassHealthGateBtn" type="button">تجاوز مؤقت (بدون قياس)</button>
-        </div>
-        <div style="margin-top:14px">
-          <strong style="font-size:0.95rem">أزرار «أنا بخير» الخاصة بالمرافقين:</strong>
-          <div class="companion-checkin-grid" id="companionCheckinButtons"></div>
-          <div id="autoSendNotice" style="margin-top:8px;font-size:0.84rem;color:var(--muted)"></div>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong id="streakVal">0</strong><span>أيام متتالية</span></div>
-          <div class="stat"><strong id="lastTimeVal">—</strong><span>آخر تسجيل</span></div>
-          <div class="stat"><strong id="avgBpVal">—</strong><span>متوسط الضغط</span></div>
-        </div>
-        <div class="row">
-          <button class="btn" id="copyCheckinBtn" type="button">نسخ رسالة الاطمئنان</button>
-          <button class="btn wa" id="groupUpdateBtn" type="button">تحديث واحد لمجموعة العائلة</button>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="top-row">
-          <strong>أعراض أو ملاحظات قد تظهر اليوم</strong>
-          <button class="btn" id="togglePrivacyTodayBtn" type="button">👁 إخفاء/إظهار</button>
-        </div>
-        <div class="symptom-grid" id="symptomGrid"></div>
-        <div class="symptom-alert" id="symptomAlert"></div>
-      </div>
-
-      <div class="card">
-        <strong>قياس الضغط والسكر (مطلوب لليوم)</strong>
-        <div class="grid-2" style="margin-top:8px">
+        <div class="grid-2" style="margin-top:12px">
           <div class="stepper-box">
             <button class="step-btn" type="button" onclick="stepField('sysInput', -1)">-</button>
             <input id="sysInput" type="number" placeholder="الضغط الانقباضي (125)" />
@@ -623,57 +644,99 @@
           </div>
           <input id="noteInput" placeholder="ملاحظة قصيرة (اختياري)" />
         </div>
-        <div class="row"><button class="btn primary" id="saveReadingBtn" type="button">حفظ القراءة وتفعيل اليوم</button></div>
-        <div id="readingsList" style="margin-top:8px"></div>
+        <div class="row">
+          <button class="btn primary" id="saveReadingBtn" type="button">حفظ القراءة وتفعيل اليوم</button>
+          <button class="btn" id="bypassHealthGateBtn" type="button">تجاوز مؤقت (بدون قياس)</button>
+        </div>
+
+        <div class="row">
+          <button class="checkin-btn" id="imFineBtn" type="button" disabled>تسجيل «أنا بخير اليوم» محلياً</button>
+        </div>
+
+        <div style="margin-top:14px">
+          <strong style="font-size:0.95rem">إرسال الاطمئنان الفردي للمرافقين:</strong>
+          <div class="companion-checkin-grid" id="companionCheckinButtons"></div>
+          <div id="autoSendNotice" style="margin-top:8px;font-size:0.84rem;color:var(--muted)"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong id="streakVal">0</strong><span>أيام متتالية</span></div>
+          <div class="stat"><strong id="lastTimeVal">—</strong><span>آخر تسجيل</span></div>
+          <div class="stat"><strong id="avgBpVal">—</strong><span>متوسط الضغط</span></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="copyCheckinBtn" type="button">نسخ رسالة الاطمئنان</button>
+        </div>
       </div>
 
       <div class="card">
         <div class="top-row">
-          <strong>جدول الأدوية والمخزون التنظيمي</strong>
+          <strong>أعراض اليوم</strong>
+          <button class="btn" id="togglePrivacyTodayBtn" type="button">👁 إخفاء/إظهار</button>
+        </div>
+        <div class="symptom-grid" id="symptomGrid"></div>
+        <div class="symptom-alert" id="symptomAlert"></div>
+      </div>
+
+      <div class="card">
+        <div class="next-banner" id="nextUpBanner">
+          <div>
+            <strong style="color:var(--brand)">الآن والتالي:</strong>
+            <span id="nextUpText" style="font-size:0.92rem;color:var(--muted)">لا توجد جرعات أو مواعيد معلقة اليوم.</span>
+          </div>
           <span class="pill" id="medsCountPill">0 دواء</span>
         </div>
-        <div class="grid-3" style="margin-top:8px">
-          <input id="medName" placeholder="اسم الدواء (مثال: دواء الضغط)" />
-          <input id="medTime" placeholder="الوقت (مثال: صباحاً 8:00)" />
-          <input id="medShape" placeholder="وصف الشكل (مثال: حبة بيضاء)" />
-        </div>
-        <div class="grid-2" style="margin-top:8px">
-          <input id="medStock" type="number" placeholder="عدد الحبات في العلبة (مثال: 30)" />
-          <button class="btn primary" id="addMedBtn" type="button">إضافة دواء للجدول</button>
-        </div>
-        <div id="medsList"></div>
-      </div>
 
-      <div class="card">
-        <strong>المواعيد والمهام غير الطبية للعائلة</strong>
-        <div class="grid-3" style="margin-top:8px">
-          <input id="taskTitle" placeholder="المهمة أو الموعد (مثال: مراجعة العيادة)" />
-          <input id="taskOwner" placeholder="المسؤول (مثال: الأخ / المرافق)" />
-          <input id="taskNote" placeholder="ملاحظة (مثال: إحضار البطاقة)" />
-        </div>
-        <div class="row"><button class="btn primary" id="addTaskBtn" type="button">إضافة مهمة/موعد</button></div>
-        <div id="tasksList"></div>
-      </div>
+        <details class="fold-box" open>
+          <summary><span>💊 الأدوية اليومية والمخزون</span><span>فتح/طي</span></summary>
+          <div id="medsList"></div>
+          <div class="grid-3" style="margin-top:10px">
+            <input id="medName" placeholder="اسم الدواء" />
+            <input id="medTime" placeholder="الوقت (مثال: 8:00 صباحاً)" />
+            <input id="medShape" placeholder="وصف الشكل (اختياري)" />
+          </div>
+          <div class="grid-2" style="margin-top:8px">
+            <input id="medStock" type="number" placeholder="عدد الحبات في العلبة" />
+            <button class="btn primary" id="addMedBtn" type="button">+ إضافة دواء</button>
+          </div>
+        </details>
 
-      <div class="card">
-        <strong>أرقام واتساب للمرافقين (حتى 5 أرقام)</strong>
-        <div class="grid-2" style="margin-top:8px">
-          <input id="compName" placeholder="الاسم (مثال: الابن)" />
-          <input id="compPhone" placeholder="الرقم الدولي بدون + (مثال: 9639...)" />
-        </div>
-        <div class="row"><button class="btn primary" id="addCompanionBtn" type="button">إضافة مرافق</button></div>
-        <div id="companionList" style="margin-top:8px"></div>
+        <details class="fold-box">
+          <summary><span id="tasksSummary">📌 المواعيد والمهام (0)</span><span>فتح/طي</span></summary>
+          <div id="tasksList"></div>
+          <div class="grid-3" style="margin-top:10px">
+            <input id="taskTitle" placeholder="المهمة أو الموعد" />
+            <input id="taskOwner" placeholder="المسؤول" />
+            <input id="taskNote" placeholder="ملاحظة" />
+          </div>
+          <div class="row"><button class="btn primary" id="addTaskBtn" type="button">+ إضافة مهمة/موعد</button></div>
+        </details>
+
+        <details class="fold-box">
+          <summary><span id="companionsSummary">👥 المرافقون (0/5)</span><span>فتح/طي</span></summary>
+          <div class="grid-2" style="margin-top:10px">
+            <input id="compName" placeholder="الاسم (مثال: الابن)" />
+            <input id="compPhone" placeholder="رقم واتساب دولي بدون +" />
+          </div>
+          <div class="row"><button class="btn primary" id="addCompanionBtn" type="button">+ إضافة مرافق</button></div>
+          <div id="companionList" style="margin-top:8px"></div>
+        </details>
+
+        <details class="fold-box">
+          <summary><span>🕒 سجل آخر القراءات</span><span>فتح/طي</span></summary>
+          <div id="readingsList" style="margin-top:8px"></div>
+        </details>
       </div>
     </section>
 
     <section id="tab-report">
       <div class="card">
         <div class="top-row">
-          <strong>تقرير الطبيب (آخر القراءات والأدوية والمواعيد والاطمئنان)</strong>
+          <strong>تقرير الطبيب ومشاركة العائلة</strong>
           <div class="row no-print" style="margin:0">
-            <button class="btn wa" id="sendReportToDoctorBtn" type="button">إرسال التقرير للطبيب (واتساب)</button>
+            <button class="btn wa" id="sendReportToDoctorBtn" type="button">إرسال للطبيب (واتساب)</button>
+            <button class="btn" id="groupUpdateBtn" type="button">ملخص لمجموعة العائلة</button>
             <button class="btn primary" id="copyReportBtn" type="button">نسخ التقرير</button>
-            <button class="btn" id="waReportBtn" type="button">إرسال لمرافق</button>
             <button class="btn" id="printReportBtn" type="button">طباعة / PDF</button>
           </div>
         </div>
@@ -685,45 +748,103 @@
     <section id="tab-games">
       <div class="card">
         <div class="top-row">
-          <strong>لعبة ترتيب الحروف الصحية</strong>
-          <button class="btn primary" id="nextScrambleBtn" type="button">كلمة جديدة</button>
+          <strong>🗓️ تحدي اليوم الذهني</strong>
+          <span class="pill" id="dailySeedPill">اليوم</span>
         </div>
-        <div id="scrambleHint" style="margin-top:10px;color:var(--muted);font-size:0.94rem;font-weight:700"></div>
-        <div class="scramble-slots" id="scrambleSlots"></div>
-        <div class="scramble-pool" id="scramblePool"></div>
+        <div style="font-size:0.9rem;color:var(--muted);margin-top:6px">
+          بنك موسّع من المولّدات والفئات مع تحدي يومي ثابت وذاكرة محلية لتقليل التكرار.
+        </div>
         <div class="row">
-          <button class="btn" id="clearScrambleBtn" type="button">مسح المحاولة</button>
-          <button class="btn primary" id="checkScrambleBtn" type="button">تحقق</button>
+          <button class="btn primary" id="loadDailyAllBtn" type="button">تحميل تحدي اليوم في كل الألعاب</button>
         </div>
-        <div id="scrambleFeedback" style="margin-top:8px;font-size:0.92rem;font-weight:700;color:var(--brand)"></div>
       </div>
 
       <div class="card">
         <div class="top-row">
-          <strong>لعبة الذاكرة البصرية بالألوان</strong>
-          <button class="btn primary" id="startSimonBtn" type="button">بدء جولة جديدة</button>
+          <strong>1. البحث عن الكلمات (7×7 — 8 فئات)</strong>
+          <div class="row" style="margin:0">
+            <button class="btn" id="wsHintBtn" type="button">💡 تلميح كلمة</button>
+            <button class="btn" id="wsDailyBtn" type="button">تحدي اليوم</button>
+            <button class="btn primary" id="wsNewBtn" type="button">جولة جديدة</button>
+          </div>
         </div>
-        <div id="simonStatus" style="margin-top:10px;font-size:0.94rem;font-weight:700;color:var(--muted)">اضغط «بدء جولة جديدة» لمشاهدة التسلسل ثم إعادته.</div>
-        <div class="simon-grid" id="simonGrid"></div>
+        <div class="game-meta-bar">
+          <span id="wsMeta">الفئة: —</span>
+          <span id="wsBest">أفضل إنجاز: 0</span>
+        </div>
+        <div class="ws-words" id="wsWords"></div>
+        <div class="ws-grid" id="wsGrid"></div>
+        <div class="row">
+          <button class="btn" id="wsClearPickBtn" type="button">إلغاء التحديد</button>
+          <span id="wsStatus" style="font-size:0.9rem;font-weight:700;color:var(--brand)"></span>
+        </div>
       </div>
 
       <div class="card">
         <div class="top-row">
-          <strong>لعبة المنطق والمتتاليات</strong>
-          <button class="btn primary" id="nextLogicBtn" type="button">سؤال جديد</button>
+          <strong>2. سودوكو مصغّر (4×4 — قوالب متعددة)</strong>
+          <div class="row" style="margin:0">
+            <button class="btn" id="sdkHintBtn" type="button">💡 تلميح</button>
+            <button class="btn" id="sdkDailyBtn" type="button">تحدي اليوم</button>
+            <button class="btn primary" id="sdkNewBtn" type="button">جولة جديدة</button>
+          </div>
         </div>
-        <div id="logicQuestion" style="margin-top:10px;font-size:1.05rem;font-weight:800"></div>
-        <div class="row" id="logicOptions"></div>
-        <div id="logicFeedback" style="margin-top:8px;font-size:0.9rem;color:var(--muted)"></div>
+        <div class="game-meta-bar">
+          <span id="sdkMeta">املأ الصف والعمود والمربع 2×2 بالأرقام 1–4</span>
+          <span id="sdkHintsUsed">التلميحات: 0</span>
+          <span id="sdkBest">الجولات المكتملة: 0</span>
+        </div>
+        <div class="sudoku-grid" id="sdkGrid"></div>
+        <div class="sudoku-palette" id="sdkPalette"></div>
+        <div class="row">
+          <button class="btn primary" id="sdkCheckBtn" type="button">تحقق من الحل</button>
+          <button class="btn" id="sdkClearBtn" type="button">مسح المحاولات</button>
+          <span id="sdkStatus" style="font-size:0.9rem;font-weight:700;color:var(--brand)"></span>
+        </div>
       </div>
 
       <div class="card">
         <div class="top-row">
-          <strong>مطابقة الأزواج الصحية (4×3)</strong>
-          <button class="btn primary" id="resetPairsBtn" type="button">إعادة اللعب</button>
+          <strong>3. البازل المنزلق (3×3)</strong>
+          <div class="row" style="margin:0">
+            <select id="slideModeSelect" style="width:auto;padding:8px 10px">
+              <option value="nums">أرقام كبيرة</option>
+              <option value="icons">رموز يومية</option>
+              <option value="letters">أحرف عربية</option>
+            </select>
+            <select id="slideDiffSelect" style="width:auto;padding:8px 10px">
+              <option value="12">إحماء</option>
+              <option value="22" selected>متوسط</option>
+              <option value="36">تحدٍ</option>
+            </select>
+            <button class="btn primary" id="slideNewBtn" type="button">ترتيب جديد</button>
+          </div>
         </div>
-        <div id="pairsMeta" style="margin-top:8px;font-size:0.9rem;color:var(--muted)"></div>
-        <div class="pairs-grid" id="pairsGrid"></div>
+        <div class="game-meta-bar">
+          <span id="slideMoves">الحركات: 0</span>
+          <span id="slideBest">أقل حركات: —</span>
+        </div>
+        <div class="slide-grid" id="slideGrid"></div>
+        <div id="slideStatus" style="margin-top:8px;font-size:0.92rem;font-weight:700;color:var(--brand)"></div>
+      </div>
+
+      <div class="card">
+        <div class="top-row">
+          <strong>4. الحساب الذهني والمنطق السريع</strong>
+          <div class="row" style="margin:0">
+            <button class="btn" id="mathDailyBtn" type="button">تحدي اليوم</button>
+            <button class="btn primary" id="mathNewBtn" type="button">مسألة جديدة</button>
+          </div>
+        </div>
+        <div class="game-meta-bar">
+          <span id="mathScore">الصحيحة: 0</span>
+          <span id="mathBest">أفضل سلسلة: 0</span>
+        </div>
+        <div class="math-box">
+          <div class="math-q" id="mathQuestion">—</div>
+          <div class="math-opts" id="mathOptions"></div>
+          <div id="mathFeedback" style="margin-top:10px;font-size:0.94rem;font-weight:700;color:var(--brand)"></div>
+        </div>
       </div>
     </section>
 
@@ -748,21 +869,24 @@
           <button class="btn" id="togglePrivacyEmBtn" type="button">👁 إخفاء/إظهار</button>
         </div>
         <div class="patient-card-preview" id="patientCardPreview"></div>
-        <div class="grid-2">
-          <input id="emName" placeholder="الاسم الكامل للمريض" />
-          <input id="emAge" placeholder="العمر (مثال: 68)" />
-        </div>
-        <div class="grid-2" style="margin-top:8px">
-          <input id="emBlood" placeholder="فصيلة الدم (مثال: O+)" />
-          <input id="emDoctorName" placeholder="اسم الطبيب (مثال: د. أحمد)" />
-        </div>
-        <input id="emDoctorPhone" placeholder="رقم واتساب الطبيب الدولي بدون + (مثال: 9639...)" style="margin-top:8px" />
-        <textarea id="emConditions" rows="2" placeholder="الأمراض المزمنة، الأدوية الحالية، والحساسية" style="margin-top:8px"></textarea>
-        <input id="emLocation" placeholder="العنوان أو أقرب نقطة دالة" style="margin-top:8px" />
-        <div class="row">
-          <button class="btn primary" id="saveEmergencyBtn" type="button">حفظ بطاقة المريض</button>
-          <a class="btn call" id="callDoctorLink" href="#" style="display:none">اتصال هاتفي بالطبيب</a>
-        </div>
+        <details class="fold-box">
+          <summary><span>✏️ تعديل بيانات بطاقة المريض</span><span>فتح/طي</span></summary>
+          <div class="grid-2" style="margin-top:10px">
+            <input id="emName" placeholder="الاسم الكامل للمريض" />
+            <input id="emAge" placeholder="العمر (مثال: 68)" />
+          </div>
+          <div class="grid-2" style="margin-top:8px">
+            <input id="emBlood" placeholder="فصيلة الدم (مثال: O+)" />
+            <input id="emDoctorName" placeholder="اسم الطبيب (مثال: د. أحمد)" />
+          </div>
+          <input id="emDoctorPhone" placeholder="رقم واتساب الطبيب الدولي بدون +" style="margin-top:8px" />
+          <textarea id="emConditions" rows="2" placeholder="الأمراض المزمنة، الأدوية الحالية، والحساسية" style="margin-top:8px"></textarea>
+          <input id="emLocation" placeholder="العنوان أو أقرب نقطة دالة" style="margin-top:8px" />
+          <div class="row">
+            <button class="btn primary" id="saveEmergencyBtn" type="button">حفظ بطاقة المريض</button>
+            <a class="btn call" id="callDoctorLink" href="#" style="display:none">اتصال هاتفي بالطبيب</a>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -803,16 +927,14 @@
     </div>
     <div class="detail-box" style="margin:10px 0">
       <ul class="about-list">
-        <li><strong>التخزين والخصوصية:</strong> تُحفظ القراءات والأدوية والمواعيد وبيانات المريض والمرافقين محلياً في ذاكرة جهازك فقط، ولا تُرفع إلى خادم خاص بالتطبيق.</li>
-        <li><strong>الاطمئنان وتقرير الطبيب:</strong> يتيح التطبيق تسجيل «أنا بخير» وتحضير تقرير ملخص للضغط والسكر والأدوية والمواعيد لمشاركته يدوياً عبر واتساب أو الطباعة.</li>
-        <li><strong>الإعلانات وبوابة الخدمات:</strong> تُحدّث قائمة المراكز والخدمات من جدول بيانات خارجي (CSV) مع دعم تثبيت المفضلة وحفظ نسخة مؤقتة محلياً.</li>
-        <li><strong>الألعاب والتمارين الذهنية:</strong> تعمل جميع الألعاب محلياً دون اتصال إلزامي لدعم التركيز والذاكرة اليومية.</li>
-        <li><strong>تنبيه طبي مهم:</strong> التطبيق أداة متابعة وتنظيم ولا يغني عن الطبيب أو الاتصال بالطوارئ عند ظهور أعراض خطيرة.</li>
+        <li><strong>التخزين والخصوصية:</strong> تُحفظ القراءات والأدوية والمواعيد وبيانات المريض والمرافقين محلياً في ذاكرة جهازك فقط.</li>
+        <li><strong>تقرير الطبيب ومجموعة العائلة:</strong> يُحضّر التطبيق ملخصاً قابلاً للنسخ والطباعة أو الإرسال عبر واتساب.</li>
+        <li><strong>الإعلانات وبوابة الخدمات:</strong> تُحدّث من CSV مع دعم تثبيت المفضلة والكاش المحلي.</li>
+        <li><strong>الألعاب الذهنية:</strong> بنك موسّع من المولّدات مع تحدي اليوم وذاكرة لتقليل التكرار.</li>
+        <li><strong>تنبيه:</strong> التطبيق أداة تنظيم ومتابعة ولا يغني عن الطبيب أو الطوارئ.</li>
       </ul>
     </div>
     <div class="row">
-      <button class="btn" id="exportJsonBtn" type="button">نسخ JSON احتياطي</button>
-      <button class="btn" id="importJsonBtn" type="button">استعادة JSON</button>
       <button class="btn wa" id="supportWaBtn" type="button">تواصل مع الإدارة</button>
     </div>
   </dialog>
@@ -826,7 +948,8 @@
       checkin: "morafiqy_checkin_v1", bypass: "morafiqy_bypass_v1", companions: "morafiqy_companions_v1",
       readings: "morafiqy_readings_v1", symptoms: "morafiqy_symptoms_v1", emergency: "morafiqy_emergency_v1",
       adsCache: "morafiqy_ads_cache_v2", meds: "morafiqy_meds_v1", tasks: "morafiqy_tasks_v1",
-      favAds: "morafiqy_fav_ads_v1", fontLarge: "morafiqy_font_large_v1", privacy: "morafiqy_privacy_v1"
+      favAds: "morafiqy_fav_ads_v1", fontLarge: "morafiqy_font_large_v1", privacy: "morafiqy_privacy_v1",
+      gameHistory: "morafiqy_game_hist_v2", gameBest: "morafiqy_game_best_v2"
     };
 
     const syncTopOffset = () => {
@@ -853,12 +976,35 @@
     const loadJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-    /* حجم الخط والخصوصية */
+    function seededRng(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return () => { h += 0x6D2B79F5; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    }
+    function rememberSeed(gameKey, seedId) {
+      const hist = loadJson(STORAGE.gameHistory, {});
+      const list = (hist[gameKey] || []).filter(x => x !== seedId);
+      list.unshift(seedId);
+      hist[gameKey] = list.slice(0, 40);
+      saveJson(STORAGE.gameHistory, hist);
+    }
+    function pickFreshSeed(gameKey, poolSize, forceDaily = false) {
+      const day = localDateKey(0);
+      if (forceDaily) return `${day}-${gameKey}`;
+      const hist = loadJson(STORAGE.gameHistory, {})[gameKey] || [];
+      for (let tries = 0; tries < 20; tries++) {
+        const id = `r-${Math.floor(Math.random() * poolSize)}-${Math.floor(Math.random() * 9999)}`;
+        if (!hist.includes(id)) return id;
+      }
+      return `r-${Date.now() % 1000000}`;
+    }
+
     let fontLarge = localStorage.getItem(STORAGE.fontLarge) === "1";
     let privacyHidden = localStorage.getItem(STORAGE.privacy) === "1";
     function applyFontScale() {
-      document.documentElement.style.setProperty("--font-scale", fontLarge ? "1.14" : "1");
-      fontSizeBtn.textContent = fontLarge ? "أ-" : "أ+";
+      document.documentElement.style.setProperty("--font-scale", fontLarge ? "1.16" : "1");
+      fontSizeBtn.textContent = fontLarge ? "🔎" : "🔍";
+      fontSizeBtn.classList.toggle("primary", fontLarge);
       syncTopOffset();
     }
     fontSizeBtn.onclick = () => { fontLarge = !fontLarge; localStorage.setItem(STORAGE.fontLarge, fontLarge ? "1" : "0"); applyFontScale(); };
@@ -883,57 +1029,6 @@
     portalBtn.onclick = () => switchSection("portal");
     backFromPortalBtn.onclick = () => switchSection("today");
 
-    function detectCategory(ad) {
-      const explicit = String(ad?.category || "").trim();
-      if (explicit === "إدارة التطبيق") return "إدارة التطبيق";
-      const raw = String(explicit || ad?.tier || "").trim();
-      const text = `${raw} ${ad?.title || ""} ${ad?.notes || ""}`.toLowerCase();
-      if (/صيدل|دواء|pharm/.test(text)) return "صيدليات";
-      if (/عياد|طبيب|دكتور|مستشف|clinic|dr/.test(text)) return "عيادات";
-      if (/مختبر|تحليل|أشع|lab/.test(text)) return "مختبرات";
-      if (/تمريض|رعاية|مرافق|home/.test(text)) return "رعاية منزلية";
-      return raw || "خدمات صحية";
-    }
-    function categoryIcon(cat) {
-      if (cat === "إدارة التطبيق") return "⚙️";
-      if (cat === "صيدليات") return "💊";
-      if (cat === "عيادات") return "🩺";
-      if (cat === "مختبرات") return "🧪";
-      if (cat === "رعاية منزلية") return "🏡";
-      return "🏥";
-    }
-    function extractPhone(raw) { const d = String(raw || "").replace(/\D/g, ""); return d.length >= 7 ? d : ""; }
-    function buildContactInfo(ad) {
-      const title = ad?.title || "معلن", cat = detectCategory(ad), rawUrl = String(ad?.url || "").trim();
-      const phone = extractPhone(ad?.phone || rawUrl);
-      let waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول: " + title)}`;
-      if (phone) waUrl = `https://wa.me/${phone}?text=${encodeURIComponent("استفسار حول: " + title)}`;
-      else { try { const u = new URL(rawUrl); if (u.protocol === "https:" || u.protocol === "http:") waUrl = u.toString(); } catch {} }
-      return { title, cat, phone, address: ad?.address || "غير محدد", hours: ad?.hours || "غير محددة", notes: ad?.notes || "", waUrl, callUrl: phone ? `tel:+${phone}` : "" };
-    }
-    let activeContact = null;
-    function openContactDialog(ad) {
-      const info = buildContactInfo(ad); activeContact = info;
-      contactTitle.textContent = `${categoryIcon(info.cat)} ${info.title}`;
-      contactCategoryBadge.textContent = info.cat;
-      contactDetailsBox.innerHTML = `<div><strong>الفئة:</strong> ${info.cat}</div><div><strong>العنوان:</strong> ${info.address}</div><div><strong>أوقات العمل:</strong> ${info.hours}</div><div><strong>الهاتف / واتساب:</strong> ${info.phone ? `+${info.phone}` : "متاح عبر الرسائل"}</div>${info.notes ? `<div><strong>تفاصيل إضافية:</strong> ${info.notes}</div>` : ""}`;
-      contactCallBtn.style.display = info.callUrl ? "inline-flex" : "none";
-      contactDialog.showModal();
-    }
-    contactWaBtn.onclick = () => { if (activeContact) window.open(activeContact.waUrl, "_blank", "noopener,noreferrer"); };
-    contactCallBtn.onclick = () => { if (activeContact?.callUrl) window.location.href = activeContact.callUrl; };
-    closeContactBtn.onclick = () => contactDialog.close();
-
-    function parseCsvLine(line) {
-      const out = []; let cur = "", inQ = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
-        else if (ch === "," && !inQ) { out.push(cur.trim()); cur = ""; } else cur += ch;
-      }
-      out.push(cur.trim()); return out;
-    }
-
     const getTodaySymptoms = () => (loadJson(STORAGE.symptoms, {})[localDateKey(0)] || []);
     function renderSymptoms() {
       const selected = getTodaySymptoms();
@@ -948,7 +1043,6 @@
       renderSymptoms(); renderDoctorReport();
     };
 
-    /* أزرار + و - الكبيرة */
     window.stepField = (id, delta) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -965,6 +1059,7 @@
     const hasHealthReadingToday = () => loadJson(STORAGE.readings, []).some(r => r.date === localDateKey(0));
     const isBypassedToday = () => localStorage.getItem(STORAGE.bypass) === localDateKey(0);
     const isBaseCheckinDoneToday = () => loadJson(STORAGE.checkin, null)?.lastDate === localDateKey(0);
+    const extractPhone = (raw) => { const d = String(raw || "").replace(/\D/g, ""); return d.length >= 7 ? d : ""; };
 
     function recordCheckinLocally() {
       const prev = loadJson(STORAGE.checkin, null), today = localDateKey(0), yesterday = localDateKey(-1);
@@ -1006,7 +1101,7 @@
       const companions = loadJson(STORAGE.companions, []);
       companionCheckinButtons.innerHTML = companions.length
         ? companions.map((c, i) => `<button class="comp-fine-btn" type="button" ${baseDone ? "" : "disabled"} onclick="sendCheckinToCompanion(${i})">أنا بخير ← ${c.name}</button>`).join("")
-        : `<div style="font-size:0.86rem;color:var(--muted)">لا توجد أرقام مضافة بعد.</div>`;
+        : `<div style="font-size:0.86rem;color:var(--muted)">أضف مرافقين من قسم «المرافقون» بالأسفل.</div>`;
       renderWeekProgress();
     }
     bypassHealthGateBtn.onclick = () => { localStorage.setItem(STORAGE.bypass, localDateKey(0)); renderCheckin(); };
@@ -1015,22 +1110,31 @@
       const c = loadJson(STORAGE.companions, [])[i];
       if (c) window.open(`https://wa.me/${c.phone}?text=${encodeURIComponent(buildCheckinMessage())}`, "_blank", "noopener");
     };
-    imFineBtn.onclick = () => { recordCheckinLocally(); autoSendNotice.textContent = "تم تفعيل أزرار المرافقين لليوم."; };
+    imFineBtn.onclick = () => { recordCheckinLocally(); autoSendNotice.textContent = "تم تفعيل أزرار المرافقين الفردية لليوم."; };
     copyCheckinBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildCheckinMessage()); alert("تم نسخ رسالة الاطمئنان."); } catch {} };
-    groupUpdateBtn.onclick = () => {
-      const tasks = loadJson(STORAGE.tasks, []).slice(0, 3).map(t => `${t.title} (${t.owner || "مرافق"})`).join("، ");
-      const msg = `${buildCheckinMessage()}${tasks ? `\nمواعيد/مهام: ${tasks}` : ""}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    };
 
-    /* جدول الأدوية والمخزون التنظيمي */
+    /* الأدوية مع عداد تراجع سريع (10 ثوانٍ) */
+    const medUndoState = new Map();
+    function clearMedUndo(medKey) {
+      const entry = medUndoState.get(medKey);
+      if (entry?.timer) clearInterval(entry.timer);
+      medUndoState.delete(medKey);
+    }
+    function updateNextUp() {
+      const meds = loadJson(STORAGE.meds, []), tasks = loadJson(STORAGE.tasks, []), today = localDateKey(0);
+      const pendingMed = meds.find(m => m.lastTaken !== today);
+      if (pendingMed) { nextUpText.textContent = `جرعة اليوم: ${pendingMed.name}${pendingMed.time ? ` (${pendingMed.time})` : ""}`; return; }
+      if (tasks.length) { nextUpText.textContent = `موعد/مهمة: ${tasks[0].title}${tasks[0].owner ? ` — ${tasks[0].owner}` : ""}`; return; }
+      nextUpText.textContent = "لا توجد جرعات أو مواعيد معلقة اليوم.";
+    }
     function renderMeds() {
-      const meds = loadJson(STORAGE.meds, []);
-      const today = localDateKey(0);
+      const meds = loadJson(STORAGE.meds, []), today = localDateKey(0);
       medsCountPill.textContent = `${meds.length} دواء`;
       medsList.innerHTML = meds.length ? meds.map((m, i) => {
+        const medKey = m.id || `${m.name}_${i}`;
         const takenToday = m.lastTaken === today;
         const low = typeof m.stock === "number" && m.stock <= 5;
+        const undo = medUndoState.get(medKey);
         return `<div class="med-item">
           <div>
             <strong>${m.name}</strong> <span class="pill ${takenToday ? "ok" : ""}">${takenToday ? "أُخذ اليوم ✓" : (m.time || "وقت محدد")}</span>
@@ -1038,76 +1142,89 @@
           </div>
           <div class="row" style="margin:0">
             ${low ? `<span class="pill warn">مخزون منخفض</span>` : ""}
+            ${undo ? `<button class="btn warn-btn" type="button" onclick="undoTakeMed('${medKey}')">↩ تراجع (${undo.left}ث)</button>` : ""}
             <button class="btn primary" type="button" onclick="takeMed(${i})">تم الأخذ</button>
             <button class="btn danger" type="button" onclick="deleteMed(${i})">حذف</button>
           </div>
         </div>`;
       }).join("") : `<div style="font-size:0.86rem;color:var(--muted);margin-top:8px">لم تُضف أدوية بعد.</div>`;
+      updateNextUp();
     }
     addMedBtn.onclick = () => {
-      const name = medName.value.trim();
-      if (!name) return alert("أدخل اسم الدواء.");
-      const stockRaw = medStock.value.trim();
-      const meds = loadJson(STORAGE.meds, []);
-      meds.push({ name, time: medTime.value.trim(), shape: medShape.value.trim(), stock: stockRaw ? Math.max(0, Number(stockRaw)) : null, lastTaken: "" });
-      saveJson(STORAGE.meds, meds);
-      medName.value = medTime.value = medShape.value = medStock.value = "";
+      const name = medName.value.trim(); if (!name) return alert("أدخل اسم الدواء.");
+      const stockRaw = medStock.value.trim(), meds = loadJson(STORAGE.meds, []);
+      meds.push({ id: `m_${Date.now()}_${Math.random().toString(36).slice(2,6)}`, name, time: medTime.value.trim(), shape: medShape.value.trim(), stock: stockRaw ? Math.max(0, Number(stockRaw)) : null, lastTaken: "" });
+      saveJson(STORAGE.meds, meds); medName.value = medTime.value = medShape.value = medStock.value = "";
       renderMeds(); renderDoctorReport();
     };
     window.takeMed = (i) => {
-      const meds = loadJson(STORAGE.meds, []);
-      if (!meds[i]) return;
-      meds[i].lastTaken = localDateKey(0);
-      if (typeof meds[i].stock === "number") meds[i].stock = Math.max(0, meds[i].stock - 1);
-      saveJson(STORAGE.meds, meds); renderMeds(); renderDoctorReport();
-    };
-    window.deleteMed = (i) => { const meds = loadJson(STORAGE.meds, []); meds.splice(i, 1); saveJson(STORAGE.meds, meds); renderMeds(); renderDoctorReport(); };
+      const meds = loadJson(STORAGE.meds, []); if (!meds[i]) return;
+      const med = meds[i];
+      const medKey = med.id || `${med.name}_${i}`;
+      med.id = medKey;
+      const prevSnapshot = { lastTaken: med.lastTaken || "", stock: med.stock };
+      med.lastTaken = localDateKey(0);
+      if (typeof med.stock === "number") med.stock = Math.max(0, med.stock - 1);
+      saveJson(STORAGE.meds, meds);
 
-    /* المواعيد والمهام غير الطبية */
+      clearMedUndo(medKey);
+      const entry = { prev: prevSnapshot, left: 10, timer: null };
+      entry.timer = setInterval(() => {
+        entry.left -= 1;
+        if (entry.left <= 0) {
+          clearMedUndo(medKey);
+        }
+        renderMeds();
+      }, 1000);
+      medUndoState.set(medKey, entry);
+
+      renderMeds(); renderDoctorReport();
+    };
+    window.undoTakeMed = (medKey) => {
+      const entry = medUndoState.get(medKey);
+      if (!entry) return;
+      const meds = loadJson(STORAGE.meds, []);
+      const idx = meds.findIndex((m, i) => (m.id || `${m.name}_${i}`) === medKey);
+      if (idx !== -1) {
+        meds[idx].lastTaken = entry.prev.lastTaken;
+        meds[idx].stock = entry.prev.stock;
+        saveJson(STORAGE.meds, meds);
+      }
+      clearMedUndo(medKey);
+      renderMeds(); renderDoctorReport();
+    };
+    window.deleteMed = (i) => {
+      const meds = loadJson(STORAGE.meds, []);
+      const target = meds[i];
+      if (target) clearMedUndo(target.id || `${target.name}_${i}`);
+      meds.splice(i, 1); saveJson(STORAGE.meds, meds);
+      renderMeds(); renderDoctorReport();
+    };
+
     function renderTasks() {
       const tasks = loadJson(STORAGE.tasks, []);
-      tasksList.innerHTML = tasks.length ? tasks.map((t, i) => `<div class="task-item">
-        <div><strong>${t.title}</strong> ${t.owner ? `<span class="pill">${t.owner}</span>` : ""}<div style="font-size:0.84rem;color:var(--muted)">${t.note || ""}</div></div>
-        <button class="btn danger" type="button" onclick="deleteTask(${i})">حذف</button>
-      </div>`).join("") : `<div style="font-size:0.86rem;color:var(--muted);margin-top:8px">لا توجد مواعيد أو مهام مسجلة.</div>`;
+      tasksSummary.textContent = `📌 المواعيد والمهام (${tasks.length})`;
+      tasksList.innerHTML = tasks.length ? tasks.map((t, i) => `<div class="task-item"><div><strong>${t.title}</strong> ${t.owner ? `<span class="pill">${t.owner}</span>` : ""}<div style="font-size:0.84rem;color:var(--muted)">${t.note || ""}</div></div><button class="btn danger" type="button" onclick="deleteTask(${i})">حذف</button></div>`).join("") : `<div style="font-size:0.86rem;color:var(--muted);margin-top:8px">لا توجد مواعيد أو مهام مسجلة.</div>`;
+      updateNextUp();
     }
-    addTaskBtn.onclick = () => {
-      const title = taskTitle.value.trim();
-      if (!title) return alert("أدخل عنوان المهمة أو الموعد.");
-      const tasks = loadJson(STORAGE.tasks, []);
-      tasks.unshift({ title, owner: taskOwner.value.trim(), note: taskNote.value.trim() });
-      saveJson(STORAGE.tasks, tasks);
-      taskTitle.value = taskOwner.value = taskNote.value = "";
-      renderTasks(); renderDoctorReport();
-    };
+    addTaskBtn.onclick = () => { const title = taskTitle.value.trim(); if (!title) return alert("أدخل عنوان المهمة أو الموعد."); const tasks = loadJson(STORAGE.tasks, []); tasks.unshift({ title, owner: taskOwner.value.trim(), note: taskNote.value.trim() }); saveJson(STORAGE.tasks, tasks); taskTitle.value = taskOwner.value = taskNote.value = ""; renderTasks(); renderDoctorReport(); };
     window.deleteTask = (i) => { const tasks = loadJson(STORAGE.tasks, []); tasks.splice(i, 1); saveJson(STORAGE.tasks, tasks); renderTasks(); renderDoctorReport(); };
 
     function renderCompanions() {
       const list = loadJson(STORAGE.companions, []);
+      companionsSummary.textContent = `👥 المرافقون (${list.length}/5)`;
       companionList.innerHTML = list.map((c, i) => `<div class="reading-item"><span><strong>${c.name}</strong> — ${c.phone}</span><button class="btn danger" type="button" onclick="removeCompanion(${i})">حذف</button></div>`).join("");
       renderCheckin(); renderEmergency();
     }
     window.removeCompanion = (i) => { const list = loadJson(STORAGE.companions, []); list.splice(i, 1); saveJson(STORAGE.companions, list); renderCompanions(); };
-    addCompanionBtn.onclick = () => {
-      const name = compName.value.trim(), phone = extractPhone(compPhone.value);
-      if (!name || !phone) return alert("أدخل اسماً ورقماً دولياً صحيحاً.");
-      const list = loadJson(STORAGE.companions, []);
-      if (list.length >= 5) return alert("الحد الأقصى 5 مرافقين.");
-      list.push({ name, phone }); saveJson(STORAGE.companions, list); compName.value = compPhone.value = ""; renderCompanions();
-    };
+    addCompanionBtn.onclick = () => { const name = compName.value.trim(), phone = extractPhone(compPhone.value); if (!name || !phone) return alert("أدخل اسماً ورقماً دولياً صحيحاً."); const list = loadJson(STORAGE.companions, []); if (list.length >= 5) return alert("الحد الأقصى 5 مرافقين."); list.push({ name, phone }); saveJson(STORAGE.companions, list); compName.value = compPhone.value = ""; renderCompanions(); };
 
     function renderReadings() {
       const list = loadJson(STORAGE.readings, []);
       readingsList.innerHTML = list.slice(0, 10).map(r => `<div class="reading-item"><span><strong>${r.sys}/${r.dia}</strong> ${r.sugar ? `| سكر ${r.sugar}` : ""} ${r.note ? `— ${r.note}` : ""}</span><span>${r.date}</span></div>`).join("");
       renderCheckin(); renderDoctorReport();
     }
-    saveReadingBtn.onclick = () => {
-      const sys = sysInput.value.trim(), dia = diaInput.value.trim();
-      if (!sys || !dia) return alert("أدخل الضغط الانقباضي والانبساطي.");
-      const list = loadJson(STORAGE.readings, []);
-      list.unshift({ date: localDateKey(0), sys, dia, sugar: sugarInput.value.trim(), note: noteInput.value.trim() });
-      saveJson(STORAGE.readings, list); sysInput.value = diaInput.value = sugarInput.value = noteInput.value = ""; renderReadings();
-    };
+    saveReadingBtn.onclick = () => { const sys = sysInput.value.trim(), dia = diaInput.value.trim(); if (!sys || !dia) return alert("أدخل الضغط الانقباضي والانبساطي."); const list = loadJson(STORAGE.readings, []); list.unshift({ date: localDateKey(0), sys, dia, sugar: sugarInput.value.trim(), note: noteInput.value.trim() }); saveJson(STORAGE.readings, list); sysInput.value = diaInput.value = sugarInput.value = noteInput.value = ""; renderReadings(); };
 
     function buildDoctorReport() {
       const em = loadJson(STORAGE.emergency, {}), ch = loadJson(STORAGE.checkin, null), list = loadJson(STORAGE.readings, []), last7 = list.slice(0, 7);
@@ -1115,14 +1232,10 @@
       const sym = SYMPTOMS.filter(s => getTodaySymptoms().includes(s.id)).map(s => s.label);
       const avg = last7.length ? `${Math.round(last7.reduce((a,b)=>a+Number(b.sys||0),0)/last7.length)}/${Math.round(last7.reduce((a,b)=>a+Number(b.dia||0),0)/last7.length)}` : "لا توجد قراءات";
       return [
-        "تقرير الطبيب — مرافقي الصحي",
-        `التاريخ: ${localDateKey(0)}`,
+        "تقرير الطبيب — مرافقي الصحي", `التاريخ: ${localDateKey(0)}`,
         `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`,
-        `الطبيب: ${em.doctorName || "—"}`,
-        `الحالة/الأدوية: ${em.conditions || "—"}`,
-        `العنوان: ${em.location || "—"}`,
-        `أعراض اليوم: ${sym.length ? sym.join("، ") : "لا يوجد"}`,
-        `السلسلة: ${ch?.streak || 0} يوم | متوسط آخر 7 قراءات: ${avg}`,
+        `الطبيب: ${em.doctorName || "—"}`, `الحالة/الأدوية: ${em.conditions || "—"}`, `العنوان: ${em.location || "—"}`,
+        `أعراض اليوم: ${sym.length ? sym.join("، ") : "لا يوجد"}`, `السلسلة: ${ch?.streak || 0} يوم | متوسط آخر 7 قراءات: ${avg}`,
         meds.length ? "الأدوية المسجلة: " + meds.map(m => `${m.name}${typeof m.stock === "number" ? ` (${m.stock} حبة)` : ""}`).join("، ") : "الأدوية المسجلة: لا يوجد",
         tasks.length ? "المواعيد/المهام: " + tasks.map(t => `${t.title}${t.owner ? ` [${t.owner}]` : ""}`).join("، ") : "المواعيد/المهام: لا يوجد",
         ...last7.map(r => `- ${r.date}: ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`)
@@ -1134,8 +1247,12 @@
       doctorStatusNote.textContent = em.doctorPhone ? `الطبيب: ${em.doctorName || "الطبيب"} (${em.doctorPhone})` : "أضف رقم الطبيب في «الطوارئ».";
     }
     sendReportToDoctorBtn.onclick = () => { const p = extractPhone(loadJson(STORAGE.emergency, {}).doctorPhone); if (!p) return alert("أضف رقم الطبيب أولاً."); window.open(`https://wa.me/${p}?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener"); };
+    groupUpdateBtn.onclick = () => {
+      const tasks = loadJson(STORAGE.tasks, []).slice(0, 3).map(t => `${t.title} (${t.owner || "مرافق"})`).join("، ");
+      const msg = `${buildCheckinMessage()}${tasks ? `\nمواعيد/مهام: ${tasks}` : ""}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
     copyReportBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildDoctorReport()); alert("تم نسخ التقرير."); } catch {} };
-    waReportBtn.onclick = () => { const p = loadJson(STORAGE.companions, [])[0]?.phone || ""; window.open(p ? `https://wa.me/${p}?text=${encodeURIComponent(buildDoctorReport())}` : `https://wa.me/?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener"); };
     printReportBtn.onclick = () => window.print();
 
     function getGeoTextIfEnabled() {
@@ -1143,15 +1260,13 @@
         if (!attachGpsCheck.checked || !navigator.geolocation) return resolve("");
         navigator.geolocation.getCurrentPosition(
           (pos) => resolve(` | الموقع: https://maps.google.com/?q=${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`),
-          () => resolve(""),
-          { timeout: 4000 }
+          () => resolve(""), { timeout: 4000 }
         );
       });
     }
     async function sendSosToPhone(raw, label) {
       const p = extractPhone(raw); if (!p) return alert(`لا يوجد رقم لـ ${label}.`);
-      const em = loadJson(STORAGE.emergency, {});
-      const geo = await getGeoTextIfEnabled();
+      const em = loadJson(STORAGE.emergency, {}); const geo = await getGeoTextIfEnabled();
       window.open(`https://wa.me/${p}?text=${encodeURIComponent(`🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}${geo}`)}`, "_blank", "noopener");
     }
     sosDoctorBtn.onclick = () => sendSosToPhone(loadJson(STORAGE.emergency, {}).doctorPhone, "الطبيب");
@@ -1167,128 +1282,355 @@
     window.sendSosToCompanionIndex = (i) => { const c = loadJson(STORAGE.companions, [])[i]; if (c) sendSosToPhone(c.phone, c.name); };
     saveEmergencyBtn.onclick = () => { saveJson(STORAGE.emergency, { name: emName.value.trim(), age: emAge.value.trim(), blood: emBlood.value.trim(), doctorName: emDoctorName.value.trim(), doctorPhone: extractPhone(emDoctorPhone.value), conditions: emConditions.value.trim(), location: emLocation.value.trim() }); renderEmergency(); renderDoctorReport(); alert("تم حفظ بطاقة المريض."); };
 
-    /* لعبة ترتيب الحروف الصحية */
-    const SCRAMBLE_WORDS = [
-      { word: "صحة", hint: "تلميح: سلامة الجسم والعافية" },
-      { word: "دواء", hint: "تلميح: يُؤخذ بوصفة أو إشراف الطبيب" },
-      { word: "راحة", hint: "تلميح: يحتاجها الجسم بعد الجهد" },
-      { word: "قلب", hint: "تلميح: عضو يضخ الدم في الجسم" },
-      { word: "نوم", hint: "تلميح: ضروري لتجديد النشاط ليلاً" },
-      { word: "ماء", hint: "تلميح: أساس ترطيب الجسم يومياً" }
-    ];
-    let scrItem = null, scrTiles = [], scrPicked = [];
-    function initScramble() {
-      scrItem = SCRAMBLE_WORDS[Math.floor(Math.random() * SCRAMBLE_WORDS.length)];
-      const chars = scrItem.word.split("");
-      let shuffled = [...chars].sort(() => Math.random() - 0.5);
-      if (shuffled.join("") === scrItem.word && chars.length > 1) shuffled.reverse();
-      scrTiles = shuffled.map((ch, idx) => ({ id: idx, ch, used: false }));
-      scrPicked = [];
-      scrambleFeedback.textContent = "";
-      renderScramble();
-    }
-    function renderScramble() {
-      scrambleHint.textContent = `${scrItem.hint} (${scrItem.word.length} أحرف)`;
-      scrambleSlots.innerHTML = Array.from({ length: scrItem.word.length }, (_, i) => {
-        const tileId = scrPicked[i];
-        const tile = scrTiles.find(t => t.id === tileId);
-        return `<button class="letter-slot ${tile ? "filled" : ""}" type="button" onclick="unpickTile(${i})">${tile ? tile.ch : ""}</button>`;
-      }).join("");
-      scramblePool.innerHTML = scrTiles.map(t => `<button class="letter-tile" type="button" ${t.used ? "disabled" : ""} onclick="pickTile(${t.id})">${t.ch}</button>`).join("");
-    }
-    window.pickTile = (id) => {
-      if (scrPicked.length >= scrItem.word.length) return;
-      const tile = scrTiles.find(t => t.id === id);
-      if (!tile || tile.used) return;
-      tile.used = true; scrPicked.push(id); renderScramble();
+    /* 1. البحث عن الكلمات (7×7) */
+    const WORD_BANKS = {
+      "البيت": ["باب","نافذة","سرير","مطبخ","كرسي","مصباح","حديقة","شرفة","سجادة","مفتاح","خزانة","مرآة"],
+      "الصحة": ["ماء","نوم","راحة","مشي","هواء","نفس","شمس","نبض","قلب","هدوء","نشاط","توازن"],
+      "الغذاء": ["خبز","تمر","لبن","تفاح","عسل","حساء","زيت","ليمون","رمان","أرز","تين","جزر"],
+      "الطبيعة": ["نهر","جبل","بحر","زهرة","غيم","ورقة","ندى","وادي","سهل","سماء","نجم","شجر"],
+      "السفر": ["قطار","مطار","خريطة","حقيبة","جواز","ميناء","رحلة","طريق","فندق","بوصلة","مقعد","تذكرة"],
+      "العائلة": ["أب","أم","أخ","أخت","جد","جدة","ابن","ابنة","حفيد","خال","عم","جار"],
+      "الأوقات": ["فجر","صباح","ظهر","عصر","مغرب","ليل","أسبوع","شهر","عام","ربيع","صيف","شتاء"],
+      "الرياضة": ["سباحة","ركض","قفز","كرة","مرونة","قوة","لياقة","دراجة","إحماء","تمدد","هدف","فوز"]
     };
-    window.unpickTile = (slotIdx) => {
-      const tileId = scrPicked[slotIdx];
-      if (tileId === undefined) return;
-      const tile = scrTiles.find(t => t.id === tileId);
-      if (tile) tile.used = false;
-      scrPicked.splice(slotIdx, 1); renderScramble();
-    };
-    clearScrambleBtn.onclick = () => { scrTiles.forEach(t => t.used = false); scrPicked = []; scrambleFeedback.textContent = ""; renderScramble(); };
-    checkScrambleBtn.onclick = () => {
-      const guess = scrPicked.map(id => scrTiles.find(t => t.id === id)?.ch || "").join("");
-      if (guess.length < scrItem.word.length) return scrambleFeedback.textContent = "أكمل جميع الحروف أولاً.";
-      scrambleFeedback.textContent = guess === scrItem.word ? `ممتاز! الكلمة الصحيحة هي «${scrItem.word}».` : "ليست مطابقة — جرّب إعادة الترتيب.";
-    };
-    nextScrambleBtn.onclick = initScramble;
-
-    /* لعبة الذاكرة البصرية بالألوان */
-    const SIMON_PADS = [
-      { id: 0, label: "أخضر", color: "#15803d" },
-      { id: 1, label: "أزرق", color: "#1d4ed8" },
-      { id: 2, label: "عنابي", color: "#b91c1c" },
-      { id: 3, label: "برتقالي", color: "#d97706" }
-    ];
-    let simonSeq = [], simonStep = 0, simonPlaying = false;
-    function renderSimonPads() {
-      simonGrid.innerHTML = SIMON_PADS.map(p => `<button class="simon-pad" id="simonPad${p.id}" style="background:${p.color}" type="button" onclick="pressSimon(${p.id})">${p.label}</button>`).join("");
-    }
-    function flashPad(id, ms = 420) {
-      const el = document.getElementById("simonPad" + id);
-      if (!el) return;
-      el.classList.add("lit");
-      setTimeout(() => el.classList.remove("lit"), ms);
-    }
-    function playSimonSequence() {
-      simonPlaying = true; simonStep = 0;
-      simonStatus.textContent = `راقب التسلسل (المستوى ${simonSeq.length})...`;
-      simonSeq.forEach((padId, i) => {
-        setTimeout(() => {
-          flashPad(padId, 380);
-          if (i === simonSeq.length - 1) setTimeout(() => { simonPlaying = false; simonStatus.textContent = "دورك الآن: أعد الضغط على الألوان بنفس الترتيب."; }, 460);
-        }, (i + 1) * 620);
+    const ARAB_LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+    const DIRS = [[0,1],[1,0],[1,1],[0,-1]];
+    let wsBoard = [], wsTargetWords = [], wsFound = new Set(), wsPicked = [], wsHintCell = "", wsCompletedScored = false;
+    function initWordSearch(forceDaily = false) {
+      const seedId = pickFreshSeed("ws", 250, forceDaily);
+      rememberSeed("ws", seedId);
+      const rng = seededRng(seedId);
+      const cats = Object.keys(WORD_BANKS);
+      const cat = cats[Math.floor(rng() * cats.length)];
+      const words = [...WORD_BANKS[cat]].sort(() => rng() - 0.5).slice(0, 4);
+      const size = 7;
+      wsBoard = Array.from({ length: size }, () => Array(size).fill(""));
+      wsFound = new Set(); wsPicked = []; wsTargetWords = []; wsHintCell = ""; wsCompletedScored = false;
+      words.forEach((w) => {
+        const shuffledDirs = [...DIRS].sort(() => rng() - 0.5);
+        let placed = false;
+        for (const [dr, dc] of shuffledDirs) {
+          for (let t = 0; t < 25 && !placed; t++) {
+            const r = Math.floor(rng() * size), c = Math.floor(rng() * size);
+            const endR = r + dr * (w.length - 1), endC = c + dc * (w.length - 1);
+            if (endR < 0 || endR >= size || endC < 0 || endC >= size) continue;
+            const cells = []; let ok = true;
+            for (let k = 0; k < w.length; k++) {
+              const rr = r + dr * k, cc = c + dc * k;
+              if (wsBoard[rr][cc] && wsBoard[rr][cc] !== w[k]) { ok = false; break; }
+              cells.push(`${rr},${cc}`);
+            }
+            if (ok) {
+              cells.forEach((key, k) => { const [rr, cc] = key.split(",").map(Number); wsBoard[rr][cc] = w[k]; });
+              wsTargetWords.push({ word: w, cells }); placed = true;
+            }
+          }
+        }
       });
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!wsBoard[r][c]) wsBoard[r][c] = ARAB_LETTERS[Math.floor(rng() * ARAB_LETTERS.length)];
+      wsMeta.textContent = `الفئة: ${cat} (${wsTargetWords.length} كلمات) ${forceDaily ? "• تحدي اليوم" : ""}`;
+      wsStatus.textContent = "";
+      renderWordSearch();
     }
-    window.pressSimon = (id) => {
-      if (simonPlaying || !simonSeq.length) return;
-      flashPad(id, 220);
-      if (simonSeq[simonStep] !== id) { simonStatus.textContent = `انتهت الجولة عند المستوى ${simonSeq.length}. اضغط «بدء جولة جديدة».`; simonSeq = []; return; }
-      simonStep++;
-      if (simonStep === simonSeq.length) {
-        simonStatus.textContent = `أحسنت! اجتزت المستوى ${simonSeq.length}...`;
-        setTimeout(() => { simonSeq.push(Math.floor(Math.random() * SIMON_PADS.length)); playSimonSequence(); }, 700);
+    function renderWordSearch() {
+      const foundCells = new Set();
+      wsTargetWords.forEach(item => { if (wsFound.has(item.word)) item.cells.forEach(k => foundCells.add(k)); });
+      wsWords.innerHTML = wsTargetWords.map(item => `<span class="pill ${wsFound.has(item.word) ? "ok" : ""}">${item.word}</span>`).join("");
+      wsGrid.innerHTML = wsBoard.flatMap((row, r) => row.map((ch, c) => {
+        const key = `${r},${c}`;
+        const cls = foundCells.has(key) ? "found" : (wsPicked.includes(key) ? "picked" : (wsHintCell === key ? "hinted" : ""));
+        return `<button class="ws-cell ${cls}" type="button" onclick="pickWsCell('${key}')">${ch}</button>`;
+      })).join("");
+      wsBest.textContent = `أفضل إنجاز: ${loadJson(STORAGE.gameBest, {}).ws || 0}`;
+    }
+    window.pickWsCell = (key) => {
+      if (wsPicked.includes(key)) wsPicked = wsPicked.filter(x => x !== key); else wsPicked.push(key);
+      if (wsHintCell === key) wsHintCell = "";
+      wsTargetWords.forEach(item => {
+        if (!wsFound.has(item.word) && item.cells.length === wsPicked.length && item.cells.every(k => wsPicked.includes(k))) {
+          wsFound.add(item.word); wsPicked = [];
+        }
+      });
+      if (wsFound.size === wsTargetWords.length && wsTargetWords.length && !wsCompletedScored) {
+        wsCompletedScored = true;
+        const gb = loadJson(STORAGE.gameBest, {}); gb.ws = (gb.ws || 0) + 1; saveJson(STORAGE.gameBest, gb);
+        wsStatus.textContent = "ممتاز! وجدت كل الكلمات.";
       }
+      renderWordSearch();
     };
-    startSimonBtn.onclick = () => { simonSeq = [Math.floor(Math.random() * SIMON_PADS.length), Math.floor(Math.random() * SIMON_PADS.length)]; playSimonSequence(); };
+    wsHintBtn.onclick = () => {
+      const rem = wsTargetWords.find(item => !wsFound.has(item.word) && item.cells.length);
+      if (!rem) return wsStatus.textContent = "تم العثور على جميع الكلمات.";
+      wsHintCell = rem.cells[0];
+      wsStatus.textContent = `تلميح: أول حرف لكلمة «${rem.word}» محدّد باللون الأصفر.`;
+      renderWordSearch();
+    };
+    wsClearPickBtn.onclick = () => { wsPicked = []; renderWordSearch(); };
+    wsNewBtn.onclick = () => initWordSearch(false);
+    wsDailyBtn.onclick = () => initWordSearch(true);
 
-    const LOGIC_QS = [
-      { q: "أكمل المتتالية: 110 ، 115 ، 120 ، 125 ، ؟", opts: ["128","130","135"], ans: "130", hint: "الزيادة ثابتة بمقدار 5." },
-      { q: "أكمل المتتالية: 2 ، 4 ، 8 ، 16 ، ؟", opts: ["24","32","30"], ans: "32", hint: "مضاعفة كل رقم × 2." },
-      { q: "أكمل المتتالية: 100 ، 92 ، 84 ، 76 ، ؟", opts: ["70","68","66"], ans: "68", hint: "طرح 8 في كل خطوة." }
+    /* 2. سودوكو 4×4 مع تلميح وتصحيح الأخطاء */
+    const SDK_TEMPLATES = [
+      [1,2,3,4, 3,4,1,2, 2,1,4,3, 4,3,2,1],
+      [2,1,4,3, 4,3,2,1, 1,2,3,4, 3,4,1,2],
+      [1,3,2,4, 2,4,1,3, 3,1,4,2, 4,2,3,1],
+      [4,2,1,3, 3,1,4,2, 2,4,3,1, 1,3,2,4]
     ];
-    let curLogic = null;
-    function renderLogic() { curLogic = LOGIC_QS[Math.floor(Math.random() * LOGIC_QS.length)]; logicQuestion.textContent = curLogic.q; logicFeedback.textContent = ""; logicOptions.innerHTML = curLogic.opts.map(o => `<button class="btn" type="button" onclick="ansLogic('${o}')">${o}</button>`).join(""); }
-    window.ansLogic = (o) => { logicFeedback.textContent = o === curLogic.ans ? "إجابة صحيحة وممتازة." : `غير دقيقة — ${curLogic.hint}`; };
-    nextLogicBtn.onclick = renderLogic;
-
-    const PAIR_ITEMS = ["💊","🩺","💧","🥗","🚶","❤️"];
-    let pairDeck = [], pairOpen = [], pairMatched = new Set(), pairMoves = 0;
-    function initPairs() { pairDeck = [...PAIR_ITEMS, ...PAIR_ITEMS].sort(() => Math.random() - 0.5); pairOpen = []; pairMatched = new Set(); pairMoves = 0; renderPairs(); }
-    function renderPairs() {
-      pairsMeta.textContent = `المحاولات: ${pairMoves} | المطابق: ${pairMatched.size / 2}/${PAIR_ITEMS.length}`;
-      pairsGrid.innerHTML = pairDeck.map((sym, i) => { const show = pairOpen.includes(i) || pairMatched.has(i); return `<button class="pair-card ${pairMatched.has(i) ? "matched" : show ? "open" : ""}" type="button" onclick="flipPair(${i})">${show ? sym : "؟"}</button>`; }).join("");
+    let sdkSol = [], sdkGridVals = [], sdkFixed = [], sdkHinted = [], sdkWrong = [], sdkSel = 0, sdkHintsUsed = 0, sdkSolved = false;
+    function transformSudoku(base, rng) {
+      let g = [...base];
+      if (rng() > 0.5) {
+        const swap = (a,b) => { for (let c=0;c<4;c++){ const t=g[a*4+c]; g[a*4+c]=g[b*4+c]; g[b*4+c]=t; } };
+        if (rng() > 0.5) swap(0,1); if (rng() > 0.5) swap(2,3);
+      }
+      if (rng() > 0.5) {
+        const t = Array(16);
+        for (let r=0;r<4;r++) for (let c=0;c<4;c++) t[c*4+r] = g[r*4+c];
+        g = t;
+      }
+      const map = [1,2,3,4].sort(() => rng() - 0.5);
+      return g.map(n => map[n - 1]);
     }
-    window.flipPair = (i) => {
-      if (pairOpen.length === 2 || pairOpen.includes(i) || pairMatched.has(i)) return;
-      pairOpen.push(i); renderPairs();
-      if (pairOpen.length === 2) { pairMoves++; const [a, b] = pairOpen; if (pairDeck[a] === pairDeck[b]) { pairMatched.add(a); pairMatched.add(b); pairOpen = []; renderPairs(); } else setTimeout(() => { pairOpen = []; renderPairs(); }, 650); }
+    function initSudoku(forceDaily = false) {
+      const seedId = pickFreshSeed("sdk", 300, forceDaily);
+      rememberSeed("sdk", seedId);
+      const rng = seededRng(seedId);
+      const tpl = SDK_TEMPLATES[Math.floor(rng() * SDK_TEMPLATES.length)];
+      sdkSol = transformSudoku(tpl, rng);
+      const mask = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].sort(() => rng() - 0.5).slice(0, 7);
+      sdkFixed = Array(16).fill(true); sdkHinted = Array(16).fill(false); sdkWrong = Array(16).fill(false);
+      sdkGridVals = [...sdkSol];
+      mask.forEach(i => { sdkFixed[i] = false; sdkGridVals[i] = 0; });
+      sdkSel = mask[0] ?? 0; sdkHintsUsed = 0; sdkSolved = false;
+      sdkStatus.textContent = forceDaily ? "تحدي اليوم جاهز." : "";
+      renderSudoku();
+    }
+    function renderSudoku() {
+      sdkGrid.innerHTML = sdkGridVals.map((v, i) => {
+        const cls = [
+          "sudoku-cell",
+          sdkFixed[i] ? "fixed" : "",
+          sdkHinted[i] ? "hinted" : "",
+          sdkWrong[i] ? "wrong" : "",
+          sdkSel === i ? "selected" : ""
+        ].filter(Boolean).join(" ");
+        return `<button class="${cls}" type="button" onclick="selectSdk(${i})">${v || ""}</button>`;
+      }).join("");
+      sdkPalette.innerHTML = [1,2,3,4].map(n => `<button class="btn" type="button" onclick="setSdkVal(${n})">${n}</button>`).join("") + `<button class="btn danger" type="button" onclick="setSdkVal(0)">مسح</button>`;
+      sdkHintsUsed.textContent = `التلميحات: ${sdkHintsUsed}`;
+      sdkBest.textContent = `الجولات المكتملة: ${loadJson(STORAGE.gameBest, {}).sdk || 0}`;
+    }
+    window.selectSdk = (i) => { sdkSel = i; renderSudoku(); };
+    window.setSdkVal = (n) => {
+      if (sdkFixed[sdkSel] || sdkHinted[sdkSel]) return;
+      sdkGridVals[sdkSel] = n; sdkWrong[sdkSel] = false; sdkStatus.textContent = "";
+      renderSudoku();
     };
-    resetPairsBtn.onclick = initPairs;
+    sdkHintBtn.onclick = () => {
+      let target = -1;
+      if (!sdkFixed[sdkSel] && !sdkHinted[sdkSel] && sdkGridVals[sdkSel] !== sdkSol[sdkSel]) target = sdkSel;
+      if (target === -1) target = sdkGridVals.findIndex((v, i) => !sdkFixed[i] && !sdkHinted[i] && v !== sdkSol[i]);
+      if (target === -1) return sdkStatus.textContent = "جميع الخانات صحيحة بالفعل.";
+      sdkGridVals[target] = sdkSol[target];
+      sdkHinted[target] = true;
+      sdkWrong[target] = false;
+      sdkSel = target;
+      sdkHintsUsed++;
+      sdkStatus.textContent = `تم كشف خانة واحدة بتلميح (الرقم ${sdkSol[target]}).`;
+      if (sdkGridVals.every((v, i) => v === sdkSol[i]) && !sdkSolved) {
+        sdkSolved = true;
+        const gb = loadJson(STORAGE.gameBest, {}); gb.sdk = (gb.sdk || 0) + 1; saveJson(STORAGE.gameBest, gb);
+        sdkStatus.textContent = "أحسنت! اكتمل السودوكو بالكامل.";
+      }
+      renderSudoku();
+    };
+    sdkClearBtn.onclick = () => {
+      sdkGridVals = sdkGridVals.map((v, i) => (sdkFixed[i] || sdkHinted[i]) ? v : 0);
+      sdkWrong = Array(16).fill(false);
+      sdkStatus.textContent = "تم مسح محاولاتك غير المثبّتة.";
+      renderSudoku();
+    };
+    sdkCheckBtn.onclick = () => {
+      sdkWrong = sdkGridVals.map((v, i) => v !== 0 && v !== sdkSol[i]);
+      const missing = sdkGridVals.filter(v => v === 0).length;
+      const wrongCount = sdkWrong.filter(Boolean).length;
+      if (missing === 0 && wrongCount === 0) {
+        if (!sdkSolved) {
+          sdkSolved = true;
+          const gb = loadJson(STORAGE.gameBest, {}); gb.sdk = (gb.sdk || 0) + 1; saveJson(STORAGE.gameBest, gb);
+        }
+        sdkStatus.textContent = "أحسنت! الحل صحيح بالكامل.";
+      } else {
+        sdkStatus.textContent = `متبقٍ: ${missing} خانة فارغة • أخطاء ظاهرة: ${wrongCount}`;
+      }
+      renderSudoku();
+    };
+    sdkNewBtn.onclick = () => initSudoku(false);
+    sdkDailyBtn.onclick = () => initSudoku(true);
 
-    /* بوابة الإعلانات مع تثبيت المفضلة */
+    /* 3. البازل المنزلق 3×3 */
+    const SLIDE_ICONS = { 1:"🩺", 2:"💊", 3:"💧", 4:"🥗", 5:"🚶", 6:"❤️", 7:"☀️", 8:"🌙", 0:"" };
+    const SLIDE_LETTERS = { 1:"أ", 2:"ب", 3:"ت", 4:"ث", 5:"ج", 6:"ح", 7:"خ", 8:"د", 0:"" };
+    let slideArr = [], slideMovesCount = 0, slideSolved = false;
+    function initSlide() {
+      const seedId = pickFreshSeed("slide", 200, false);
+      rememberSeed("slide", seedId);
+      const rng = seededRng(seedId);
+      slideArr = [1,2,3,4,5,6,7,8,0];
+      let empty = 8, lastEmpty = -1;
+      const steps = Number(slideDiffSelect.value || 22);
+      for (let s = 0; s < steps; s++) {
+        const neigh = [empty-1, empty+1, empty-3, empty+3].filter(n => n >= 0 && n < 9 && n !== lastEmpty && !(empty%3===0 && n===empty-1) && !(empty%3===2 && n===empty+1));
+        const pick = neigh[Math.floor(rng() * neigh.length)];
+        [slideArr[empty], slideArr[pick]] = [slideArr[pick], slideArr[empty]];
+        lastEmpty = empty; empty = pick;
+      }
+      slideMovesCount = 0; slideSolved = false; slideStatus.textContent = ""; renderSlide();
+    }
+    function renderSlide() {
+      const mode = slideModeSelect.value;
+      slideGrid.innerHTML = slideArr.map((v, i) => {
+        const label = v === 0 ? "" : (mode === "icons" ? SLIDE_ICONS[v] : mode === "letters" ? SLIDE_LETTERS[v] : v);
+        return `<button class="slide-tile ${v === 0 ? "empty" : ""}" type="button" onclick="moveSlide(${i})">${label}</button>`;
+      }).join("");
+      slideMoves.textContent = `الحركات: ${slideMovesCount}`;
+      const best = loadJson(STORAGE.gameBest, {}).slide;
+      slideBest.textContent = `أقل حركات: ${best ?? "—"}`;
+    }
+    window.moveSlide = (i) => {
+      if (slideSolved) return;
+      const empty = slideArr.indexOf(0);
+      const valid = Math.abs(empty - i) === 3 || (Math.abs(empty - i) === 1 && Math.floor(empty/3) === Math.floor(i/3));
+      if (!valid) return;
+      [slideArr[empty], slideArr[i]] = [slideArr[i], slideArr[empty]];
+      slideMovesCount++;
+      if ([1,2,3,4,5,6,7,8,0].every((v, idx) => slideArr[idx] === v)) {
+        slideSolved = true;
+        const gb = loadJson(STORAGE.gameBest, {});
+        if (!gb.slide || slideMovesCount < gb.slide) gb.slide = slideMovesCount;
+        saveJson(STORAGE.gameBest, gb);
+        slideStatus.textContent = `ممتاز! اكتمل الترتيب في ${slideMovesCount} حركة. اضغط «ترتيب جديد» لجولة أخرى.`;
+      }
+      renderSlide();
+    };
+    slideNewBtn.onclick = initSlide;
+    slideModeSelect.onchange = renderSlide;
+    slideDiffSelect.onchange = initSlide;
+
+    /* 4. الحساب الذهني مع قفل مؤقت ضد التكرار */
+    let mathCur = null, mathSessionScore = 0, mathStreak = 0, mathLocked = false, mathTimer = null;
+    function initMath(forceDaily = false) {
+      clearTimeout(mathTimer); mathLocked = false;
+      const seedId = pickFreshSeed("math", 500, forceDaily);
+      rememberSeed("math", seedId);
+      const rng = seededRng(seedId);
+      const kind = Math.floor(rng() * 5);
+      let q = "", ans = "", opts = [];
+      if (kind === 0) {
+        const a = 10 + Math.floor(rng() * 60), b = 5 + Math.floor(rng() * 35);
+        ans = String(a + b); q = `${a} + ${b} = ؟`;
+        opts = [ans, String(a+b+2), String(a+b-3), String(a+b+6)];
+      } else if (kind === 1) {
+        const a = 40 + Math.floor(rng() * 60), b = 5 + Math.floor(rng() * 30);
+        ans = String(a - b); q = `${a} - ${b} = ؟`;
+        opts = [ans, String(a-b+4), String(Math.max(1,a-b-2)), String(a-b+9)];
+      } else if (kind === 2) {
+        const a = 2 + Math.floor(rng() * 9), b = 2 + Math.floor(rng() * 9);
+        ans = String(a * b); q = `${a} × ${b} = ؟`;
+        opts = [ans, String(a*b+a), String(Math.max(1,a*b-b)), String(a+b)];
+      } else if (kind === 3) {
+        const start = 5 + Math.floor(rng() * 30), step = 2 + Math.floor(rng() * 7);
+        ans = String(start + step * 3);
+        q = `أكمل النمط: ${start} ، ${start+step} ، ${start+step*2} ، ؟`;
+        opts = [ans, String(start+step*2+1), String(start+step*4), String(start+step)];
+      } else {
+        const left = 20 + Math.floor(rng() * 50), right = left + (Math.floor(rng() * 3) - 1) * 7;
+        ans = left > right ? ">" : left < right ? "<" : "=";
+        q = `قارن: ${left}  [ ؟ ]  ${right}`;
+        opts = [">", "<", "=", "≠"];
+      }
+      const uniqueOpts = [...new Set(opts)].sort(() => rng() - 0.5);
+      mathCur = { q, ans, opts: uniqueOpts };
+      mathQuestion.textContent = mathCur.q;
+      mathOptions.innerHTML = mathCur.opts.map(o => `<button class="btn math-opt" type="button" onclick="answerMath('${o}')">${o}</button>`).join("");
+      mathFeedback.textContent = forceDaily ? "مسألة تحدي اليوم" : "";
+    }
+    window.answerMath = (val) => {
+      if (!mathCur || mathLocked) return;
+      if (val === mathCur.ans) {
+        mathLocked = true;
+        document.querySelectorAll(".math-opt").forEach(b => b.disabled = true);
+        mathSessionScore++; mathStreak++;
+        const gb = loadJson(STORAGE.gameBest, {});
+        if (mathStreak > (gb.math || 0)) gb.math = mathStreak;
+        saveJson(STORAGE.gameBest, gb);
+        mathFeedback.textContent = "إجابة صحيحة ✓";
+        mathTimer = setTimeout(() => initMath(false), 750);
+      } else {
+        mathStreak = 0;
+        mathFeedback.textContent = `الصحيح هو ${mathCur.ans}`;
+      }
+      mathScore.textContent = `الصحيحة: ${mathSessionScore}`;
+      mathBest.textContent = `أفضل سلسلة: ${loadJson(STORAGE.gameBest, {}).math || 0}`;
+    };
+    mathNewBtn.onclick = () => initMath(false);
+    mathDailyBtn.onclick = () => initMath(true);
+    loadDailyAllBtn.onclick = () => { dailySeedPill.textContent = localDateKey(0); initWordSearch(true); initSudoku(true); initMath(true); };
+
+    /* بوابة الإعلانات وربط CSV */
+    function detectCategory(ad) {
+      const explicit = String(ad?.category || "").trim();
+      if (explicit === "إدارة التطبيق") return "إدارة التطبيق";
+      const raw = String(explicit || ad?.tier || "").trim();
+      const text = `${raw} ${ad?.title || ""} ${ad?.notes || ""}`.toLowerCase();
+      if (/صيدل|دواء|pharm/.test(text)) return "صيدليات";
+      if (/عياد|طبيب|دكتور|مستشف|clinic|dr/.test(text)) return "عيادات";
+      if (/مختبر|تحليل|أشع|lab/.test(text)) return "مختبرات";
+      if (/تمريض|رعاية|مرافق|home/.test(text)) return "رعاية منزلية";
+      return raw || "خدمات صحية";
+    }
+    function categoryIcon(cat) {
+      if (cat === "إدارة التطبيق") return "⚙️";
+      if (cat === "صيدليات") return "💊";
+      if (cat === "عيادات") return "🩺";
+      if (cat === "مختبرات") return "🧪";
+      if (cat === "رعاية منزلية") return "🏡";
+      return "🏥";
+    }
+    function buildContactInfo(ad) {
+      const title = ad?.title || "معلن", cat = detectCategory(ad), rawUrl = String(ad?.url || "").trim();
+      const phone = extractPhone(ad?.phone || rawUrl);
+      let waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول: " + title)}`;
+      if (phone) waUrl = `https://wa.me/${phone}?text=${encodeURIComponent("استفسار حول: " + title)}`;
+      else { try { const u = new URL(rawUrl); if (u.protocol === "https:" || u.protocol === "http:") waUrl = u.toString(); } catch {} }
+      return { title, cat, phone, address: ad?.address || "غير محدد", hours: ad?.hours || "غير محددة", notes: ad?.notes || "", waUrl, callUrl: phone ? `tel:+${phone}` : "" };
+    }
+    let activeContact = null;
+    function openContactDialog(ad) {
+      const info = buildContactInfo(ad); activeContact = info;
+      contactTitle.textContent = `${categoryIcon(info.cat)} ${info.title}`;
+      contactCategoryBadge.textContent = info.cat;
+      contactDetailsBox.innerHTML = `<div><strong>الفئة:</strong> ${info.cat}</div><div><strong>العنوان:</strong> ${info.address}</div><div><strong>أوقات العمل:</strong> ${info.hours}</div><div><strong>الهاتف / واتساب:</strong> ${info.phone ? `+${info.phone}` : "متاح عبر الرسائل"}</div>${info.notes ? `<div><strong>تفاصيل إضافية:</strong> ${info.notes}</div>` : ""}`;
+      contactCallBtn.style.display = info.callUrl ? "inline-flex" : "none";
+      contactDialog.showModal();
+    }
+    contactWaBtn.onclick = () => { if (activeContact) window.open(activeContact.waUrl, "_blank", "noopener,noreferrer"); };
+    contactCallBtn.onclick = () => { if (activeContact?.callUrl) window.location.href = activeContact.callUrl; };
+    closeContactBtn.onclick = () => contactDialog.close();
+
+    function parseCsvLine(line) {
+      const out = []; let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+        else if (ch === "," && !inQ) { out.push(cur.trim()); cur = ""; } else cur += ch;
+      }
+      out.push(cur.trim()); return out;
+    }
+
     let allActiveAds = [], currentAdObj = null, barTimer = null, barIdx = 0;
     function getFavAds() { return new Set(loadJson(STORAGE.favAds, [])); }
-    window.toggleFavAd = (title) => {
-      const s = getFavAds();
-      s.has(title) ? s.delete(title) : s.add(title);
-      saveJson(STORAGE.favAds, [...s]);
-      renderPortalList();
-    };
+    window.toggleFavAd = (title) => { const s = getFavAds(); s.has(title) ? s.delete(title) : s.add(title); saveJson(STORAGE.favAds, [...s]); renderPortalList(); };
     function populateCategorySelect() {
       const prev = portalCategorySelect.value || "الكل";
       const cats = ["الكل", ...new Set(allActiveAds.map(r => detectCategory(r)))];
@@ -1296,24 +1638,11 @@
       portalCategorySelect.value = cats.includes(prev) ? prev : "الكل";
     }
     function renderPortalList() {
-      const q = (portalSearchInput.value || "").trim().toLowerCase(), cat = portalCategorySelect.value || "الكل";
-      const favs = getFavAds();
+      const q = (portalSearchInput.value || "").trim().toLowerCase(), cat = portalCategorySelect.value || "الكل", favs = getFavAds();
       const items = allActiveAds.map((r, i) => ({ ...r, idx: i, cat: detectCategory(r), isFav: favs.has(r.title) }))
-        .filter(item => {
-          if (cat !== "الكل" && item.cat !== cat) return false;
-          if (q && !`${item.title} ${item.cat} ${item.address} ${item.hours} ${item.notes} ${item.url}`.toLowerCase().includes(q)) return false;
-          return true;
-        })
+        .filter(item => (cat === "الكل" || item.cat === cat) && (!q || `${item.title} ${item.cat} ${item.address} ${item.hours} ${item.notes} ${item.url}`.toLowerCase().includes(q)))
         .sort((a, b) => Number(b.isFav) - Number(a.isFav));
-      portalList.innerHTML = items.length
-        ? items.map(r => `<div class="portal-item ${r.isFav ? "fav" : ""}">
-            <div><strong>${r.isFav ? "⭐ " : ""}${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div>
-            <div class="row" style="margin:0">
-              <button class="btn ${r.isFav ? "fav-on" : ""}" type="button" onclick="toggleFavAd('${r.title.replace(/'/g, "\\'")}')">${r.isFav ? "مثبّت" : "تثبيت"}</button>
-              <button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تفاصيل</button>
-            </div>
-          </div>`).join("")
-        : `<div style="color:var(--muted);font-size:0.94rem">لا توجد نتائج مطابقة.</div>`;
+      portalList.innerHTML = items.length ? items.map(r => `<div class="portal-item ${r.isFav ? "fav" : ""}"><div><strong>${r.isFav ? "⭐ " : ""}${categoryIcon(r.cat)} ${r.title}</strong><div style="font-size:0.84rem;color:var(--muted)">${r.cat}${r.address ? ` — ${r.address}` : ""}</div></div><div class="row" style="margin:0"><button class="btn ${r.isFav ? "fav-on" : ""}" type="button" onclick="toggleFavAd('${r.title.replace(/'/g, "\\'")}')">${r.isFav ? "مثبّت" : "تثبيت"}</button><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تفاصيل</button></div></div>`).join("") : `<div style="color:var(--muted);font-size:0.94rem">لا توجد نتائج مطابقة.</div>`;
     }
     window.openPortalAd = (idx) => { if (allActiveAds[idx]) openContactDialog(allActiveAds[idx]); };
     function applyAds(rows) {
@@ -1344,39 +1673,17 @@
       try { const res = await fetch(ADS_CSV_URL, { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); const rows = parseAdsCsv(await res.text()); saveJson(STORAGE.adsCache, rows); applyAds(rows); } catch {}
     }
 
-    /* نسخ واستعادة JSON محلياً داخل عن التطبيق */
-    exportJsonBtn.onclick = async () => {
-      const bundle = JSON.stringify({
-        readings: loadJson(STORAGE.readings, []), symptoms: loadJson(STORAGE.symptoms, {}),
-        emergency: loadJson(STORAGE.emergency, {}), companions: loadJson(STORAGE.companions, []),
-        meds: loadJson(STORAGE.meds, []), tasks: loadJson(STORAGE.tasks, [])
-      }, null, 2);
-      try { await navigator.clipboard.writeText(bundle); alert("تم نسخ النسخة الاحتياطية (JSON)."); } catch { prompt("انسخ JSON:", bundle); }
-    };
-    importJsonBtn.onclick = () => {
-      const raw = prompt("الصق نص JSON الاحتياطي هنا:");
-      if (!raw) return;
-      try {
-        const d = JSON.parse(raw);
-        if (d.readings) saveJson(STORAGE.readings, d.readings);
-        if (d.symptoms) saveJson(STORAGE.symptoms, d.symptoms);
-        if (d.emergency) saveJson(STORAGE.emergency, d.emergency);
-        if (d.companions) saveJson(STORAGE.companions, d.companions);
-        if (d.meds) saveJson(STORAGE.meds, d.meds);
-        if (d.tasks) saveJson(STORAGE.tasks, d.tasks);
-        renderSymptoms(); renderMeds(); renderTasks(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport();
-        alert("تمت الاستعادة بنجاح.");
-      } catch { alert("صيغة JSON غير صحيحة."); }
-    };
-
     refreshAdsBtn.onclick = loadAds;
     advertiseBtn.onclick = () => openContactDialog({ title: "إدارة مرافقي الصحي", category: "إدارة التطبيق", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     supportWaBtn.onclick = () => openContactDialog({ title: "دعم مرافقي الصحي", category: "إدارة التطبيق", url: ADMIN_WHATSAPP, address: "تواصل مباشر عبر واتساب", hours: "متاح" });
     legalBtn.onclick = () => legalDialog.showModal();
     closeLegalBtn.onclick = () => legalDialog.close();
 
+    dailySeedPill.textContent = localDateKey(0);
     applyFontScale();
-    renderSymptoms(); renderMeds(); renderTasks(); initScramble(); renderSimonPads(); renderLogic(); initPairs(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); loadAds(); syncTopOffset();
+    renderSymptoms(); renderMeds(); renderTasks(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport();
+    initWordSearch(true); initSudoku(true); initSlide(); initMath(true);
+    loadAds(); syncTopOffset();
   </script>
 </body>
 </html>
