@@ -1,11 +1,3 @@
-إليك ملف `index.html` الكامل بعد تطبيق كل التعديلات والاقتراحات التي اعتمدناها:
-
-* **رأس التطبيق:** اسم **مرافقي الصحي** داخل كتلة لونية بارزة (`--brand`) مع نص أبيض واضح، وأزرار علوية متوازنة في صف واحد.
-* **الشريط الإعلاني السفلي:** زر **«تفاصيل»** بدلاً من «تواصل» لفتح بطاقة المعلن الكاملة أولاً.
-* **نافذة «أعلن معنا»:** الفئة مثبتة كـ **«إدارة التطبيق»** دون أي تسرب لكلمة «رعاية منزلية».
-* **نافذة «عن التطبيق»:** مضغوطة ومتناسقة على الهاتف مع زر إغلاق واضح وتذييل متوازن يحافظ على `© 2026 مرافقي الصحي` في المنتصف.
-
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -40,8 +32,7 @@
       background: var(--card);
       border-bottom: 1px solid var(--line);
       padding: 12px 16px;
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 20;
       box-shadow: 0 2px 10px rgba(15, 32, 39, 0.04);
     }
@@ -88,6 +79,10 @@
       border-bottom: 1px solid var(--line);
       overflow-x: auto;
       justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      box-shadow: 0 3px 10px rgba(15, 32, 39, 0.08);
     }
     nav button {
       border: 1.5px solid var(--line);
@@ -176,12 +171,20 @@
       font-weight: 800;
       border: 0;
       border-radius: 14px;
-      background: #15803d;
+      background: linear-gradient(135deg, #16a34a, #0d9488);
       color: #fff;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
       cursor: pointer;
     }
-    .checkin-btn.done { background: var(--brand); }
-    .checkin-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .checkin-btn:active:not(:disabled) { transform: scale(0.99); }
+    .checkin-btn.done {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.35);
+      border: 2px solid #fed7aa;
+    }
+    .checkin-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
     .companion-checkin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -1092,4 +1095,3 @@
   </script>
 </body>
 </html>
-```
