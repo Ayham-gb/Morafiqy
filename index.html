@@ -24,7 +24,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 132px;
+      padding-bottom: 134px;
     }
     header {
       background: var(--card);
@@ -74,7 +74,7 @@
       color: var(--primary-ink);
       border-color: var(--primary);
     }
-    main { max-width: 900px; margin: 14px auto; padding: 0 14px; }
+    main { max-width: 940px; margin: 14px auto; padding: 0 14px; }
     section { display: none; }
     section.active { display: block; }
     .card {
@@ -197,6 +197,7 @@
     }
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn.wa { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn.call { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn.danger { background: #fef2f2; color: var(--danger); border-color: #fecaca; }
     .btn.active-filter { background: var(--accent); color: #fff; border-color: var(--accent); }
     .pill {
@@ -218,28 +219,28 @@
       line-height: 1.6;
       margin-top: 10px;
     }
+    .cw-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: start; }
     .cw-clues {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       padding: 10px 12px;
       border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.88rem;
+      line-height: 1.65;
     }
     .cw-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      max-width: 340px;
-      margin: 0 auto 12px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      max-width: 420px;
+      margin: 0 auto 10px;
     }
     .cw-cell {
       position: relative;
       aspect-ratio: 1;
       border: 1.5px solid #94a3b8;
-      border-radius: 9px;
-      font-size: 1.3rem;
+      border-radius: 7px;
+      font-size: 1.15rem;
       font-weight: 800;
       background: #fff;
       cursor: pointer;
@@ -250,9 +251,9 @@
     }
     .cw-cell .num {
       position: absolute;
-      top: 3px;
-      right: 5px;
-      font-size: 0.68rem;
+      top: 2px;
+      right: 4px;
+      font-size: 0.62rem;
       color: var(--muted);
       font-weight: 700;
       line-height: 1;
@@ -265,47 +266,33 @@
     .keypad {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       justify-content: center;
       margin-bottom: 10px;
     }
     .keypad button {
-      min-width: 42px;
-      height: 42px;
-      padding: 0 8px;
-      border-radius: 9px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 7px;
+      border-radius: 8px;
       border: 1px solid var(--line);
       background: #f8fafc;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       cursor: pointer;
     }
-    .mem-stage {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .mem-seq {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      font-size: 1.7rem;
-      margin: 8px 0;
-    }
-    .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .mem-card {
-      padding: 16px;
-      font-size: 1.5rem;
+    .pairs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .pair-card {
+      padding: 14px 8px;
       border-radius: 12px;
       border: 1.5px solid var(--line);
-      background: #fff;
-      cursor: pointer;
+      background: #f8fafc;
+      font-size: 1.15rem;
       font-weight: 800;
+      cursor: pointer;
+      min-height: 62px;
     }
-    .mem-card.picked-ok { background: #dcfce7; border-color: var(--ok); }
-    .mem-card.picked-bad { background: #fee2e2; border-color: var(--danger); }
+    .pair-card.open, .pair-card.matched { background: #ecfdf5; border-color: var(--ok); }
     .reading-item {
       border-top: 1px solid var(--line);
       padding: 8px 0;
@@ -357,10 +344,10 @@
     dialog {
       border: 1px solid var(--line);
       border-radius: 14px;
-      max-width: 600px;
+      max-width: 640px;
       width: calc(100% - 24px);
       padding: 16px;
-      max-height: 82vh;
+      max-height: 84vh;
       overflow: auto;
     }
     @media print {
@@ -368,7 +355,10 @@
       section { display: block !important; }
       .card { box-shadow: none; border: 1px solid #000; }
     }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .cw-layout { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -399,22 +389,16 @@
           <strong>الاطمئنان اليومي</strong>
           <span class="pill" id="checkinStatus">لم يُسجّل اليوم</span>
         </div>
-
-        <div class="gate-banner gate-locked" id="healthGateBanner">
-          الخطوة 1: سجّل قراءة صحية لليوم لتفعيل «أنا بخير» الأساسية.
-        </div>
-
+        <div class="gate-banner gate-locked" id="healthGateBanner">الخطوة 1: سجّل قراءة صحية لليوم لتفعيل «أنا بخير» الأساسية.</div>
         <div class="row">
           <button class="checkin-btn" id="imFineBtn" type="button" disabled>تسجيل «أنا بخير اليوم» محلياً</button>
           <button class="btn" id="bypassHealthGateBtn" type="button">تجاوز مؤقت (بدون قياس)</button>
         </div>
-
         <div style="margin-top:12px">
-          <strong style="font-size:0.95rem">أزرار «أنا بخير» الخاصة بالمرافقين (تُفعّل بعد تسجيل الأساسية):</strong>
+          <strong style="font-size:0.95rem">أزرار «أنا بخير» الخاصة بالمرافقين:</strong>
           <div class="companion-checkin-grid" id="companionCheckinButtons"></div>
           <div id="autoSendNotice" style="margin-top:8px;font-size:0.84rem;color:var(--muted)"></div>
         </div>
-
         <div class="stats">
           <div class="stat"><strong id="streakVal">0</strong><span>أيام متتالية</span></div>
           <div class="stat"><strong id="lastTimeVal">—</strong><span>آخر تسجيل</span></div>
@@ -422,6 +406,7 @@
         </div>
         <div class="row">
           <button class="btn" id="copyCheckinBtn" type="button">نسخ رسالة الاطمئنان</button>
+          <button class="btn" id="exportDataBtn" type="button">نسخ بياناتي الاحتياطية</button>
         </div>
       </div>
 
@@ -435,9 +420,7 @@
           <input id="sugarInput" type="number" placeholder="السكر (اختياري)" />
           <input id="noteInput" placeholder="ملاحظة قصيرة (اختياري)" />
         </div>
-        <div class="row">
-          <button class="btn primary" id="saveReadingBtn" type="button">حفظ القراءة وتفعيل اليوم</button>
-        </div>
+        <div class="row"><button class="btn primary" id="saveReadingBtn" type="button">حفظ القراءة وتفعيل اليوم</button></div>
         <div id="readingsList" style="margin-top:8px"></div>
       </div>
 
@@ -447,9 +430,7 @@
           <input id="compName" placeholder="الاسم (مثال: الابن)" />
           <input id="compPhone" placeholder="الرقم الدولي بدون + (مثال: 9639...)" />
         </div>
-        <div class="row">
-          <button class="btn primary" id="addCompanionBtn" type="button">إضافة مرافق</button>
-        </div>
+        <div class="row"><button class="btn primary" id="addCompanionBtn" type="button">إضافة مرافق</button></div>
         <div id="companionList" style="margin-top:8px"></div>
       </div>
     </section>
@@ -473,60 +454,55 @@
     <section id="tab-games">
       <div class="card">
         <div class="top-row">
-          <strong>كلمات متقاطعة (5×5) — بدون همزات منفصلة</strong>
+          <strong>كلمات متقاطعة حقيقية (7×7)</strong>
           <div class="row" style="margin:0">
             <button class="btn" id="cwDirBtn" type="button">الاتجاه: أفقي</button>
             <button class="btn primary" id="newCrosswordBtn" type="button">شبكة جديدة</button>
           </div>
         </div>
-        <p style="color:var(--muted);margin:6px 0 8px;font-size:0.88rem" id="cwMeta"></p>
-        <div class="cw-clues" id="cwClues"></div>
-        <div class="cw-grid" id="cwGrid"></div>
-        <div class="keypad" id="cwKeypad"></div>
-        <div class="row">
-          <button class="btn" id="cwHintBtn" type="button">تلميح حرف</button>
-          <button class="btn primary" id="cwCheckBtn" type="button">تحقق من الشبكة</button>
-          <button class="btn danger" id="cwResetHistoryBtn" type="button">تصفير السجل</button>
+        <p style="color:var(--muted);margin:6px 0 10px;font-size:0.88rem" id="cwMeta"></p>
+        <div class="cw-layout">
+          <div>
+            <div class="cw-grid" id="cwGrid"></div>
+            <div class="keypad" id="cwKeypad"></div>
+            <div class="row">
+              <button class="btn" id="cwHintBtn" type="button">تلميح للخانة</button>
+              <button class="btn primary" id="cwCheckBtn" type="button">تحقق من الشبكة</button>
+              <button class="btn danger" id="cwResetHistoryBtn" type="button">تصفير السجل</button>
+            </div>
+          </div>
+          <div class="cw-clues" id="cwClues"></div>
         </div>
       </div>
 
       <div class="card">
         <div class="top-row">
-          <strong>تمرين الذاكرة السريعة</strong>
-          <span class="pill" id="memScore">أفضل نتيجة: 0</span>
+          <strong>لعبة المنطق والمتتاليات (التركيز الحسابي)</strong>
+          <button class="btn primary" id="nextLogicBtn" type="button">سؤال جديد</button>
         </div>
-        <div class="row">
-          <button class="btn primary" id="startMemBtn" type="button">ابدأ جولة جديدة</button>
-          <span id="memCountdown" style="font-weight:700;color:var(--accent)"></span>
-        </div>
-        <div class="mem-stage">
-          <div id="memPrompt" style="font-weight:700;text-align:center">اضغط «ابدأ جولة جديدة» لعرض الرموز لـ 4 ثوانٍ.</div>
-          <div class="mem-seq" id="memSeq"></div>
-          <div class="mem-grid" id="memGrid"></div>
-        </div>
+        <div id="logicQuestion" style="margin-top:10px;font-size:1.05rem;font-weight:800"></div>
+        <div class="row" id="logicOptions"></div>
+        <div id="logicFeedback" style="margin-top:8px;font-size:0.9rem;color:var(--muted)"></div>
       </div>
 
       <div class="card">
         <div class="top-row">
-          <strong>لعبة ترتيب الأرقام (1 ← 6) للتركيز</strong>
-          <button class="btn primary" id="startNumGameBtn" type="button">خلط الأرقام</button>
+          <strong>مطابقة الأزواج الصحية (4×3)</strong>
+          <button class="btn primary" id="resetPairsBtn" type="button">إعادة اللعب</button>
         </div>
-        <div id="numGameStatus" style="margin-top:8px;font-weight:700;color:var(--muted)">اضغط الأرقام بالترتيب من 1 إلى 6.</div>
-        <div class="mem-grid" id="numGameGrid"></div>
+        <div id="pairsMeta" style="margin-top:8px;font-size:0.9rem;color:var(--muted)"></div>
+        <div class="pairs-grid" id="pairsGrid"></div>
       </div>
     </section>
 
     <section id="tab-ai">
       <div class="card">
         <div class="top-row">
-          <strong>المساعد الذكي (يعمل عند الاتصال بالإنترنت)</strong>
+          <strong>المساعد الذكي (عند الاتصال بالإنترنت)</strong>
           <span class="pill" id="netBadge">فحص الاتصال...</span>
         </div>
-        <p style="font-size:0.88rem;color:var(--muted);margin:6px 0">
-          يُحفظ مفتاح Gemini API محلياً في متصفحك فقط، ويُستخدم لتلخيص القراءات أو صياغة أسئلة للطبيب دون استبدال التشخيص الطبي.
-        </p>
-        <input id="geminiKeyInput" type="password" placeholder="مفتاح Gemini API (اختياري — يُحفظ محلياً)" />
-        <textarea id="aiPromptInput" rows="3" placeholder="اكتب سؤالك أو اطلب تلخيصاً لقراءات آخر 7 أيام..." style="margin-top:8px"></textarea>
+        <input id="geminiKeyInput" type="password" placeholder="مفتاح Gemini API (يُحفظ محلياً في جهازك)" style="margin-top:10px" />
+        <textarea id="aiPromptInput" rows="3" placeholder="اطلب تلخيصاً للقراءات أو أسئلة واضحة للطبيب..." style="margin-top:8px"></textarea>
         <div class="row">
           <button class="btn" id="saveAiKeyBtn" type="button">حفظ المفتاح</button>
           <button class="btn primary" id="askAiBtn" type="button">اسأل المساعد</button>
@@ -544,7 +520,6 @@
         </div>
         <div class="row" id="sosExtraCompanions"></div>
       </div>
-
       <div class="card">
         <strong>بطاقة معلومات المريض</strong>
         <div class="patient-card-preview" id="patientCardPreview"></div>
@@ -561,7 +536,7 @@
         <input id="emLocation" placeholder="العنوان أو أقرب نقطة دالة" style="margin-top:8px" />
         <div class="row">
           <button class="btn primary" id="saveEmergencyBtn" type="button">حفظ بطاقة المريض</button>
-          <a class="btn" id="callDoctorLink" href="#" style="display:none">اتصال هاتفي بالطبيب</a>
+          <a class="btn call" id="callDoctorLink" href="#" style="display:none">اتصال هاتفي بالطبيب</a>
         </div>
       </div>
     </section>
@@ -575,34 +550,50 @@
     <div class="legal-bar">
       <span>© 2026 مرافقي الصحي</span>
       <span id="adStatus">جاهز</span>
-      <button class="btn" id="legalBtn" type="button">تفاصيل</button>
+      <button class="btn" id="legalBtn" type="button">عن التطبيق</button>
     </div>
   </div>
 
+  <dialog id="contactDialog">
+    <strong id="contactTitle">خيارات التواصل</strong>
+    <p id="contactSub" style="font-size:0.88rem;color:var(--muted);margin:6px 0 12px"></p>
+    <div class="row">
+      <button class="btn wa" id="contactWaBtn" type="button">واتساب</button>
+      <button class="btn call" id="contactCallBtn" type="button">مكالمة هاتفية</button>
+      <button class="btn" id="contactCopyBtn" type="button">نسخ الرقم/الرابط</button>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn primary" id="closeContactBtn" type="button">إغلاق</button>
+    </div>
+  </dialog>
+
   <dialog id="portalDialog">
     <div class="top-row">
-      <strong>بوابة الإعلانات الكاملة</strong>
+      <strong>بوابة الإعلانات الشاملة</strong>
       <button class="btn" id="closePortalBtn" type="button">إغلاق</button>
     </div>
-    <p style="font-size:0.85rem;color:var(--muted);margin:6px 0 10px">
-      الشريط السفلي يعرض حتى 10 إعلانات للداعمين؛ هنا يمكنك البحث والفلترة بين جميع الإعلانات المتاحة.
-    </p>
-    <input id="portalSearchInput" placeholder="ابحث باسم الإعلان أو الفئة..." />
+    <input id="portalSearchInput" placeholder="ابحث في العنوان، الفئة، الرقم، أو القسم..." style="margin-top:10px" />
     <div class="row">
       <button class="btn active-filter" data-filter="all" type="button">الكل</button>
-      <button class="btn" data-filter="bar" type="button">في الشريط (1–10)</button>
-      <button class="btn" data-filter="portal" type="button">البوابة فقط</button>
+      <button class="btn" data-filter="bar" type="button">الشريط (1–10)</button>
+      <button class="btn" data-filter="portal" type="button">البوابة</button>
+      <button class="btn" data-filter="phone" type="button">يملك رقماً</button>
       <span id="portalCountBadge" class="pill">0</span>
     </div>
     <div id="portalList" style="margin-top:10px"></div>
   </dialog>
 
   <dialog id="legalDialog">
-    <strong>تفاصيل وحقوق</strong>
-    <p style="font-size:0.9rem;color:var(--muted)">
-      جميع البيانات تُحفظ محلياً على جهازك. الإعلانات تُقرأ من جدول البيانات الخارجي مع احترام خيار الإخفاء (hidden) وسقف 10 إعلانات في الشريط.
-    </p>
-    <button class="btn primary" id="closeLegalBtn" type="button">إغلاق</button>
+    <strong>عن التطبيق والخصوصية</strong>
+    <ul style="font-size:0.9rem;color:var(--muted);padding-right:18px;line-height:1.7;margin:10px 0">
+      <li><strong>خصوصية بياناتك:</strong> القراءات وبطاقة المريض وأرقام المرافقين تُحفظ محلياً على جهازك.</li>
+      <li><strong>الإعلانات:</strong> يظهر حتى 10 داعمين في الشريط السفلي، ويمكنك البحث في بقية العروض من البوابة.</li>
+      <li><strong>تنبيه طبي:</strong> أداة متابعة يومية وتحضير للتقرير ولا تغني عن الطبيب أو الإسعاف.</li>
+    </ul>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn wa" id="supportWaBtn" type="button">تواصل مع الإدارة</button>
+      <button class="btn primary" id="closeLegalBtn" type="button">إغلاق</button>
+    </div>
   </dialog>
 
   <script>
@@ -616,65 +607,112 @@
       companions: "morafiqy_companions_v1",
       readings: "morafiqy_readings_v1",
       emergency: "morafiqy_emergency_v1",
-      playedCw: "morafiqy_played_cw_v1",
-      memBest: "morafiqy_mem_best_v1",
+      playedCw: "morafiqy_played_cw_v2",
       adsCache: "morafiqy_ads_cache_v1",
       geminiKey: "morafiqy_gemini_key_v1"
     };
 
-    // تلميحات بدون الحلول داخل الأقواس
-    const CW_BANK = [
-      { id: "c1", across: "1. عضو عضلي يضخ الدم في الجسم", down: "1. فاكهة صفراء غنية بالبوتاسيوم — 5. ضوء وإشراق", nums: { "0,0": "1", "0,4": "1", "4,0": "5" }, words: [["ق","ل","ب",".","م"],["و",".",".",".","و"],["ز",".",".",".","ز"],[".",".",".",".","."],["ن","و","ر",".","."]] },
-      { id: "c2", across: "1. مشروب صباحي ساخن شائع", down: "2. ضياء الصباح — 1. نجم النهار", nums: { "0,0": "1", "2,0": "2", "0,4": "1" }, words: [["ق","ه","و","ة","."],[".",".",".",".","ش"],["ن","و","ر",".","م"],[".",".",".",".","س"],[".",".",".",".","."]] },
-      { id: "c3", across: "1. عنصر أساسي للترطيب — 3. سلامة الجسم", down: "1. حركة يومية مفيدة للقلب", nums: { "0,0": "1", "2,0": "3", "0,4": "1" }, words: [["م","ا","ء",".","م"],[".",".",".",".","ش"],["ص","ح","ة",".","ي"],[".",".",".",".","."],["ن","و","م",".","."]] },
-      { id: "c4", across: "1. تعافٍ وزوال للألم — 3. ثمرة مجففة مغذية", down: "1. نباتات ورقية مفيدة", nums: { "0,0": "1", "2,0": "3", "0,4": "1" }, words: [["ش","ف","ا","ء","."],[".",".",".",".","خ"],["ت","م","ر",".","س"],[".",".",".",".","."],["ب","ي","ت",".","."]] }
+    // شبكات 7x7 حقيقية متقاطعة (أحرف التقاطع مشتركة بدون فراغات داخل الكلمات)
+    const CW_BANK_7 = [
+      {
+        id: "g1",
+        across: [
+          { n: 1, clue: "عضو يضخ الدم (3 أحرف)", r: 1, c: 1, word: "قلب" },
+          { n: 4, clue: "عنصر الحياة السائل (3 أحرف)", r: 3, c: 1, word: "ماء" },
+          { n: 6, clue: "راحة الليل للجسم (3 أحرف)", r: 5, c: 2, word: "نوم" }
+        ],
+        down: [
+          { n: 1, clue: "حركة يومية للقلب (3 أحرف)", r: 1, c: 1, word: "قلم" },
+          { n: 2, clue: "عكس المرض (3 أحرف)", r: 1, c: 3, word: "برء" },
+          { n: 5, clue: "أمل وصحة (3 أحرف)", r: 3, c: 3, word: "أمل" }
+        ],
+        grid: [
+          [".",".",".",".",".",".","."],
+          [".","ق","ل","ب",".",".","."],
+          [".","ل",".","ر",".",".","."],
+          [".","م","ا","ء",".",".","."],
+          [".",".",".","م",".",".","."],
+          [".",".","ن","و","م",".","."],
+          [".",".",".",".",".",".","."]
+        ]
+      },
+      {
+        id: "g2",
+        across: [
+          { n: 1, clue: "ثمرة مباركة (3 أحرف)", r: 1, c: 2, word: "تمر" },
+          { n: 3, clue: "نور وهداية (3 أحرف)", r: 3, c: 1, word: "نور" },
+          { n: 5, clue: "مكان السكن والأمان (4 أحرف)", r: 5, c: 1, word: "منزل" }
+        ],
+        down: [
+          { n: 1, clue: "سائل دافئ يبدأ بالتاء (3 أحرف)", r: 1, c: 2, word: "تلب" },
+          { n: 2, clue: "حرف مشترك مع النور (3 أحرف)", r: 1, c: 4, word: "رمل" },
+          { n: 4, clue: "حركة نافعة (3 أحرف)", r: 3, c: 2, word: "ودد" }
+        ],
+        grid: [
+          [".",".",".",".",".",".","."],
+          [".",".","ت","م","ر",".","."],
+          [".",".","ل",".","م",".","."],
+          [".","ن","و","ر","ل",".","."],
+          [".",".","د",".",".",".","."],
+          [".","م","ن","ز","ل",".","."],
+          [".",".",".",".",".",".","."]
+        ]
+      }
     ];
 
     const localDateKey = (offsetDays = 0) => {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
+      const d = new Date(); d.setDate(d.getDate() + offsetDays);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
     const loadJson = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-    function sanitizeAdUrl(rawUrl, title = "") {
-      const val = String(rawUrl || "").trim();
-      const digits = val.replace(/\D/g, "");
-      if (!val) {
-        return `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+    function extractPhone(raw) {
+      const d = String(raw || "").replace(/\D/g, "");
+      return d.length >= 7 ? d : "";
+    }
+    function buildContactInfo(ad) {
+      const title = ad?.title || "إعلان";
+      const rawUrl = String(ad?.url || "").trim();
+      const phone = extractPhone(ad?.phone || rawUrl);
+      let waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+      if (phone) waUrl = `https://wa.me/${phone}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+      else {
+        try {
+          const u = new URL(rawUrl);
+          if (u.protocol === "https:" || u.protocol === "http:") waUrl = u.toString();
+        } catch {}
       }
-      if (/^\+?\d{7,15}$/.test(val.replace(/[\s-]/g, "")) && digits.length >= 7) {
-        return `https://wa.me/${digits}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
-      }
-      try {
-        const u = new URL(val);
-        if (u.protocol === "https:" || u.protocol === "http:") return u.toString();
-      } catch {}
-      return `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("استفسار حول إعلان: " + title)}`;
+      return { title, phone, waUrl, callUrl: phone ? `tel:+${phone}` : "" };
     }
 
-    function openExternalSafe(url) {
-      const safe = sanitizeAdUrl(url);
-      const win = window.open(safe, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.assign(safe);
-      }
+    let activeContact = null;
+    function openContactDialog(ad) {
+      const info = buildContactInfo(ad);
+      activeContact = info;
+      contactTitle.textContent = `تواصل مع: ${info.title}`;
+      contactSub.textContent = info.phone ? `الرقم المتاح: +${info.phone}` : "اختر طريقة التواصل المتاحة.";
+      contactCallBtn.style.display = info.callUrl ? "inline-flex" : "none";
+      contactDialog.showModal();
     }
+    contactWaBtn.onclick = () => { if (activeContact) window.open(activeContact.waUrl, "_blank", "noopener,noreferrer"); };
+    contactCallBtn.onclick = () => { if (activeContact?.callUrl) window.location.href = activeContact.callUrl; };
+    contactCopyBtn.onclick = async () => {
+      if (!activeContact) return;
+      const val = activeContact.phone ? `+${activeContact.phone}` : activeContact.waUrl;
+      try { await navigator.clipboard.writeText(val); alert("تم النسخ."); } catch { alert(val); }
+    };
+    closeContactBtn.onclick = () => contactDialog.close();
 
     function parseCsvLine(line) {
-      const out = [];
-      let cur = "", inQuotes = false;
+      const out = []; let cur = "", inQ = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
-          else inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) { out.push(cur.trim()); cur = ""; }
+        if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+        else if (ch === "," && !inQ) { out.push(cur.trim()); cur = ""; }
         else cur += ch;
       }
-      out.push(cur.trim());
-      return out;
+      out.push(cur.trim()); return out;
     }
 
     // التبويبات
@@ -690,82 +728,53 @@
       });
     });
 
-    // بوابة الاطمئنان
+    // الاطمئنان
     const hasHealthReadingToday = () => loadJson(STORAGE.readings, []).some(r => r.date === localDateKey(0));
     const isBypassedToday = () => localStorage.getItem(STORAGE.bypass) === localDateKey(0);
     const isBaseCheckinDoneToday = () => loadJson(STORAGE.checkin, null)?.lastDate === localDateKey(0);
 
     function recordCheckinLocally() {
-      const prev = loadJson(STORAGE.checkin, null);
-      const today = localDateKey(0);
-      const yesterday = localDateKey(-1);
+      const prev = loadJson(STORAGE.checkin, null), today = localDateKey(0), yesterday = localDateKey(-1);
       let streak = prev?.streak || 0;
       if (prev?.lastDate !== today) streak = prev?.lastDate === yesterday ? streak + 1 : 1;
-      const nowTime = new Date().toTimeString().slice(0, 5);
-      const data = { lastDate: today, lastTime: nowTime, streak };
-      saveJson(STORAGE.checkin, data);
-      renderCheckin(); renderDoctorReport();
-      return data;
+      const data = { lastDate: today, lastTime: new Date().toTimeString().slice(0, 5), streak };
+      saveJson(STORAGE.checkin, data); renderCheckin(); renderDoctorReport(); return data;
     }
-
     function buildCheckinMessage() {
-      const ch = loadJson(STORAGE.checkin, null);
-      const todayReading = loadJson(STORAGE.readings, []).find(r => r.date === localDateKey(0));
-      let msg = `أنا بخير اليوم (${localDateKey(0)}) — السلسلة: ${ch?.streak || 0} يوم.`;
-      if (todayReading) {
-        msg += ` ضغط: ${todayReading.sys}/${todayReading.dia}`;
-        if (todayReading.sugar) msg += `، سكر: ${todayReading.sugar}`;
-      }
-      return msg;
+      const ch = loadJson(STORAGE.checkin, null), r = loadJson(STORAGE.readings, []).find(x => x.date === localDateKey(0));
+      return `أنا بخير اليوم (${localDateKey(0)}) — السلسلة: ${ch?.streak || 0} يوم.${r ? ` ضغط: ${r.sys}/${r.dia}${r.sugar ? `، سكر: ${r.sugar}` : ""}` : ""}`;
     }
-
     function renderCheckin() {
-      const ch = loadJson(STORAGE.checkin, null);
-      const readings = loadJson(STORAGE.readings, []);
-      const healthOk = hasHealthReadingToday() || isBypassedToday();
-      const baseDone = isBaseCheckinDoneToday();
-
-      imFineBtn.disabled = !healthOk;
-      imFineBtn.classList.toggle("done", baseDone);
+      const ch = loadJson(STORAGE.checkin, null), readings = loadJson(STORAGE.readings, []);
+      const healthOk = hasHealthReadingToday() || isBypassedToday(), baseDone = isBaseCheckinDoneToday();
+      imFineBtn.disabled = !healthOk; imFineBtn.classList.toggle("done", baseDone);
       imFineBtn.textContent = baseDone ? "تم تسجيل «أنا بخير اليوم» ✓" : "تسجيل «أنا بخير اليوم» محلياً";
-
-      if (!healthOk) {
-        healthGateBanner.className = "gate-banner gate-locked";
-        healthGateBanner.textContent = "الخطوة 1: سجّل قراءة صحية لليوم (أو اضغط تجاوز مؤقت) لتفعيل «أنا بخير» الأساسية.";
-      } else if (!baseDone) {
-        healthGateBanner.className = "gate-banner gate-open";
-        healthGateBanner.textContent = "الخطوة 2: القراءة جاهزة — اضغط «أنا بخير» الأساسية لتفعيل أزرار المرافقين.";
-      } else {
-        healthGateBanner.className = "gate-banner gate-open";
-        healthGateBanner.textContent = "مكتمل: تم تفعيل «أنا بخير» الأساسية وأزرار المرافقين لليوم.";
-      }
-
+      healthGateBanner.className = "gate-banner " + (healthOk ? "gate-open" : "gate-locked");
+      healthGateBanner.textContent = !healthOk ? "الخطوة 1: سجّل قراءة صحية لليوم (أو تجاوز مؤقت) لتفعيل «أنا بخير» الأساسية."
+        : !baseDone ? "الخطوة 2: القراءة جاهزة — اضغط «أنا بخير» الأساسية لتفعيل أزرار المرافقين."
+        : "مكتمل: تم تفعيل «أنا بخير» الأساسية وأزرار المرافقين لليوم.";
       checkinStatus.textContent = baseDone ? "مؤكّد اليوم" : "بانتظار التفعيل";
-      streakVal.textContent = ch?.streak || 0;
-      lastTimeVal.textContent = ch?.lastTime || "—";
-
+      streakVal.textContent = ch?.streak || 0; lastTimeVal.textContent = ch?.lastTime || "—";
       const last7 = readings.slice(0, 7);
-      avgBpVal.textContent = last7.length
-        ? `${Math.round(last7.reduce((a, b) => a + Number(b.sys || 0), 0) / last7.length)}/${Math.round(last7.reduce((a, b) => a + Number(b.dia || 0), 0) / last7.length)}`
-        : "—";
-
+      avgBpVal.textContent = last7.length ? `${Math.round(last7.reduce((a,b)=>a+Number(b.sys||0),0)/last7.length)}/${Math.round(last7.reduce((a,b)=>a+Number(b.dia||0),0)/last7.length)}` : "—";
       const companions = loadJson(STORAGE.companions, []);
       companionCheckinButtons.innerHTML = companions.length
-        ? companions.map((c, idx) => `<button class="comp-fine-btn" type="button" ${baseDone ? "" : "disabled"} onclick="sendCheckinToCompanion(${idx})">أنا بخير ← ${c.name}</button>`).join("")
+        ? companions.map((c, i) => `<button class="comp-fine-btn" type="button" ${baseDone ? "" : "disabled"} onclick="sendCheckinToCompanion(${i})">أنا بخير ← ${c.name}</button>`).join("")
         : `<div style="font-size:0.86rem;color:var(--muted)">لا توجد أرقام مضافة بعد.</div>`;
     }
-
     bypassHealthGateBtn.onclick = () => { localStorage.setItem(STORAGE.bypass, localDateKey(0)); renderCheckin(); };
-    window.sendCheckinToCompanion = (idx) => {
+    window.sendCheckinToCompanion = (i) => {
       if (!isBaseCheckinDoneToday()) return alert("فعّل «أنا بخير» الأساسية أولاً.");
-      const c = loadJson(STORAGE.companions, [])[idx];
-      if (!c) return;
-      openExternalSafe(`https://wa.me/${c.phone}?text=${encodeURIComponent(buildCheckinMessage())}`);
+      const c = loadJson(STORAGE.companions, [])[i];
+      if (c) window.open(`https://wa.me/${c.phone}?text=${encodeURIComponent(buildCheckinMessage())}`, "_blank", "noopener");
     };
     imFineBtn.onclick = () => { recordCheckinLocally(); autoSendNotice.textContent = "تم تفعيل أزرار المرافقين لليوم."; };
-    copyCheckinBtn.onclick = async () => { const t = buildCheckinMessage(); try { await navigator.clipboard.writeText(t); alert("تم نسخ رسالة الاطمئنان."); } catch { alert(t); } };
+    copyCheckinBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildCheckinMessage()); alert("تم نسخ رسالة الاطمئنان."); } catch {} };
+    exportDataBtn.onclick = async () => {
+      const bundle = JSON.stringify({ readings: loadJson(STORAGE.readings, []), emergency: loadJson(STORAGE.emergency, {}), companions: loadJson(STORAGE.companions, []) }, null, 2);
+      try { await navigator.clipboard.writeText(bundle); alert("تم نسخ نسخة احتياطية من بياناتك."); } catch { alert(bundle); }
+    };
 
-    // المرافقون والقراءات
     function renderCompanions() {
       const list = loadJson(STORAGE.companions, []);
       companionList.innerHTML = list.map((c, i) => `<div class="reading-item"><span><strong>${c.name}</strong> — ${c.phone}</span><button class="btn danger" type="button" onclick="removeCompanion(${i})">حذف</button></div>`).join("");
@@ -773,12 +782,11 @@
     }
     window.removeCompanion = (i) => { const list = loadJson(STORAGE.companions, []); list.splice(i, 1); saveJson(STORAGE.companions, list); renderCompanions(); };
     addCompanionBtn.onclick = () => {
-      const name = compName.value.trim(), phone = compPhone.value.replace(/\D/g, "");
-      if (!name || phone.length < 7) return alert("أدخل اسماً ورقماً دولياً صحيحاً.");
+      const name = compName.value.trim(), phone = extractPhone(compPhone.value);
+      if (!name || !phone) return alert("أدخل اسماً ورقماً دولياً صحيحاً.");
       const list = loadJson(STORAGE.companions, []);
       if (list.length >= 5) return alert("الحد الأقصى 5 مرافقين.");
-      list.push({ name, phone }); saveJson(STORAGE.companions, list);
-      compName.value = compPhone.value = ""; renderCompanions();
+      list.push({ name, phone }); saveJson(STORAGE.companions, list); compName.value = compPhone.value = ""; renderCompanions();
     };
 
     function renderReadings() {
@@ -791,228 +799,202 @@
       if (!sys || !dia) return alert("أدخل الضغط الانقباضي والانبساطي.");
       const list = loadJson(STORAGE.readings, []);
       list.unshift({ date: localDateKey(0), sys, dia, sugar: sugarInput.value.trim(), note: noteInput.value.trim() });
-      saveJson(STORAGE.readings, list);
-      sysInput.value = diaInput.value = sugarInput.value = noteInput.value = "";
-      renderReadings();
+      saveJson(STORAGE.readings, list); sysInput.value = diaInput.value = sugarInput.value = noteInput.value = ""; renderReadings();
     };
 
-    // تقرير الطبيب والطوارئ
     function buildDoctorReport() {
       const em = loadJson(STORAGE.emergency, {}), ch = loadJson(STORAGE.checkin, null), list = loadJson(STORAGE.readings, []), last7 = list.slice(0, 7);
-      const avg = last7.length ? `${Math.round(last7.reduce((a, b) => a + Number(b.sys || 0), 0) / last7.length)}/${Math.round(last7.reduce((a, b) => a + Number(b.dia || 0), 0) / last7.length)}` : "لا توجد قراءات";
-      return [
-        "تقرير الطبيب — مرافقي الصحي",
-        `التاريخ: ${localDateKey(0)}`,
-        `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`,
-        `الطبيب: ${em.doctorName || "—"}`,
-        `الأمراض/الأدوية/الحساسية: ${em.conditions || "—"}`,
-        `العنوان: ${em.location || "—"}`,
-        `الاطمئنان: السلسلة ${ch?.streak || 0} يوم`,
-        `متوسط آخر 7 قراءات ضغط: ${avg}`,
-        ...(last7.length ? last7.map(r => `- ${r.date}: ضغط ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`) : ["- لا توجد قراءات مسجلة."])
-      ].join("\n");
+      const avg = last7.length ? `${Math.round(last7.reduce((a,b)=>a+Number(b.sys||0),0)/last7.length)}/${Math.round(last7.reduce((a,b)=>a+Number(b.dia||0),0)/last7.length)}` : "لا توجد قراءات";
+      return ["تقرير الطبيب — مرافقي الصحي", `التاريخ: ${localDateKey(0)}`, `المريض: ${em.name || "غير محدد"} | العمر: ${em.age || "—"} | فصيلة الدم: ${em.blood || "—"}`, `الطبيب: ${em.doctorName || "—"}`, `الحالة/الأدوية: ${em.conditions || "—"}`, `العنوان: ${em.location || "—"}`, `السلسلة: ${ch?.streak || 0} يوم`, `متوسط آخر 7 قراءات: ${avg}`, ...last7.map(r => `- ${r.date}: ${r.sys}/${r.dia}${r.sugar ? ` | سكر ${r.sugar}` : ""}`)].join("\n");
     }
     function renderDoctorReport() {
       const em = loadJson(STORAGE.emergency, {});
       doctorReportBox.textContent = buildDoctorReport();
-      doctorStatusNote.textContent = em.doctorPhone ? `الطبيب المسجل: ${em.doctorName || "الطبيب"} (${em.doctorPhone})` : "أضف رقم واتساب الطبيب في «الطوارئ».";
+      doctorStatusNote.textContent = em.doctorPhone ? `الطبيب: ${em.doctorName || "الطبيب"} (${em.doctorPhone})` : "أضف رقم الطبيب في «الطوارئ».";
     }
-    sendReportToDoctorBtn.onclick = () => {
-      const phone = (loadJson(STORAGE.emergency, {}).doctorPhone || "").replace(/\D/g, "");
-      if (!phone) return alert("أضف رقم واتساب الطبيب أولاً.");
-      openExternalSafe(`https://wa.me/${phone}?text=${encodeURIComponent(buildDoctorReport())}`);
-    };
+    sendReportToDoctorBtn.onclick = () => { const p = extractPhone(loadJson(STORAGE.emergency, {}).doctorPhone); if (!p) return alert("أضف رقم الطبيب أولاً."); window.open(`https://wa.me/${p}?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener"); };
     copyReportBtn.onclick = async () => { try { await navigator.clipboard.writeText(buildDoctorReport()); alert("تم نسخ التقرير."); } catch {} };
-    waReportBtn.onclick = () => {
-      const phone = loadJson(STORAGE.companions, [])[0]?.phone || "";
-      openExternalSafe(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(buildDoctorReport())}` : `https://wa.me/?text=${encodeURIComponent(buildDoctorReport())}`);
-    };
+    waReportBtn.onclick = () => { const p = loadJson(STORAGE.companions, [])[0]?.phone || ""; window.open(p ? `https://wa.me/${p}?text=${encodeURIComponent(buildDoctorReport())}` : `https://wa.me/?text=${encodeURIComponent(buildDoctorReport())}`, "_blank", "noopener"); };
     printReportBtn.onclick = () => window.print();
 
-    function sendSosToPhone(phone, label) {
-      const clean = (phone || "").replace(/\D/g, "");
-      if (!clean) return alert(`لا يوجد رقم محفوظ لـ ${label}.`);
+    function sendSosToPhone(raw, label) {
+      const p = extractPhone(raw); if (!p) return alert(`لا يوجد رقم لـ ${label}.`);
       const em = loadJson(STORAGE.emergency, {});
-      openExternalSafe(`https://wa.me/${clean}?text=${encodeURIComponent(`🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}`)}`);
+      window.open(`https://wa.me/${p}?text=${encodeURIComponent(`🚨 طوارئ — ${em.name || "مريض"} | فصيلة: ${em.blood || "—"} | العنوان: ${em.location || "—"}`)}`, "_blank", "noopener");
     }
     sosDoctorBtn.onclick = () => sendSosToPhone(loadJson(STORAGE.emergency, {}).doctorPhone, "الطبيب");
     sosCompanionBtn.onclick = () => { const c = loadJson(STORAGE.companions, [])[0]; if (!c) return alert("أضف مرافقاً أولاً."); sendSosToPhone(c.phone, c.name); };
     function renderEmergency() {
       const em = loadJson(STORAGE.emergency, {});
-      emName.value = em.name || ""; emAge.value = em.age || ""; emBlood.value = em.blood || "";
-      emDoctorName.value = em.doctorName || ""; emDoctorPhone.value = em.doctorPhone || "";
-      emConditions.value = em.conditions || ""; emLocation.value = em.location || "";
+      emName.value = em.name || ""; emAge.value = em.age || ""; emBlood.value = em.blood || ""; emDoctorName.value = em.doctorName || ""; emDoctorPhone.value = em.doctorPhone || ""; emConditions.value = em.conditions || ""; emLocation.value = em.location || "";
       patientCardPreview.innerHTML = `<strong>${em.name || "لم يُحدَّد اسم المريض"}</strong><div class="patient-meta"><div><strong>العمر:</strong> ${em.age || "—"}</div><div><strong>فصيلة الدم:</strong> ${em.blood || "—"}</div><div><strong>الطبيب:</strong> ${em.doctorName || "—"} (${em.doctorPhone || "—"})</div><div><strong>العنوان:</strong> ${em.location || "—"}</div></div><div style="margin-top:8px;font-size:0.9rem"><strong>الحالة/الأدوية:</strong> ${em.conditions || "—"}</div>`;
-      const docClean = (em.doctorPhone || "").replace(/\D/g, "");
-      callDoctorLink.href = docClean ? `tel:+${docClean}` : "#";
-      callDoctorLink.style.display = docClean ? "inline-flex" : "none";
-      sosExtraCompanions.innerHTML = loadJson(STORAGE.companions, []).slice(1).map((c, idx) => `<button class="btn danger" type="button" onclick="sendSosToCompanionIndex(${idx + 1})">🚨 طوارئ ← ${c.name}</button>`).join("");
+      const p = extractPhone(em.doctorPhone); callDoctorLink.href = p ? `tel:+${p}` : "#"; callDoctorLink.style.display = p ? "inline-flex" : "none";
+      sosExtraCompanions.innerHTML = loadJson(STORAGE.companions, []).slice(1).map((c, i) => `<button class="btn danger" type="button" onclick="sendSosToCompanionIndex(${i+1})">🚨 طوارئ ← ${c.name}</button>`).join("");
     }
-    window.sendSosToCompanionIndex = (idx) => { const c = loadJson(STORAGE.companions, [])[idx]; if (c) sendSosToPhone(c.phone, c.name); };
-    saveEmergencyBtn.onclick = () => {
-      saveJson(STORAGE.emergency, { name: emName.value.trim(), age: emAge.value.trim(), blood: emBlood.value.trim(), doctorName: emDoctorName.value.trim(), doctorPhone: emDoctorPhone.value.replace(/\D/g, ""), conditions: emConditions.value.trim(), location: emLocation.value.trim() });
-      renderEmergency(); renderDoctorReport(); alert("تم حفظ بطاقة المريض.");
-    };
+    window.sendSosToCompanionIndex = (i) => { const c = loadJson(STORAGE.companions, [])[i]; if (c) sendSosToPhone(c.phone, c.name); };
+    saveEmergencyBtn.onclick = () => { saveJson(STORAGE.emergency, { name: emName.value.trim(), age: emAge.value.trim(), blood: emBlood.value.trim(), doctorName: emDoctorName.value.trim(), doctorPhone: extractPhone(emDoctorPhone.value), conditions: emConditions.value.trim(), location: emLocation.value.trim() }); renderEmergency(); renderDoctorReport(); alert("تم حفظ بطاقة المريض."); };
 
-    // الكلمات المتقاطعة (بدون همزات منفصلة ولا حلول في التلميح)
+    // كلمات متقاطعة 7x7 حقيقية
     const CLEAN_KEYS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
-    const normalizeArabic = (ch) => ["أ","إ","آ"].includes(ch) ? "ا" : ch === "ى" ? "ي" : ch === "ة" ? "ه" : ch;
-    let currentCw = null, cwBoard = [], cwMarks = {}, selectedCell = null, cwDir = "across";
-    function pickNextCrossword() {
-      let played = loadJson(STORAGE.playedCw, []), pool = CW_BANK.filter(p => !played.includes(p.id));
-      if (!pool.length) { played = []; pool = CW_BANK; }
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      played.push(chosen.id); saveJson(STORAGE.playedCw, played);
-      currentCw = chosen; cwBoard = chosen.words.map(r => r.map(ch => ch === "." ? "." : "")); cwMarks = {}; selectedCell = { r: 0, c: 0 }; cwDir = "across";
-      cwDirBtn.textContent = "الاتجاه: أفقي"; cwMeta.textContent = `شبكة (${played.length}/${CW_BANK.length}) — اضغط حرفاً من اللوحة أو لوحة المفاتيح.`;
-      renderCrossword();
+    const normAr = (ch) => ["أ","إ","آ"].includes(ch) ? "ا" : ch === "ى" ? "ي" : ch === "ة" ? "ه" : ch;
+    let cwPuzzle = null, cwUser = [], cwMarks = {}, cwSel = null, cwDir = "across";
+    function pickCrossword7() {
+      let played = loadJson(STORAGE.playedCw, []), pool = CW_BANK_7.filter(p => !played.includes(p.id));
+      if (!pool.length) { played = []; pool = CW_BANK_7; }
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      played.push(p.id); saveJson(STORAGE.playedCw, played);
+      cwPuzzle = p; cwUser = p.grid.map(r => r.map(c => c === "." ? "." : "")); cwMarks = {}; cwDir = "across";
+      const first = p.across[0]; cwSel = { r: first.r, c: first.c };
+      cwDirBtn.textContent = "الاتجاه: أفقي"; cwMeta.textContent = "الأحرف المتقاطعة مشتركة بين الكلمات الأفقية والعمودية.";
+      renderCw7();
     }
-    function stepCell(delta) {
-      if (!currentCw || !selectedCell) return;
-      let { r, c } = selectedCell;
-      for (let i = 0; i < 4; i++) { if (cwDir === "across") c += delta; else r += delta; if (r < 0 || r >= 5 || c < 0 || c >= 5) break; if (currentCw.words[r][c] !== ".") { selectedCell = { r, c }; renderCrossword(); return; } }
-    }
-    function applyLetter(ch) {
-      if (!currentCw || !selectedCell) return;
-      const { r, c } = selectedCell; if (currentCw.words[r][c] === ".") return;
-      cwBoard[r][c] = ch ? normalizeArabic(ch) : ""; delete cwMarks[`${r},${c}`]; renderCrossword(); if (ch) stepCell(1);
-    }
-    function renderCrossword() {
-      if (!currentCw) return;
-      cwClues.innerHTML = `<div><strong>أفقي:</strong> ${currentCw.across}</div><div><strong>عمودي:</strong> ${currentCw.down}</div>`;
-      cwGrid.innerHTML = "";
-      for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
-        const target = currentCw.words[r][c], div = document.createElement("div");
-        div.className = "cw-cell";
-        if (target === ".") div.classList.add("block");
-        else {
-          const num = currentCw.nums?.[`${r},${c}`];
-          div.innerHTML = num ? `<span class="num">${num}</span><span>${cwBoard[r][c] || ""}</span>` : (cwBoard[r][c] || "");
-          if ((cwDir === "across" && r === selectedCell?.r) || (cwDir === "down" && c === selectedCell?.c)) div.classList.add("word-hl");
-          if (selectedCell?.r === r && selectedCell?.c === c) div.classList.add("active");
-          const m = cwMarks[`${r},${c}`]; if (m) div.classList.add(m);
-          div.onclick = () => { if (selectedCell?.r === r && selectedCell?.c === c) { cwDir = cwDir === "across" ? "down" : "across"; cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي"; } else selectedCell = { r, c }; renderCrossword(); };
-        }
-        cwGrid.appendChild(div);
+    function setLetter7(ch) {
+      if (!cwPuzzle || !cwSel) return;
+      const { r, c } = cwSel; if (cwPuzzle.grid[r][c] === ".") return;
+      cwUser[r][c] = ch ? normAr(ch) : ""; delete cwMarks[`${r},${c}`]; renderCw7();
+      if (ch) {
+        const nr = cwDir === "down" ? r + 1 : r, nc = cwDir === "across" ? c + 1 : c;
+        if (nr < 7 && nc < 7 && cwPuzzle.grid[nr][nc] !== ".") { cwSel = { r: nr, c: nc }; renderCw7(); }
       }
     }
-    cwKeypad.innerHTML = CLEAN_KEYS.map(ch => `<button type="button">${ch}</button>`).join("") + `<button type="button" id="cwDelBtn">مسح</button>`;
-    cwKeypad.querySelectorAll("button").forEach(b => b.onclick = () => applyLetter(b.id === "cwDelBtn" ? "" : b.textContent));
-    document.addEventListener("keydown", (e) => {
-      if (!tabGames.classList.contains("active") || ["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) return;
-      if (e.key === "Backspace") { e.preventDefault(); applyLetter(""); stepCell(-1); } else if (/^[\u0621-\u064A]$/.test(e.key)) applyLetter(e.key);
-    });
-    cwDirBtn.onclick = () => { cwDir = cwDir === "across" ? "down" : "across"; cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي"; renderCrossword(); };
-    newCrosswordBtn.onclick = pickNextCrossword;
-    cwResetHistoryBtn.onclick = () => { localStorage.removeItem(STORAGE.playedCw); pickNextCrossword(); };
-    cwHintBtn.onclick = () => { if (!selectedCell) return; const { r, c } = selectedCell; if (currentCw.words[r][c] !== ".") { cwBoard[r][c] = normalizeArabic(currentCw.words[r][c]); cwMarks[`${r},${c}`] = "ok"; renderCrossword(); stepCell(1); } };
+    function renderCw7() {
+      if (!cwPuzzle) return;
+      const numMap = {};
+      [...cwPuzzle.across, ...cwPuzzle.down].forEach(w => { numMap[`${w.r},${w.c}`] = w.n; });
+      cwGrid.innerHTML = "";
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+        const ch = cwPuzzle.grid[r][c], el = document.createElement("div");
+        el.className = "cw-cell";
+        if (ch === ".") el.classList.add("block");
+        else {
+          const n = numMap[`${r},${c}`];
+          el.innerHTML = n ? `<span class="num">${n}</span><span>${cwUser[r][c] || ""}</span>` : (cwUser[r][c] || "");
+          if (cwSel?.r === r && cwSel?.c === c) el.classList.add("active");
+          const m = cwMarks[`${r},${c}`]; if (m) el.classList.add(m);
+          el.onclick = () => { if (cwSel?.r === r && cwSel?.c === c) { cwDir = cwDir === "across" ? "down" : "across"; cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي"; } else cwSel = { r, c }; renderCw7(); };
+        }
+        cwGrid.appendChild(el);
+      }
+      cwClues.innerHTML = `<strong>أفقي:</strong>` + cwPuzzle.across.map(w => `<div>${w.n}. ${w.clue}</div>`).join("") + `<strong style="display:block;margin-top:8px">عمودي:</strong>` + cwPuzzle.down.map(w => `<div>${w.n}. ${w.clue}</div>`).join("");
+    }
+    cwKeypad.innerHTML = CLEAN_KEYS.map(ch => `<button type="button">${ch}</button>`).join("") + `<button type="button" id="cwDel7">مسح</button>`;
+    cwKeypad.querySelectorAll("button").forEach(b => b.onclick = () => setLetter7(b.id === "cwDel7" ? "" : b.textContent));
+    cwDirBtn.onclick = () => { cwDir = cwDir === "across" ? "down" : "across"; cwDirBtn.textContent = cwDir === "across" ? "الاتجاه: أفقي" : "الاتجاه: عمودي"; renderCw7(); };
+    newCrosswordBtn.onclick = pickCrossword7;
+    cwResetHistoryBtn.onclick = () => { localStorage.removeItem(STORAGE.playedCw); pickCrossword7(); };
+    cwHintBtn.onclick = () => { if (!cwSel) return; const { r, c } = cwSel; if (cwPuzzle.grid[r][c] !== ".") { cwUser[r][c] = normAr(cwPuzzle.grid[r][c]); cwMarks[`${r},${c}`] = "ok"; renderCw7(); } };
     cwCheckBtn.onclick = () => {
       let total = 0, ok = 0; cwMarks = {};
-      for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const t = currentCw.words[r][c]; if (t === ".") continue; total++; if (cwBoard[r][c] === normalizeArabic(t)) { ok++; cwMarks[`${r},${c}`] = "ok"; } else if (cwBoard[r][c]) cwMarks[`${r},${c}`] = "wrong"; }
-      renderCrossword(); cwMeta.textContent = `التحقق: ${ok} من ${total} حروف صحيحة.`;
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { const g = cwPuzzle.grid[r][c]; if (g === ".") continue; total++; if (cwUser[r][c] === normAr(g)) { ok++; cwMarks[`${r},${c}`] = "ok"; } else if (cwUser[r][c]) cwMarks[`${r},${c}`] = "wrong"; }
+      renderCw7(); cwMeta.textContent = `التحقق: ${ok} من ${total} خانة صحيحة.`;
     };
 
-    // الذاكرة + ترتيب الأرقام
-    const MEM_SYMBOLS = ["🍎", "🔑", "👓", "🌿", "☕", "🌙"];
-    let memSeq = [], memIdx = 0, memAccept = false, memTimer = null;
-    const updateMemBest = () => memScore.textContent = "أفضل نتيجة: " + (localStorage.getItem(STORAGE.memBest) || 0);
-    startMemBtn.onclick = () => {
-      clearInterval(memTimer); memSeq = [...MEM_SYMBOLS].sort(() => Math.random() - 0.5).slice(0, 3);
-      memIdx = 0; memAccept = false; let left = 4; memCountdown.textContent = `الوقت: ${left}ث`;
-      memPrompt.textContent = "احفظ الترتيب:"; memSeq.length && (memSeqEl.textContent = memSeq.join("  ")); memGrid.innerHTML = "";
-      memTimer = setInterval(() => {
-        left--; if (left > 0) memCountdown.textContent = `الوقت: ${left}ث`;
-        else { clearInterval(memTimer); memCountdown.textContent = "الخطوة 1/3"; memSeqEl.textContent = "• • •"; memAccept = true; memPrompt.textContent = "اختر بنفس الترتيب:";
-          memGrid.innerHTML = [...memSeq].sort(() => Math.random() - 0.5).map(s => `<button class="mem-card" type="button" onclick="pickMem(this,'${s}')">${s}</button>`).join(""); }
-      }, 1000);
+    // لعبة المنطق والمتتاليات
+    const LOGIC_QS = [
+      { q: "أكمل المتتالية: 110 ، 115 ، 120 ، 125 ، ؟", opts: ["128","130","135"], ans: "130", hint: "الزيادة ثابتة بمقدار 5." },
+      { q: "أكمل المتتالية: 2 ، 4 ، 8 ، 16 ، ؟", opts: ["24","32","30"], ans: "32", hint: "مضاعفة كل رقم × 2." },
+      { q: "أكمل المتتالية: 100 ، 92 ، 84 ، 76 ، ؟", opts: ["70","68","66"], ans: "68", hint: "طرح 8 في كل خطوة." }
+    ];
+    let curLogic = null;
+    function renderLogic() {
+      curLogic = LOGIC_QS[Math.floor(Math.random() * LOGIC_QS.length)];
+      logicQuestion.textContent = curLogic.q; logicFeedback.textContent = "";
+      logicOptions.innerHTML = curLogic.opts.map(o => `<button class="btn" type="button" onclick="ansLogic('${o}')">${o}</button>`).join("");
+    }
+    window.ansLogic = (o) => { logicFeedback.textContent = o === curLogic.ans ? "إجابة صحيحة وممتازة." : `غير دقيقة — ${curLogic.hint}`; };
+    nextLogicBtn.onclick = renderLogic;
+
+    // مطابقة الأزواج الصحية 4x3
+    const PAIR_ITEMS = ["💊","🩺","💧","🥗","🚶","❤️"];
+    let pairDeck = [], pairOpen = [], pairMatched = new Set(), pairMoves = 0;
+    function initPairs() {
+      pairDeck = [...PAIR_ITEMS, ...PAIR_ITEMS].sort(() => Math.random() - 0.5);
+      pairOpen = []; pairMatched = new Set(); pairMoves = 0; renderPairs();
+    }
+    function renderPairs() {
+      pairsMeta.textContent = `المحاولات: ${pairMoves} | المطابق: ${pairMatched.size / 2}/${PAIR_ITEMS.length}`;
+      pairsGrid.innerHTML = pairDeck.map((sym, i) => {
+        const show = pairOpen.includes(i) || pairMatched.has(i);
+        return `<button class="pair-card ${pairMatched.has(i) ? "matched" : show ? "open" : ""}" type="button" onclick="flipPair(${i})">${show ? sym : "؟"}</button>`;
+      }).join("");
+    }
+    window.flipPair = (i) => {
+      if (pairOpen.length === 2 || pairOpen.includes(i) || pairMatched.has(i)) return;
+      pairOpen.push(i); renderPairs();
+      if (pairOpen.length === 2) {
+        pairMoves++;
+        const [a, b] = pairOpen;
+        if (pairDeck[a] === pairDeck[b]) { pairMatched.add(a); pairMatched.add(b); pairOpen = []; renderPairs(); }
+        else setTimeout(() => { pairOpen = []; renderPairs(); }, 650);
+      }
     };
-    window.pickMem = (el, s) => {
-      if (!memAccept) return;
-      if (s === memSeq[memIdx]) { el.classList.add("picked-ok"); el.disabled = true; memIdx++;
-        if (memIdx === memSeq.length) { memAccept = false; localStorage.setItem(STORAGE.memBest, Math.max(Number(localStorage.getItem(STORAGE.memBest) || 0), 3)); updateMemBest(); memPrompt.textContent = "ممتاز!"; }
-        else memCountdown.textContent = `الخطوة ${memIdx + 1}/3`;
-      } else { el.classList.add("picked-bad"); memAccept = false; memPrompt.textContent = `الصحيح: ${memSeq.join(" ")}`; }
-    };
-    let nextNum = 1;
-    function startNumGame() { nextNum = 1; numGameStatus.textContent = "اضغط الرقم 1 ثم 2 حتى 6."; numGameGrid.innerHTML = [1,2,3,4,5,6].sort(() => Math.random() - 0.5).map(n => `<button class="mem-card" type="button" onclick="pickNum(this,${n})">${n}</button>`).join(""); }
-    window.pickNum = (el, n) => { if (n === nextNum) { el.classList.add("picked-ok"); el.disabled = true; nextNum++; numGameStatus.textContent = nextNum > 6 ? "أحسنت! أكملت الترتيب." : `التالي: ${nextNum}`; } else el.classList.add("picked-bad"); };
-    startNumGameBtn.onclick = startNumGame;
+    resetPairsBtn.onclick = initPairs;
 
     // المساعد الذكي
-    function updateNetBadge() { const on = navigator.onLine; netBadge.textContent = on ? "متصل بالإنترنت" : "وضع أوفلاين (معطّل)"; askAiBtn.disabled = !on; }
+    function updateNetBadge() { const on = navigator.onLine; netBadge.textContent = on ? "متصل بالإنترنت" : "وضع أوفلاين"; askAiBtn.disabled = !on; }
     window.addEventListener("online", updateNetBadge); window.addEventListener("offline", updateNetBadge);
     geminiKeyInput.value = localStorage.getItem(STORAGE.geminiKey) || "";
-    saveAiKeyBtn.onclick = () => { localStorage.setItem(STORAGE.geminiKey, geminiKeyInput.value.trim()); alert("تم حفظ المفتاح محلياً."); };
+    saveAiKeyBtn.onclick = () => { localStorage.setItem(STORAGE.geminiKey, geminiKeyInput.value.trim()); alert("تم حفظ المفتاح."); };
     askAiBtn.onclick = async () => {
       if (!navigator.onLine) return alert("لا يوجد اتصال بالإنترنت.");
       const key = (geminiKeyInput.value || localStorage.getItem(STORAGE.geminiKey) || "").trim();
       if (!key) return alert("أدخل مفتاح Gemini API أولاً.");
-      aiResponseBox.textContent = "جاري الاتصال بالمساعد الذكي...";
+      aiResponseBox.textContent = "جاري التوليد...";
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: `${buildDoctorReport()}\n\nسؤال: ${aiPromptInput.value.trim() || "لخّص حالتي الصحية باختصار للطبيب."}` }] }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: `${buildDoctorReport()}\n\nسؤال: ${aiPromptInput.value.trim() || "لخّص حالتي الصحية للطبيب."}` }] }] })
         });
         const data = await res.json();
         aiResponseBox.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "لم يرد نص.";
       } catch (e) { aiResponseBox.textContent = "تعذر الاتصال: " + e.message; }
     };
 
-    // الإعلانات + بوابة مفلترة + فتح آمن
-    let allActiveAds = [], currentAdUrl = "", barTimer = null, barIdx = 0, portalFilter = "all";
+    // الإعلانات والبحث الشامل
+    let allActiveAds = [], currentAdObj = null, barTimer = null, barIdx = 0, portalFilter = "all";
     function renderPortalList() {
       const q = (portalSearchInput.value || "").trim().toLowerCase();
-      const items = allActiveAds.map((r, i) => ({ ...r, idx: i, inBar: i < MAX_BAR_ADS })).filter(item => {
+      const items = allActiveAds.map((r, i) => ({ ...r, idx: i, inBar: i < MAX_BAR_ADS, phone: extractPhone(r.url) })).filter(item => {
+        const sec = item.inBar ? "الشريط" : "البوابة";
         if (portalFilter === "bar" && !item.inBar) return false;
         if (portalFilter === "portal" && item.inBar) return false;
-        if (q && !String(item.title).toLowerCase().includes(q) && !String(item.tier).toLowerCase().includes(q)) return false;
+        if (portalFilter === "phone" && !item.phone) return false;
+        if (q) {
+          const hay = `${item.title} ${item.tier} ${item.url} ${sec}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
       portalCountBadge.textContent = `${items.length} نتيجة`;
       portalList.innerHTML = items.length
-        ? items.map(r => `<div class="portal-item"><div><strong>${r.idx + 1}. ${r.title}</strong><div style="font-size:0.78rem;color:var(--muted)">${r.inBar ? "في الشريط (1–10)" : "البوابة فقط"}</div></div><button class="btn wa" type="button" onclick="openAdByIndex(${r.idx})">تواصل</button></div>`).join("")
-        : `<div style="color:var(--muted);font-size:0.9rem">لا توجد إعلانات مطابقة للفلتر.</div>`;
+        ? items.map(r => `<div class="portal-item"><div><strong>${r.idx+1}. ${r.title}</strong><div style="font-size:0.78rem;color:var(--muted)">${r.inBar ? "الشريط (1–10)" : "البوابة"} ${r.tier ? `| ${r.tier}` : ""} ${r.phone ? `| +${r.phone}` : ""}</div></div><button class="btn wa" type="button" onclick="openPortalAd(${r.idx})">تواصل</button></div>`).join("")
+        : `<div style="color:var(--muted);font-size:0.9rem">لا توجد نتائج مطابقة.</div>`;
     }
-    window.openAdByIndex = (idx) => {
-      const r = allActiveAds[idx];
-      if (!r) return;
-      openExternalSafe(sanitizeAdUrl(r.url, r.title));
-    };
+    window.openPortalAd = (idx) => { if (allActiveAds[idx]) openContactDialog(allActiveAds[idx]); };
     function applyAds(rows) {
       allActiveAds = rows.filter(r => String(r.tier || "").trim().toLowerCase() !== "hidden" && String(r.title || "").trim());
-      const barAds = allActiveAds.slice(0, MAX_BAR_ADS);
-      const bar = document.getElementById("adBar");
+      const barAds = allActiveAds.slice(0, MAX_BAR_ADS), bar = document.getElementById("adBar");
       if (!barAds.length) { bar.hidden = true; adStatus.textContent = "لا توجد إعلانات نشطة"; renderPortalList(); return; }
       bar.hidden = false; barIdx = 0;
-      const show = () => {
-        const cur = barAds[barIdx % barAds.length];
-        adContent.textContent = cur.title;
-        currentAdUrl = sanitizeAdUrl(cur.url, cur.title);
-        barIdx++;
-      };
+      const show = () => { currentAdObj = barAds[barIdx % barAds.length]; adContent.textContent = currentAdObj.title; barIdx++; };
       show(); clearInterval(barTimer); barTimer = setInterval(show, 15000);
-      adStatus.textContent = `الشريط: ${barAds.length}/10 | البوابة: ${allActiveAds.length}`;
-      renderPortalList();
+      adStatus.textContent = `الشريط: ${barAds.length}/10 | البوابة: ${allActiveAds.length}`; renderPortalList();
     }
-    adLinkBtn.onclick = () => openExternalSafe(currentAdUrl);
+    adLinkBtn.onclick = () => { if (currentAdObj) openContactDialog(currentAdObj); };
     portalSearchInput.oninput = renderPortalList;
-    document.querySelectorAll("#portalDialog [data-filter]").forEach(btn => {
-      btn.onclick = () => {
-        portalFilter = btn.dataset.filter;
-        document.querySelectorAll("#portalDialog [data-filter]").forEach(b => b.classList.remove("active-filter"));
-        btn.classList.add("active-filter");
-        renderPortalList();
-      };
+    document.querySelectorAll("#portalDialog [data-filter]").forEach(b => b.onclick = () => {
+      portalFilter = b.dataset.filter;
+      document.querySelectorAll("#portalDialog [data-filter]").forEach(x => x.classList.remove("active-filter"));
+      b.classList.add("active-filter"); renderPortalList();
     });
     function parseAdsCsv(txt) {
-      const clean = txt.replace(/^\uFEFF/, "").trim();
-      const lines = clean ? clean.split(/\r?\n/).filter(Boolean) : [];
+      const clean = txt.replace(/^\uFEFF/, "").trim(), lines = clean ? clean.split(/\r?\n/).filter(Boolean) : [];
       if (lines.length < 2) return [];
-      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
-      const ti = headers.findIndex(h => ["title","text","ad","name","العنوان","الإعلان"].includes(h));
-      const si = headers.findIndex(h => ["tier","status","visibility","الحالة"].includes(h));
-      const ui = headers.findIndex(h => ["url","link","wa","whatsapp","الرابط"].includes(h));
-      return lines.slice(1).map(l => { const cols = parseCsvLine(l); return { title: cols[ti >= 0 ? ti : 0] || "", tier: cols[si >= 0 ? si : 1] || "", url: cols[ui >= 0 ? ui : 2] || "" }; });
+      const h = parseCsvLine(lines[0]).map(x => x.toLowerCase());
+      const ti = h.findIndex(x => ["title","text","ad","name","العنوان","الإعلان"].includes(x));
+      const si = h.findIndex(x => ["tier","status","visibility","الحالة"].includes(x));
+      const ui = h.findIndex(x => ["url","link","wa","whatsapp","phone","الرابط"].includes(x));
+      return lines.slice(1).map(l => { const c = parseCsvLine(l); return { title: c[ti>=0?ti:0]||"", tier: c[si>=0?si:1]||"", url: c[ui>=0?ui:2]||"" }; });
     }
     async function loadAds() {
       const cached = loadJson(STORAGE.adsCache, null);
@@ -1020,20 +1002,18 @@
       try {
         const res = await fetch(ADS_CSV_URL, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = parseAdsCsv(await res.text());
-        saveJson(STORAGE.adsCache, rows); applyAds(rows);
+        const rows = parseAdsCsv(await res.text()); saveJson(STORAGE.adsCache, rows); applyAds(rows);
       } catch { adStatus.textContent = cached?.length ? "وضع محلي (كاش)" : "تعذر جلب الشيت"; }
     }
     refreshAdsBtn.onclick = loadAds;
     portalBtn.onclick = () => { renderPortalList(); portalDialog.showModal(); };
     closePortalBtn.onclick = () => portalDialog.close();
-    advertiseBtn.onclick = () => openExternalSafe(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent("مرحباً، أرغب بالإعلان في تطبيق مرافقي الصحي")}`);
+    advertiseBtn.onclick = () => openContactDialog({ title: "إدارة مرافقي الصحي", url: ADMIN_WHATSAPP });
+    supportWaBtn.onclick = () => openContactDialog({ title: "دعم مرافقي الصحي", url: ADMIN_WHATSAPP });
     legalBtn.onclick = () => legalDialog.showModal();
     closeLegalBtn.onclick = () => legalDialog.close();
 
-    const tabGames = document.getElementById("tab-games");
-    const memSeqEl = document.getElementById("memSeq");
-    pickNextCrossword(); updateMemBest(); startNumGame(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); updateNetBadge(); loadAds();
+    pickCrossword7(); renderLogic(); initPairs(); renderCompanions(); renderReadings(); renderEmergency(); renderDoctorReport(); updateNetBadge(); loadAds();
   </script>
 </body>
 </html>
